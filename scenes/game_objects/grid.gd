@@ -156,6 +156,7 @@ func check_win() -> void:
 	for button in buttons:
 		if !button.activated:
 			return
+	Globals.record_level_finish(get_tree().current_scene.name)
 	print("Level complete!")
 	s_level_won.emit()
 
@@ -165,6 +166,7 @@ func _enter_tree() -> void:
 func _ready() -> void:
 	$Background.size = Vector2i(grid_width * tile_size, grid_height * tile_size)
 	$Background.position = position
+	Globals.record_level_start(get_tree().current_scene.scene_file_path.get_file().get_basename())
 	load_grid()
 	load_grid_objs()
 	center_camera()
