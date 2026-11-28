@@ -56,6 +56,7 @@ static func generate_uuid() -> String:
 
 
 func _ready() -> void:
+	process_mode = PROCESS_MODE_ALWAYS
 	for action in InputMap.get_actions():
 		if not String(action).begins_with("ui_") and action != &"get_results":
 			tracked_actions.append(action)
