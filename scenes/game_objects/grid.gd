@@ -23,6 +23,7 @@ class Cell:
 var grid : Array[Cell]
 var buttons : Array[PushButton]
 var moveManager : MoveManager
+var safe_positions : Dictionary[GameObject.OBJ_COLOR, Dictionary]
 
 
 # Centers camera to grid only if it does not have a set value
@@ -122,6 +123,7 @@ func push(pos: Vector2i, dir: Vector2i, max_recurs: int) -> bool:
 		if obj is Pushable:
 			moveManager.add_move(obj, dir)
 			move(obj, pos + dir)
+			check_deadPos(obj)
 	
 	# Only emit the signal to check at the end of the recursion
 	if max_recurs == Pushable.MAX_PUSH_COUNT:
@@ -159,6 +161,99 @@ func check_win() -> void:
 	Globals.record_level_finish(get_tree().current_scene.name)
 	print("Level complete!")
 	s_level_won.emit()
+	
+##checks if position is a wall
+func is_wall(pos: Vector2i) -> bool:
+	var cell := get_at(pos)
+	return cell == null || cell.stop
+
+##Returns a dictionary Dictionary[GameObject.OBJ_COLOR, Dictionary[Vector2i, bool]]  key is colour and vaule is a dictionary of all non-deadlock spaces for a box of that colour
+func compute_all_safe_squares(all_buttons: Array[PushButton]) -> Dictionary[GameObject.OBJ_COLOR, Dictionary]:
+	var button_pos_by_color: Dictionary[GameObject.OBJ_COLOR, Array] = {} #key is colour, value is array of buttons positions of that colour
+	var safe_squares_by_color: Dictionary[GameObject.OBJ_COLOR, Dictionary] = {} #key is colour, value is Dictionary[Vector2i, bool], if a position is in the dicionary, is safe
+	
+	#group button positions by their colour
+	for button in all_buttons:
+		#error check
+		if button.color == GameObject.OBJ_COLOR.NONE:
+			continue
+			
+		#add colour to dicitonary then the button position
+		if not button_pos_by_color.has(button.color):
+			var empty_positions: Array[Vector2i] = [] #using typed arrays godot yells at you if you dont do it this way
+			button_pos_by_color[button.color] = empty_positions #add colour to dictionary
+		button_pos_by_color[button.color].append(world_to_grid(button.position)) #add button position to array
+	
+	# run the BFS for each colour
+	for colour in button_pos_by_color.keys():
+		safe_squares_by_color[colour] = get_safe_squares_for_color(button_pos_by_color[colour])
+		
+	return safe_squares_by_color
+
+##BFS, returns all safe positions for given colour. Helper for compute_all_safe_squares
+func get_safe_squares_for_color(goals: Array[Vector2i]) -> Dictionary[Vector2i, bool]:
+	var queue: Array[Vector2i] = []
+	var visited: Dictionary[Vector2i, bool] = {}
+	
+	#populate queue with all goals
+	for goal in goals:
+		queue.append(goal)
+		visited[goal] = true
+	
+	#Loop queue until every reachable square is in visited
+	while queue.size() > 0:
+		var current = queue.pop_front()
+		
+		#add all neigbours that can be "pulled" from
+		for neighbor in get_pull_neighbors(current):
+			if not visited.has(neighbor):
+				visited[neighbor] = true #add to dicitonary 
+				queue.append(neighbor)
+	
+	return visited
+
+##all neighbours a box at a given position can be pulled from.
+##helper function for get_safe_squares_for_color
+func get_pull_neighbors(pos: Vector2i) -> Array[Vector2i]:
+	var neighbors: Array[Vector2i] = [] #return value 
+	var directions = [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT] #makes it easy to loop thorugh 
+	
+	for dir in directions:
+		var box_dest = pos + dir # where the box will go
+		var player_pos = pos + (dir * 2) # where the player will go (same direction but one more)
+		
+		# box and player need to be on valid titles
+		if is_walkable(box_dest) and is_walkable(player_pos):
+			neighbors.append(box_dest)
+			
+	return neighbors
+	
+func is_walkable(pos: Vector2i) -> bool:
+	#are we inside playable area
+	if pos.x < 0 || pos.x >= grid_width || pos.y < 0 || pos.y >= grid_height:
+		return false
+	
+	#is it a wall
+	if is_wall(pos) :
+		return false
+		
+	return true
+
+##is the box currently at a safe position
+func is_box_safe(obj: Pushable) -> bool:
+	return safe_positions.has(safe_positions.get(obj.color).has(world_to_grid(obj.position)))
+	
+func check_deadPos(obj: Pushable) -> bool:
+	#Simple deadlock (box cant move due to walls)
+	if(!is_box_safe(obj)):
+		print("Simple deadlock detected")
+		return true
+	
+	#Freeze deadlocks (boxes touching each other causes no movement possible)
+	
+	#Corral deadlocks (Boxes sealing off nessisary path)
+	
+	return false
 
 func _enter_tree() -> void:
 	GameObject.GRID = self
@@ -169,4 +264,5 @@ func _ready() -> void:
 	Globals.record_level_start(get_tree().current_scene.scene_file_path.get_file().get_basename())
 	load_grid()
 	load_grid_objs()
+	safe_positions = compute_all_safe_squares(buttons)
 	center_camera()
