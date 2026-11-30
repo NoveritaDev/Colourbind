@@ -241,7 +241,97 @@ func is_walkable(pos: Vector2i) -> bool:
 
 ##is the box currently at a safe position
 func is_box_safe(obj: Pushable) -> bool:
-	return safe_positions.has(safe_positions.get(obj.color).has(world_to_grid(obj.position)))
+	var colour_safe: Dictionary = safe_positions.get(obj.color, {}) #if fail to get dicitonary uses blank {}
+	return colour_safe.has(world_to_grid(obj.position))
+	
+##is this colour safe at this position
+func is_colour_safe(pos: Vector2i, colour: GameObject.OBJ_COLOR) -> bool:
+	var colour_safe: Dictionary = safe_positions.get(colour, {}) #if fail to get dicitonary uses blank {}
+	return colour_safe.has(pos)
+	
+func get_box_at(pos: Vector2i) -> Pushable:
+	var cell := get_at(pos)
+	if cell == null:
+		return null
+
+	for obj in cell.objs:
+		if obj is Pushable:
+			return obj as Pushable
+
+	return null
+	
+##Returns true if the box is sitting on a correct goal
+func is_box_on_goal(obj: Pushable) -> bool:
+	#cell at position
+	var cell := get_at(world_to_grid(obj.position))
+	
+	if cell == null:
+		return false
+		
+	for cell_object in cell.objs:
+		#if the button is on a correct goal, return true
+		if cell_object is PushButton and cell_object.color == obj.color:
+			return true
+			
+	return false
+
+
+##checks if the box is in a freeze deadlock
+func is_box_in_freeze_deadlock(obj: Pushable) -> bool:
+	if obj == null:
+		return false
+		
+	#if box is on a button skip
+	if is_box_on_goal(obj):
+		return false
+		
+	var visited: Dictionary[Vector2i, bool] = {}
+	return _is_box_frozen(obj, visited)
+
+
+##find out if box is frozen recusively
+func _is_box_frozen(obj: Pushable, visited: Dictionary[Vector2i, bool]) -> bool:
+	var grid_pos := world_to_grid(obj.position)
+	
+	#stop recusion if we have allready visited the box
+	if visited.has(grid_pos):
+		return true
+	
+	#we have been here
+	visited[grid_pos] = true
+	
+	#check if axis are blocked
+	var horizontal_blocked := _is_axis_blocked(grid_pos, Vector2i.LEFT, Vector2i.RIGHT, obj.color, visited)
+	var vertical_blocked := _is_axis_blocked(grid_pos, Vector2i.UP, Vector2i.DOWN, obj.color, visited)
+	
+	#erase us as we have our awsner
+	visited.erase(grid_pos)
+	
+	return horizontal_blocked and vertical_blocked
+
+
+##check if given axis is blocked
+func _is_axis_blocked(pos: Vector2i, dir1: Vector2i, dir2: Vector2i, colour: GameObject.OBJ_COLOR, visited: Dictionary[Vector2i, bool]) -> bool:
+	#for each direction
+	var cell1 := pos + dir1
+	var cell2 := pos + dir2
+
+	#if either are a wall, the axis is blocked
+	if is_wall(cell1) or is_wall(cell2):
+		return true
+
+	#if either cells in either direction are a simple deadlock, the its effectily blocked
+	if (not is_colour_safe(cell1, colour)) and (not is_colour_safe(cell2, colour)):
+		return true
+
+	#if there is a box in either direction, check if they are blocked
+	for cell in [cell1, cell2]:
+		var neighbor_box := get_box_at(cell)
+		if neighbor_box != null and _is_box_frozen(neighbor_box, visited):
+			return true
+
+	return false
+
 	
 func check_deadPos(obj: Pushable) -> bool:
 	#Simple deadlock (box cant move due to walls)
@@ -249,7 +339,10 @@ func check_deadPos(obj: Pushable) -> bool:
 		print("Simple deadlock detected")
 		return true
 	
-	#Freeze deadlocks (boxes touching each other causes no movement possible)
+	#Freeze deadlock (box is immobilized on both axes and not on a matching goal)
+	if is_box_in_freeze_deadlock(obj):
+		print("Freeze deadlock detected")
+		return true
 	
 	#Corral deadlocks (Boxes sealing off nessisary path)
 	
