@@ -12,7 +12,7 @@
 [ext_resource type="Material" uid="uid://bo5y7lsmqogf" path="res://assets/materials/colour_2.tres" id="10_f6egh"]
 [ext_resource type="Material" uid="uid://bqsdrlcsl08jx" path="res://assets/materials/colour_3.tres" id="11_t4txi"]
 [ext_resource type="PackedScene" uid="uid://deoliglyr7slk" path="res://scenes/move_manager.tscn" id="12_qi5uv"]
-[ext_resource type="PackedScene" uid="uid://bwnco0zy4ruzf" path="res://scenes/game_objects/background.tscn" id="13_0h8h8"]
+[ext_resource type="PackedScene" uid="uid://bwnco00y4ru0f" path="res://scenes/game_objects/background.tscn" id="13_0h8h8"]
 
 [node name="Level01" type="Node2D" unique_id=615450944]
 

@@ -1,7 +1,7 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://bo5y7lsmqogf"]
 
 [ext_resource type="Shader" uid="uid://cwrp8vxtkh3jv" path="res://assets/simulated_cvd_shaders/tint_shader.gdshader" id="1_5trpc"]
-[ext_resource type="Texture2D" uid="uid://k2jq0tgs2kt0" path="res://assets/textures/patterns/dots.png" id="2_5trpc"]
+[ext_resource type="Texture2D" uid="uid://cucx8m43qgt3x" path="res://assets/textures/patterns/dots.png" id="2_5trpc"]
 
 [resource]
 shader = ExtResource("1_5trpc")
