@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://d4ospnucegmg"]
 
 [ext_resource type="PackedScene" uid="uid://2gww3woy0ukh" path="res://scenes/game_objects/cvd_camera.tscn" id="1_ko8to"]
-[ext_resource type="Script" uid="uid://ebasxxs40e1" path="res://scenes/move_manager.gd" id="1_vtfnh"]
+[ext_resource type="Script" uid="uid://bunx1brlktbxd" path="res://scripts/level.gd" id="1_lepx3"]
 [ext_resource type="Script" uid="uid://p2lbfpwpu5mb" path="res://scenes/game_objects/grid.gd" id="2_wmwcy"]
 [ext_resource type="PackedScene" uid="uid://qg88fdcrj6sy" path="res://scenes/game_objects/walls.tscn" id="3_7m4mt"]
 [ext_resource type="PackedScene" uid="uid://cuqomjcc84dsx" path="res://scenes/game_objects/box.tscn" id="4_lxxe7"]
@@ -10,9 +10,11 @@
 [ext_resource type="PackedScene" uid="uid://c8tvnqlumv3n7" path="res://scenes/ui/hud.tscn" id="7_ckglg"]
 [ext_resource type="PackedScene" uid="uid://csfgkbaoyiysn" path="res://scenes/game_objects/SceneMaterialManager.tscn" id="8_h2uwj"]
 [ext_resource type="Texture2D" uid="uid://c7g5d5ymebejo" path="res://icon.svg" id="10_6nmcv"]
+[ext_resource type="Script" uid="uid://meduxdv8w5ru" path="res://scripts/typewriterEffect.gd" id="10_d66pk"]
 [ext_resource type="FontFile" uid="uid://b5bn34o3h4i00" path="res://assets/fonts/OpenDyslexic-Regular.otf" id="11_wmwcy"]
 [ext_resource type="PackedScene" uid="uid://deoliglyr7slk" path="res://scenes/move_manager.tscn" id="12_7m4mt"]
 [ext_resource type="Material" uid="uid://c62sn8ve51gvi" path="res://assets/materials/hues/hue2-1.tres" id="13_6nmcv"]
+[ext_resource type="AudioStream" uid="uid://hky5a24fadrg" path="res://assets/audio/Typewriter.wav" id="13_lepx3"]
 [ext_resource type="Material" uid="uid://sh4irilhl720" path="res://assets/materials/hues/hue1-2.tres" id="14_vtfnh"]
 [ext_resource type="Material" uid="uid://do57rb5pwt1ap" path="res://assets/materials/hues/hue2-3.tres" id="15_lepx3"]
 [ext_resource type="Texture2D" uid="uid://cr5nd7whwtakc" path="res://assets/textures/dialogue/steel_frame.png" id="16_6bpfc"]
@@ -22,8 +24,29 @@
 font = ExtResource("11_wmwcy")
 font_size = 32
 
+[sub_resource type="Animation" id="Animation_6nmcv"]
+resource_name = "TUT1_typewriter"
+length = 4.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../SpeakerText:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.03333333, 1.5667, 2.1333, 4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.4604401, 0.46, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_d66pk"]
+_data = {
+&"TUT1_typewriter": SubResource("Animation_6nmcv")
+}
+
 [node name="Level" type="Node2D" unique_id=1177659242]
-script = ExtResource("1_vtfnh")
+script = ExtResource("1_lepx3")
 
 [node name="CvdCamera" parent="." unique_id=1028353294 instance=ExtResource("1_ko8to")]
 
@@ -52,6 +75,7 @@ color = 2
 position = Vector2(160, 160)
 
 [node name="Instructions" type="Label" parent="Grid" unique_id=417394852]
+visible = false
 offset_left = -64.0
 offset_top = -188.0
 offset_right = 835.0
@@ -95,3 +119,25 @@ texture = ExtResource("16_6bpfc")
 colour_1 = ExtResource("13_6nmcv")
 colour_2 = ExtResource("14_vtfnh")
 colour_3 = ExtResource("15_lepx3")
+
+[node name="SpeakerText" type="RichTextLabel" parent="." unique_id=1353118493]
+offset_left = -69.0
+offset_top = -190.0
+offset_right = 835.0
+offset_bottom = -66.0
+theme_override_fonts/normal_font = ExtResource("11_wmwcy")
+theme_override_font_sizes/normal_font_size = 32
+text = "We'll start with simple training. Try
+pushing the box to the pickup zone"
+vertical_alignment = 1
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="TypewriterEffect" type="AnimationPlayer" parent="." unique_id=459925742]
+root_node = NodePath("../Grid")
+libraries/ = SubResource("AnimationLibrary_d66pk")
+script = ExtResource("10_d66pk")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1357967442]
+stream = ExtResource("13_lepx3")
+volume_db = -2.737

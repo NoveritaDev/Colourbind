@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://b504gvgylejsv"]
 
+[ext_resource type="Script" uid="uid://bunx1brlktbxd" path="res://scripts/level.gd" id="1_8pad2"]
 [ext_resource type="PackedScene" uid="uid://2gww3woy0ukh" path="res://scenes/game_objects/cvd_camera.tscn" id="1_htkxo"]
-[ext_resource type="Script" uid="uid://ebasxxs40e1" path="res://scenes/move_manager.gd" id="1_ro01v"]
 [ext_resource type="Script" uid="uid://p2lbfpwpu5mb" path="res://scenes/game_objects/grid.gd" id="2_p23lr"]
 [ext_resource type="PackedScene" uid="uid://qg88fdcrj6sy" path="res://scenes/game_objects/walls.tscn" id="3_y53a8"]
 [ext_resource type="PackedScene" uid="uid://cuqomjcc84dsx" path="res://scenes/game_objects/box.tscn" id="4_cw8ci"]
@@ -13,15 +13,54 @@
 [ext_resource type="PackedScene" uid="uid://deoliglyr7slk" path="res://scenes/move_manager.tscn" id="12_y53a8"]
 [ext_resource type="Material" uid="uid://c62sn8ve51gvi" path="res://assets/materials/hues/hue2-1.tres" id="13_8pad2"]
 [ext_resource type="Material" uid="uid://sh4irilhl720" path="res://assets/materials/hues/hue1-2.tres" id="14_ro01v"]
+[ext_resource type="Script" uid="uid://meduxdv8w5ru" path="res://scripts/typewriterEffect.gd" id="15_57xax"]
 [ext_resource type="Material" uid="uid://do57rb5pwt1ap" path="res://assets/materials/hues/hue2-3.tres" id="15_c6oxi"]
+[ext_resource type="AudioStream" uid="uid://hky5a24fadrg" path="res://assets/audio/Typewriter.wav" id="16_8pad2"]
 [ext_resource type="PackedScene" uid="uid://bwnco00y4ru0f" path="res://scenes/game_objects/background.tscn" id="16_qjzx9"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_quffy"]
 font = ExtResource("11_p23lr")
 font_size = 32
 
+[sub_resource type="Animation" id="Animation_57xax"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../SpeakerText:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_d66pk"]
+resource_name = "TUT2_typewriter"
+length = 4.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../SpeakerText:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.58, 1.0333, 4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.145, 0.147, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ccsb8"]
+_data = {
+&"RESET": SubResource("Animation_57xax"),
+&"TUT2_typewriter": SubResource("Animation_d66pk")
+}
+
 [node name="Level" type="Node2D" unique_id=1177659242]
-script = ExtResource("1_ro01v")
+script = ExtResource("1_8pad2")
 
 [node name="CvdCamera" parent="." unique_id=1028353294 instance=ExtResource("1_htkxo")]
 
@@ -48,6 +87,7 @@ color = 1
 position = Vector2(160, 160)
 
 [node name="Instructions" type="Label" parent="Grid" unique_id=417394852]
+visible = false
 offset_left = -187.0
 offset_top = -188.0
 offset_right = 835.0
@@ -66,3 +106,24 @@ vertical_alignment = 2
 colour_1 = ExtResource("13_8pad2")
 colour_2 = ExtResource("14_ro01v")
 colour_3 = ExtResource("15_c6oxi")
+
+[node name="SpeakerText" type="RichTextLabel" parent="." unique_id=1579910537]
+offset_left = -69.0
+offset_top = -190.0
+offset_right = 835.0
+offset_bottom = -66.0
+theme_override_fonts/normal_font = ExtResource("11_p23lr")
+theme_override_font_sizes/normal_font_size = 32
+text = "Good job. Now I want you to cross
+the pickup zone to grab the box"
+vertical_alignment = 1
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="TypewriterEffect" type="AnimationPlayer" parent="." unique_id=957113788]
+root_node = NodePath("../Grid")
+libraries/ = SubResource("AnimationLibrary_ccsb8")
+script = ExtResource("15_57xax")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1932420926]
+stream = ExtResource("16_8pad2")

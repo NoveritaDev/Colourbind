@@ -36,6 +36,5 @@ func undo() -> void: # Might need to reverse the order in which the moves are un
 		print(move.obj)
 		print(move.dir)
 
-
 func _ready() -> void:
 	GameObject.GRID.moveManager = self
