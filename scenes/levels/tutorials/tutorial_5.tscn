@@ -12,9 +12,9 @@
 [ext_resource type="PackedScene" uid="uid://deoliglyr7slk" path="res://scenes/move_manager.tscn" id="11_hbcgw"]
 [ext_resource type="PackedScene" uid="uid://csfgkbaoyiysn" path="res://scenes/game_objects/SceneMaterialManager.tscn" id="12_mhy86"]
 [ext_resource type="Material" uid="uid://c62sn8ve51gvi" path="res://assets/materials/hues/hue2-1.tres" id="13_ck408"]
-[ext_resource type="Material" uid="uid://bnbj4nvrnpupy" path="res://assets/materials/hues/hue2-2.tres" id="14_2n4x4"]
+[ext_resource type="Material" uid="uid://sh4irilhl720" path="res://assets/materials/hues/hue1-2.tres" id="14_4nk71"]
 [ext_resource type="Material" uid="uid://do57rb5pwt1ap" path="res://assets/materials/hues/hue2-3.tres" id="15_5y14c"]
-[ext_resource type="PackedScene" uid="uid://bwnco0zy4ruzf" path="res://scenes/game_objects/background.tscn" id="16_4dpnd"]
+[ext_resource type="PackedScene" uid="uid://bwnco00y4ru0f" path="res://scenes/game_objects/background.tscn" id="16_4dpnd"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_quffy"]
 font = ExtResource("9_wfcmo")
@@ -34,7 +34,7 @@ camera_offset = Vector2(0, -80)
 [node name="Background" parent="Grid" unique_id=978619325 instance=ExtResource("16_4dpnd")]
 
 [node name="Walls" parent="Grid" unique_id=848851813 instance=ExtResource("5_5ocro")]
-tile_map_data = PackedByteArray("AAAJAAIAAAAAAAIAAAAAAAIAAAAAAAIAAAAAAAEAAAAAAAIAAAAFAAEAAAADAAIAAAAEAAEAAAABAAIAAAAEAAMAAAABAAAAAAAFAAMAAAADAAAAAAAFAAQAAAAGAAMAAAAEAAQAAAAKAAMAAAADAAQAAAACAAMAAAACAAQAAAACAAMAAAABAAQAAAACAAMAAAAGAAQAAAACAAMAAAAHAAQAAAACAAMAAAAIAAQAAAACAAMAAAAJAAQAAAAHAAEAAAAJAAMAAAAAAAIAAAAAAAMAAAAAAAIAAAAAAAQAAAAGAAEAAAAAAAAAAAAGAAAAAAABAAAAAAACAAMAAAACAAAAAAACAAMAAAADAAAAAAACAAMAAAAEAAAAAAAHAAIAAAAFAAAAAAALAAIAAAAGAAAAAAACAAMAAAAHAAAAAAACAAMAAAAIAAAAAAACAAMAAAAJAAAAAAAHAAAAAAAJAAEAAAAAAAIAAAA=")
+tile_map_data = PackedByteArray("AAAJAAIAAAAAAAIAAAAAAAIAAAAAAAIAAAAAAAEAAAAGAAIAAAAFAAEAAAADAAIAAAAEAAEAAAACAAIAAAAEAAMAAAACAAAAAAAFAAMAAAADAAAAAAAFAAQAAAAGAAMAAAAEAAQAAAACAAIAAAADAAQAAAACAAIAAAACAAQAAAACAAIAAAABAAQAAAACAAIAAAAGAAQAAAACAAMAAAAHAAQAAAACAAMAAAAIAAQAAAACAAMAAAAJAAQAAAAHAAEAAAAJAAMAAAAAAAIAAAAAAAMAAAAKAAIAAAAAAAQAAAABAAIAAAAAAAAAAAABAAAAAAABAAAAAAACAAAAAAACAAAAAAACAAAAAAADAAAAAAACAAAAAAAEAAAAAAACAAAAAAAFAAAAAAALAAIAAAAGAAAAAAACAAMAAAAHAAAAAAACAAMAAAAIAAAAAAACAAMAAAAJAAAAAAAHAAAAAAAJAAEAAAAAAAIAAAADAAEAAAACAAIAAAACAAEAAAACAAIAAAABAAEAAAACAAIAAAADAAMAAAACAAAAAAACAAMAAAACAAAAAAABAAMAAAACAAAAAAA=")
 
 [node name="Button" parent="Grid" unique_id=1203081120 instance=ExtResource("7_fmrj3")]
 position = Vector2(416, 160)
@@ -45,7 +45,7 @@ position = Vector2(544, 224)
 color = 2
 
 [node name="Box" parent="Grid" unique_id=874453324 instance=ExtResource("6_d3uwh")]
-position = Vector2(224, 160)
+position = Vector2(288, 160)
 color = 1
 
 [node name="Box2" parent="Grid" unique_id=791253704 instance=ExtResource("6_d3uwh")]
@@ -60,8 +60,8 @@ offset_left = -187.0
 offset_top = -188.0
 offset_right = 835.0
 offset_bottom = -64.0
-text = "A box can be moved even if it 
-is on the correct type of button!"
+text = "Looks like you're getting the hang of
+things. Try this one on for size"
 label_settings = SubResource("LabelSettings_quffy")
 horizontal_alignment = 1
 vertical_alignment = 2
@@ -72,5 +72,5 @@ vertical_alignment = 2
 
 [node name="SceneMaterialManager" parent="." unique_id=964364232 instance=ExtResource("12_mhy86")]
 colour_1 = ExtResource("13_ck408")
-colour_2 = ExtResource("14_2n4x4")
+colour_2 = ExtResource("14_4nk71")
 colour_3 = ExtResource("15_5y14c")
