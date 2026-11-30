@@ -14,7 +14,7 @@
 [ext_resource type="Material" uid="uid://qphirbm61txa" path="res://assets/materials/hues/hue4-2.tres" id="12_q18wy"]
 [ext_resource type="Material" uid="uid://bqps7sweikiyw" path="res://assets/materials/hues/hue4-3.tres" id="13_75jua"]
 [ext_resource type="Material" uid="uid://dy2n4mjj58l26" path="res://assets/materials/hues/hue4-4.tres" id="14_h8flc"]
-[ext_resource type="PackedScene" uid="uid://bwnco0zy4ruzf" path="res://scenes/game_objects/background.tscn" id="15_n1b4o"]
+[ext_resource type="PackedScene" uid="uid://bwnco00y4ru0f" path="res://scenes/game_objects/background.tscn" id="15_n1b4o"]
 
 [node name="hue-4" type="Node2D" unique_id=1177659242]
 script = ExtResource("1_uvwwp")

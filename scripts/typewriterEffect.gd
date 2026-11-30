@@ -10,6 +10,16 @@ func _ready() -> void:
 		play("TUT1_typewriter")
 	if scene_path == "res://scenes/levels/tutorials/tutorial_2.tscn":
 		play("TUT2_typewriter")
+	if scene_path == "res://scenes/levels/tutorials/tutorial_3.tscn":
+		play("TUT3_typewriter")
+	if scene_path == "res://scenes/levels/tutorials/tutorial_4.tscn":
+		play("TUT4_typewriter")
+	if scene_path == "res://scenes/levels/tutorials/tutorial_5.tscn":
+		play("TUT5_typewriter")
+	if scene_path == "res://scenes/levels/tutorials/tutorial_6.tscn":
+		play("TUT6_typewriter")
+	if scene_path == "res://scenes/levels/tutorials/tutorial_7.tscn":
+		play("TUT7_typewriter")
 	if scene_path == "res://scenes/levels/hue/hue_5.tscn":
 		await get_tree().create_timer(9.5).timeout
 		play("Hue_5_TypeWriter")

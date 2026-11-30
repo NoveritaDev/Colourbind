@@ -11,6 +11,8 @@ var is_playing_sound = false
 func _ready() -> void:
 	await get_tree().create_timer(10).timeout
 	dialogue_popup.visible = true
+
+func _process(delta):
 	if visible_characters != speaker.visible_characters:
 		visible_characters = speaker.visible_characters
 		if scene_path == "res://scenes/levels/hue/hue_5.tscn":

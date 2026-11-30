@@ -11,7 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://deoliglyr7slk" path="res://scenes/move_manager.tscn" id="8_ixejs"]
 [ext_resource type="PackedScene" uid="uid://csfgkbaoyiysn" path="res://scenes/game_objects/SceneMaterialManager.tscn" id="9_ytibp"]
 [ext_resource type="Material" uid="uid://c62sn8ve51gvi" path="res://assets/materials/hues/hue2-1.tres" id="12_ixejs"]
-[ext_resource type="Material" uid="uid://bnbj4nvrnpupy" path="res://assets/materials/hues/hue2-2.tres" id="13_ytibp"]
+[ext_resource type="Material" uid="uid://sh4irilhl720" path="res://assets/materials/hues/hue1-2.tres" id="13_ixejs"]
 [ext_resource type="Material" uid="uid://do57rb5pwt1ap" path="res://assets/materials/hues/hue2-3.tres" id="14_flvto"]
 [ext_resource type="PackedScene" uid="uid://bwnco00y4ru0f" path="res://scenes/game_objects/background.tscn" id="14_zf4la"]
 
@@ -63,5 +63,5 @@ position = Vector2(160, 352)
 
 [node name="SceneMaterialManager" parent="." unique_id=964364232 instance=ExtResource("9_ytibp")]
 colour_1 = ExtResource("12_ixejs")
-colour_2 = ExtResource("13_ytibp")
+colour_2 = ExtResource("13_ixejs")
 colour_3 = ExtResource("14_flvto")

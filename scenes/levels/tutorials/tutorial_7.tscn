@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://bql5fv5rsbfy3"]
 
-[ext_resource type="Script" uid="uid://ebasxxs40e1" path="res://scenes/move_manager.gd" id="1_b1hw4"]
+[ext_resource type="Script" uid="uid://bunx1brlktbxd" path="res://scripts/level.gd" id="1_oluj7"]
 [ext_resource type="PackedScene" uid="uid://2gww3woy0ukh" path="res://scenes/game_objects/cvd_camera.tscn" id="2_8mi0s"]
 [ext_resource type="Script" uid="uid://p2lbfpwpu5mb" path="res://scenes/game_objects/grid.gd" id="3_qgm87"]
 [ext_resource type="PackedScene" uid="uid://qg88fdcrj6sy" path="res://scenes/game_objects/walls.tscn" id="4_oluj7"]
@@ -10,18 +10,58 @@
 [ext_resource type="PackedScene" uid="uid://bb7yi4mxkv7q3" path="res://scenes/player.tscn" id="8_84gri"]
 [ext_resource type="PackedScene" uid="uid://c8tvnqlumv3n7" path="res://scenes/ui/hud.tscn" id="9_rwfxp"]
 [ext_resource type="PackedScene" uid="uid://deoliglyr7slk" path="res://scenes/move_manager.tscn" id="10_2qvj8"]
+[ext_resource type="Texture2D" uid="uid://c7g5d5ymebejo" path="res://icon.svg" id="10_oluj7"]
+[ext_resource type="Texture2D" uid="uid://cr5nd7whwtakc" path="res://assets/textures/dialogue/steel_frame.png" id="11_eb54h"]
 [ext_resource type="PackedScene" uid="uid://csfgkbaoyiysn" path="res://scenes/game_objects/SceneMaterialManager.tscn" id="11_q4go2"]
 [ext_resource type="Material" uid="uid://c62sn8ve51gvi" path="res://assets/materials/hues/hue2-1.tres" id="12_8mnex"]
 [ext_resource type="Material" uid="uid://sh4irilhl720" path="res://assets/materials/hues/hue1-2.tres" id="14_8mi0s"]
 [ext_resource type="Material" uid="uid://do57rb5pwt1ap" path="res://assets/materials/hues/hue2-3.tres" id="15_oluj7"]
 [ext_resource type="PackedScene" uid="uid://bwnco00y4ru0f" path="res://scenes/game_objects/background.tscn" id="16_yepqd"]
+[ext_resource type="Script" uid="uid://meduxdv8w5ru" path="res://scripts/typewriterEffect.gd" id="18_r6bnf"]
+[ext_resource type="AudioStream" uid="uid://hky5a24fadrg" path="res://assets/audio/Typewriter.wav" id="19_jh68v"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_quffy"]
 font = ExtResource("5_eb54h")
 font_size = 32
 
+[sub_resource type="Animation" id="Animation_57xax"]
+length = 4.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../SpeakerText:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.38, 1.62, 4.0666666),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.345, 0.345, 1.0]
+}
+
+[sub_resource type="Animation" id="Animation_r6bnf"]
+length = 4.8333335
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../SpeakerText:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.81, 3.07, 4.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.6244444, 0.624, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_84gri"]
+_data = {
+&"RESET": SubResource("Animation_57xax"),
+&"TUT7_typewriter": SubResource("Animation_r6bnf")
+}
+
 [node name="Level" type="Node2D" unique_id=1177659242]
-script = ExtResource("1_b1hw4")
+script = ExtResource("1_oluj7")
 
 [node name="CvdCamera" parent="." unique_id=1028353294 instance=ExtResource("2_8mi0s")]
 
@@ -56,15 +96,43 @@ color = 2
 position = Vector2(96, 160)
 
 [node name="Instructions" type="Label" parent="Grid" unique_id=417394852]
-offset_left = -187.0
-offset_top = -188.0
-offset_right = 835.0
-offset_bottom = -64.0
+visible = false
+offset_left = -184.0
+offset_top = -208.0
+offset_right = 856.0
+offset_bottom = -25.0
 text = "The foreman can reset the warehouse if
-you get stuck. Call him by pressing 'R'"
+you get stuck. Call him by pressing 'R'. 
+You can also undo previous moves with 'Z'"
 label_settings = SubResource("LabelSettings_quffy")
 horizontal_alignment = 1
 vertical_alignment = 2
+
+[node name="SpeakerThumbnail" type="Sprite2D" parent="Grid" unique_id=1606698130]
+position = Vector2(-144, -128)
+texture = ExtResource("10_oluj7")
+
+[node name="BorderLeft" type="Sprite2D" parent="Grid" unique_id=466444998]
+position = Vector2(-225.25, -128)
+scale = Vector2(0.13235278, 0.30555555)
+texture = ExtResource("11_eb54h")
+
+[node name="BorderRight" type="Sprite2D" parent="Grid" unique_id=1442157045]
+position = Vector2(841.25, -128)
+scale = Vector2(0.13235295, 0.30555558)
+texture = ExtResource("11_eb54h")
+
+[node name="BorderTop" type="Sprite2D" parent="Grid" unique_id=1958085121]
+position = Vector2(312.00003, -216.00002)
+rotation = 1.5707964
+scale = Vector2(0.10104137, 1.9249007)
+texture = ExtResource("11_eb54h")
+
+[node name="BorderBottom" type="Sprite2D" parent="Grid" unique_id=841935090]
+position = Vector2(304, -40)
+rotation = 1.5707964
+scale = Vector2(0.07519953, 1.9242766)
+texture = ExtResource("11_eb54h")
 
 [node name="HUD" parent="." unique_id=446530125 instance=ExtResource("9_rwfxp")]
 
@@ -74,3 +142,23 @@ vertical_alignment = 2
 colour_1 = ExtResource("12_8mnex")
 colour_2 = ExtResource("14_8mi0s")
 colour_3 = ExtResource("15_oluj7")
+
+[node name="SpeakerText" type="RichTextLabel" parent="." unique_id=1849681194]
+offset_left = -64.0
+offset_top = -216.0
+offset_right = 840.0
+offset_bottom = -42.0
+theme_override_fonts/normal_font = ExtResource("5_eb54h")
+theme_override_font_sizes/normal_font_size = 32
+text = "Call the foreman to reset the warehouse by pressing 'R'.  Press 'Z' to have him undo moves"
+vertical_alignment = 1
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="TypewriterEffect" type="AnimationPlayer" parent="." unique_id=495364065]
+root_node = NodePath("../Grid")
+libraries/ = SubResource("AnimationLibrary_84gri")
+script = ExtResource("18_r6bnf")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=431591022]
+stream = ExtResource("19_jh68v")
