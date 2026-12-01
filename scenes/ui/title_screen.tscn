@@ -7,6 +7,9 @@
 [ext_resource type="Script" uid="uid://cerpbqwv00btj" path="res://scripts/cvd_cam_cycle.gd" id="5_r23qo"]
 [ext_resource type="AudioStream" uid="uid://pspxjw6ll4pr" path="res://assets/audio/SelectSound.mp3" id="6_cfe2f"]
 
+[sub_resource type="FontVariation" id="FontVariation_m2qby"]
+spacing_glyph = -18
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cfe2f"]
 shader = ExtResource("4_r23qo")
 shader_parameter/cvd_type = 0
@@ -90,6 +93,7 @@ grow_vertical = 2
 color = Color(1, 1, 1, 0)
 
 [node name="C" type="Label" parent="Title" unique_id=894502543]
+visible = false
 layout_mode = 0
 offset_left = 40.0
 offset_top = 8.0
@@ -102,6 +106,7 @@ theme_override_font_sizes/font_size = 100
 text = "C"
 
 [node name="O" type="Label" parent="Title" unique_id=1770945928]
+visible = false
 layout_mode = 0
 offset_left = 120.0
 offset_top = 8.0
@@ -113,6 +118,7 @@ theme_override_font_sizes/font_size = 100
 text = "O"
 
 [node name="L" type="Label" parent="Title" unique_id=141264043]
+visible = false
 layout_mode = 0
 offset_left = 216.0
 offset_top = 8.0
@@ -124,6 +130,7 @@ theme_override_font_sizes/font_size = 100
 text = "L"
 
 [node name="O2" type="Label" parent="Title" unique_id=606381832]
+visible = false
 layout_mode = 0
 offset_left = 288.0
 offset_top = 8.0
@@ -135,6 +142,7 @@ theme_override_font_sizes/font_size = 100
 text = "O"
 
 [node name="U" type="Label" parent="Title" unique_id=1802998976]
+visible = false
 layout_mode = 0
 offset_left = 384.0
 offset_top = 8.0
@@ -146,6 +154,7 @@ theme_override_font_sizes/font_size = 100
 text = "U"
 
 [node name="R" type="Label" parent="Title" unique_id=1575206391]
+visible = false
 layout_mode = 0
 offset_left = 472.0
 offset_top = 8.0
@@ -157,6 +166,7 @@ theme_override_font_sizes/font_size = 100
 text = "R"
 
 [node name="B" type="Label" parent="Title" unique_id=1226775321]
+visible = false
 layout_mode = 0
 offset_left = 552.0
 offset_top = 8.0
@@ -168,6 +178,7 @@ theme_override_font_sizes/font_size = 100
 text = "B"
 
 [node name="I" type="Label" parent="Title" unique_id=2013318247]
+visible = false
 layout_mode = 0
 offset_left = 632.0
 offset_top = 8.0
@@ -179,6 +190,7 @@ theme_override_font_sizes/font_size = 100
 text = "I"
 
 [node name="N" type="Label" parent="Title" unique_id=985158755]
+visible = false
 layout_mode = 0
 offset_left = 664.0
 offset_top = 8.0
@@ -190,6 +202,7 @@ theme_override_font_sizes/font_size = 100
 text = "N"
 
 [node name="D" type="Label" parent="Title" unique_id=2059792020]
+visible = false
 layout_mode = 0
 offset_left = 752.0
 offset_top = 8.0
@@ -199,6 +212,17 @@ theme_override_colors/font_color = Color(0.2, 0.047058824, 0.18431373, 1)
 theme_override_fonts/font = ExtResource("2_aqpy5")
 theme_override_font_sizes/font_size = 100
 text = "D"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Title" unique_id=444511703]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 7.0
+offset_right = 875.0
+offset_bottom = 254.0
+theme_override_fonts/normal_font = SubResource("FontVariation_m2qby")
+theme_override_font_sizes/normal_font_size = 100
+bbcode_enabled = true
+text = "[tornado radius=5 freq=3 connected=1][color=#330c2f]C[/color][color=#7b287d]O[/color][color=#7067cf]L[/color][color=#4697ba]O[/color][color=#7b287d]U[/color][color=#7b75b2]R[/color][color=#4697ba]B[/color][color=#7b287d]I[/color][color=#7067cf]N[/color][color=#330c2f]D[/color]"
 
 [node name="cvd_cam_cycle" type="Camera2D" parent="." unique_id=991050152]
 anchor_mode = 0
@@ -232,6 +256,6 @@ stream = ExtResource("6_cfe2f")
 bus = &"SFX"
 
 [connection signal="pressed" from="Level Select" to="." method="_on_level_select_pressed"]
-[connection signal="pressed" from="Start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="Start" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="Settings" to="." method="_on_settings_pressed"]
