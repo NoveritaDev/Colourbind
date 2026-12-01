@@ -20,6 +20,7 @@
 [ext_resource type="Script" uid="uid://meduxdv8w5ru" path="res://scripts/typewriterEffect.gd" id="14_x4x4a"]
 [ext_resource type="PackedScene" uid="uid://bwnco00y4ru0f" path="res://scenes/game_objects/background.tscn" id="15_a3db4"]
 [ext_resource type="AudioStream" uid="uid://hky5a24fadrg" path="res://assets/audio/Typewriter.wav" id="15_ttgkg"]
+[ext_resource type="PackedScene" uid="uid://dkb3lg7bk5u0i" path="res://scenes/ui/deadlock_notifyer.tscn" id="21_mjine"]
 
 [sub_resource type="Animation" id="Animation_8nmp0"]
 resource_name = "Hue_5_TypeWriter"
@@ -177,3 +178,5 @@ script = ExtResource("14_x4x4a")
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=615948416]
 stream = ExtResource("15_ttgkg")
 volume_db = -2.737
+
+[node name="DeadlockNotifyer" parent="." unique_id=1011323386 instance=ExtResource("21_mjine")]

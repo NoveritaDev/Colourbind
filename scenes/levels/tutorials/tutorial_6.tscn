@@ -19,6 +19,7 @@
 [ext_resource type="PackedScene" uid="uid://bwnco00y4ru0f" path="res://scenes/game_objects/background.tscn" id="16_1dc9v"]
 [ext_resource type="Script" uid="uid://meduxdv8w5ru" path="res://scripts/typewriterEffect.gd" id="18_l50ov"]
 [ext_resource type="AudioStream" uid="uid://hky5a24fadrg" path="res://assets/audio/Typewriter.wav" id="19_f3xee"]
+[ext_resource type="PackedScene" uid="uid://dkb3lg7bk5u0i" path="res://scenes/ui/deadlock_notifyer.tscn" id="20_f3xee"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_quffy"]
 font = ExtResource("12_di1k0")
@@ -161,3 +162,5 @@ script = ExtResource("18_l50ov")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1769086285]
 stream = ExtResource("19_f3xee")
+
+[node name="DeadlockNotifyer" parent="." unique_id=1011323386 instance=ExtResource("20_f3xee")]

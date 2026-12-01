@@ -35,6 +35,8 @@ func undo() -> void: # Might need to reverse the order in which the moves are un
 		grid.move_by(move.obj, -move.dir)
 		print(move.obj)
 		print(move.dir)
+		
+	grid.check_all_box_deadPos()
 
 func _ready() -> void:
 	GameObject.GRID.moveManager = self

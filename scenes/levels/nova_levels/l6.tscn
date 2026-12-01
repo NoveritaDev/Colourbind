@@ -11,6 +11,7 @@
 [ext_resource type="Material" uid="uid://dw7qsca1f8d0m" path="res://assets/materials/colour_1.tres" id="10_fxg7p"]
 [ext_resource type="Material" uid="uid://bo5y7lsmqogf" path="res://assets/materials/colour_2.tres" id="11_k336v"]
 [ext_resource type="Material" uid="uid://bqsdrlcsl08jx" path="res://assets/materials/colour_3.tres" id="12_7b2nh"]
+[ext_resource type="PackedScene" uid="uid://dkb3lg7bk5u0i" path="res://scenes/ui/deadlock_notifyer.tscn" id="13_1f0js"]
 [ext_resource type="PackedScene" uid="uid://deoliglyr7slk" path="res://scenes/move_manager.tscn" id="13_rb87n"]
 
 [node name="L3" type="Node2D" unique_id=1551878882]
@@ -66,3 +67,5 @@ colour_2 = ExtResource("11_k336v")
 colour_3 = ExtResource("12_7b2nh")
 
 [node name="MoveManager" parent="." unique_id=957101793 instance=ExtResource("13_rb87n")]
+
+[node name="DeadlockNotifyer" parent="." unique_id=1011323386 instance=ExtResource("13_1f0js")]

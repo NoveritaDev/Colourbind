@@ -13,6 +13,7 @@
 [ext_resource type="Material" uid="uid://bqsdrlcsl08jx" path="res://assets/materials/colour_3.tres" id="11_j14br"]
 [ext_resource type="PackedScene" uid="uid://deoliglyr7slk" path="res://scenes/move_manager.tscn" id="12_6xwso"]
 [ext_resource type="PackedScene" uid="uid://bwnco00y4ru0f" path="res://scenes/game_objects/background.tscn" id="13_cnuhj"]
+[ext_resource type="PackedScene" uid="uid://dkb3lg7bk5u0i" path="res://scenes/ui/deadlock_notifyer.tscn" id="14_j14br"]
 
 [node name="Level01" type="Node2D" unique_id=615450944]
 
@@ -63,3 +64,7 @@ colour_2 = ExtResource("10_5ke18")
 colour_3 = ExtResource("11_j14br")
 
 [node name="MoveManager" parent="." unique_id=957101793 instance=ExtResource("12_6xwso")]
+
+[node name="DeadlockNotifyer" parent="." unique_id=1011323386 instance=ExtResource("14_j14br")]
+position = Vector2(287, 481)
+scale = Vector2(4, 4)

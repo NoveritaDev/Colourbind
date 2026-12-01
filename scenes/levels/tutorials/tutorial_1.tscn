@@ -1,4 +1,4 @@
-[gd_scene format=4 uid="uid://d4ospnucegmg"]
+[gd_scene format=4 uid="uid://br1velfxd5hsp"]
 
 [ext_resource type="PackedScene" uid="uid://2gww3woy0ukh" path="res://scenes/game_objects/cvd_camera.tscn" id="1_ko8to"]
 [ext_resource type="Script" uid="uid://bunx1brlktbxd" path="res://scripts/level.gd" id="1_lepx3"]
@@ -19,6 +19,7 @@
 [ext_resource type="Material" uid="uid://do57rb5pwt1ap" path="res://assets/materials/hues/hue2-3.tres" id="15_lepx3"]
 [ext_resource type="Texture2D" uid="uid://cr5nd7whwtakc" path="res://assets/textures/dialogue/steel_frame.png" id="16_6bpfc"]
 [ext_resource type="PackedScene" uid="uid://bwnco00y4ru0f" path="res://scenes/game_objects/background.tscn" id="16_nq9xc"]
+[ext_resource type="PackedScene" uid="uid://dkb3lg7bk5u0i" path="res://scenes/ui/deadlock_notifyer.tscn" id="18_0fnh8"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_quffy"]
 font = ExtResource("11_wmwcy")
@@ -56,7 +57,7 @@ grid_width = 10
 grid_height = 5
 camera_offset = Vector2(0, -80)
 
-[node name="Background" parent="Grid" unique_id=978619325 instance=ExtResource("16_nq9xc")]
+[node name="Background" parent="Grid" unique_id=322716637 instance=ExtResource("16_nq9xc")]
 offset_right = 1152.0
 offset_bottom = 648.0
 
@@ -119,6 +120,8 @@ texture = ExtResource("16_6bpfc")
 colour_1 = ExtResource("13_6nmcv")
 colour_2 = ExtResource("14_vtfnh")
 colour_3 = ExtResource("15_lepx3")
+
+[node name="DeadlockNotifyer" parent="SceneMaterialManager" unique_id=1011323386 instance=ExtResource("18_0fnh8")]
 
 [node name="SpeakerText" type="RichTextLabel" parent="." unique_id=1353118493]
 offset_left = -69.0

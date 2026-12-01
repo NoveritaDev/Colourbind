@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://dkb3lg7bk5u0i"]
+
+[ext_resource type="Script" uid="uid://by8b6ktef5cr8" path="res://scenes/ui/deadlock_notifyer.gd" id="1_kig8k"]
+[ext_resource type="FontFile" uid="uid://b5bn34o3h4i00" path="res://assets/fonts/OpenDyslexic-Regular.otf" id="2_vbrcc"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kig8k"]
+
+[node name="DeadlockNotifyer" type="Node2D" unique_id=1011323386]
+script = ExtResource("1_kig8k")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1379918680]
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer" unique_id=222809043]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -240.0
+offset_top = -112.0
+offset_right = 240.0
+offset_bottom = 112.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_kig8k")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/PanelContainer" unique_id=1252961760]
+layout_mode = 2
+theme_override_colors/default_color = Color(0.8677093, 0.17946935, 1.92523e-07, 1)
+theme_override_constants/outline_size = 27
+theme_override_fonts/normal_font = ExtResource("2_vbrcc")
+theme_override_font_sizes/normal_font_size = 104
+bbcode_enabled = true
+text = "[shake rate=10.0 level=30 connected=1]Stuck![/shake]
+"
+scroll_active = false

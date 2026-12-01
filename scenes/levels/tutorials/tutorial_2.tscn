@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bunx1brlktbxd" path="res://scripts/level.gd" id="1_8pad2"]
 [ext_resource type="PackedScene" uid="uid://2gww3woy0ukh" path="res://scenes/game_objects/cvd_camera.tscn" id="1_htkxo"]
+[ext_resource type="PackedScene" uid="uid://dkb3lg7bk5u0i" path="res://scenes/ui/deadlock_notifyer.tscn" id="2_f40nl"]
 [ext_resource type="Script" uid="uid://p2lbfpwpu5mb" path="res://scenes/game_objects/grid.gd" id="2_p23lr"]
 [ext_resource type="PackedScene" uid="uid://qg88fdcrj6sy" path="res://scenes/game_objects/walls.tscn" id="3_y53a8"]
 [ext_resource type="PackedScene" uid="uid://cuqomjcc84dsx" path="res://scenes/game_objects/box.tscn" id="4_cw8ci"]
@@ -63,6 +64,8 @@ _data = {
 
 [node name="Level" type="Node2D" unique_id=1177659242]
 script = ExtResource("1_8pad2")
+
+[node name="DeadlockNotifyer" parent="." unique_id=1011323386 instance=ExtResource("2_f40nl")]
 
 [node name="CvdCamera" parent="." unique_id=1028353294 instance=ExtResource("1_htkxo")]
 

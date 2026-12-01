@@ -14,6 +14,7 @@
 [ext_resource type="Material" uid="uid://sh4irilhl720" path="res://assets/materials/hues/hue1-2.tres" id="13_u0o2e"]
 [ext_resource type="PackedScene" uid="uid://bwnco00y4ru0f" path="res://scenes/game_objects/background.tscn" id="14_13qy9"]
 [ext_resource type="Material" uid="uid://yrrl8ieha7uw" path="res://assets/materials/hues/hue1-3.tres" id="14_qsqsr"]
+[ext_resource type="PackedScene" uid="uid://dkb3lg7bk5u0i" path="res://scenes/ui/deadlock_notifyer.tscn" id="15_u0o2e"]
 
 [node name="hue-2" type="Node2D" unique_id=1177659242]
 script = ExtResource("1_3xunk")
@@ -65,3 +66,5 @@ position = Vector2(160, 224)
 colour_1 = ExtResource("12_jj0i5")
 colour_2 = ExtResource("13_u0o2e")
 colour_3 = ExtResource("14_qsqsr")
+
+[node name="DeadlockNotifyer" parent="." unique_id=1011323386 instance=ExtResource("15_u0o2e")]

@@ -15,6 +15,7 @@ extends Node2D
 
 signal s_box_moved
 signal s_level_won
+signal s_deadlock_changed(deadlocked: bool)
 
 class Cell:
 	var objs: Array[GameObject]
@@ -22,9 +23,16 @@ class Cell:
 
 var grid : Array[Cell]
 var buttons : Array[PushButton]
+var pushables : Array[Pushable]
 var moveManager : MoveManager
 var safe_positions : Dictionary[GameObject.OBJ_COLOR, Dictionary]
+var is_deadlocked : bool = false
 
+func set_deadlocked(value: bool) -> void:
+	if is_deadlocked == value:
+		return
+	is_deadlocked = value
+	s_deadlock_changed.emit(is_deadlocked)
 
 # Centers camera to grid only if it does not have a set value
 func center_camera() -> void:
@@ -150,6 +158,8 @@ func load_grid_objs() -> void:
 			var pos := world_to_grid(child.position)
 			place_at(child, pos)
 			child.position = grid_to_world(pos) # Move the object to the nearest grid position
+			if child is Pushable:
+				pushables.append(child)
 			if child is PushButton && child.color != GameObject.OBJ_COLOR.NONE:
 				buttons.append(child)
 				child.s_activation.connect(check_win.unbind(1))
@@ -337,15 +347,28 @@ func check_deadPos(obj: Pushable) -> bool:
 	#Simple deadlock (box cant move due to walls)
 	if(!is_box_safe(obj)):
 		print("Simple deadlock detected")
+		
+		set_deadlocked(true)
 		return true
 	
 	#Freeze deadlock (box is immobilized on both axes and not on a matching goal)
 	if is_box_in_freeze_deadlock(obj):
 		print("Freeze deadlock detected")
+		
+		set_deadlocked(true)
 		return true
 	
 	#Corral deadlocks (Boxes sealing off nessisary path)
 	
+	return false
+	
+func check_all_box_deadPos() -> bool:
+	for pushable in pushables:
+		if(check_deadPos(pushable)):
+			set_deadlocked(true)
+			return true
+	
+	set_deadlocked(false)
 	return false
 
 func _enter_tree() -> void:

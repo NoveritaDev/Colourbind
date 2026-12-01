@@ -14,6 +14,7 @@
 [ext_resource type="Material" uid="uid://desobqv5ou7gb" path="res://assets/materials/hues/6-2.tres" id="12_eb8dq"]
 [ext_resource type="Material" uid="uid://bqps7sweikiyw" path="res://assets/materials/hues/hue4-3.tres" id="13_l8c12"]
 [ext_resource type="Material" uid="uid://dy2n4mjj58l26" path="res://assets/materials/hues/hue4-4.tres" id="14_s2qv0"]
+[ext_resource type="PackedScene" uid="uid://dkb3lg7bk5u0i" path="res://scenes/ui/deadlock_notifyer.tscn" id="15_eb8dq"]
 
 [node name="hue-5" type="Node2D" unique_id=1177659242]
 
@@ -73,3 +74,5 @@ colour_1 = ExtResource("11_aw8wd")
 colour_2 = ExtResource("12_eb8dq")
 colour_3 = ExtResource("13_l8c12")
 colour_4 = ExtResource("14_s2qv0")
+
+[node name="DeadlockNotifyer" parent="." unique_id=1011323386 instance=ExtResource("15_eb8dq")]
