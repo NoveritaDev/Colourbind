@@ -12,6 +12,7 @@ var levels: Array[String] = []
 var current := 0
 var sections: Array[Dictionary] = []
 var restarting := false
+var dialogue_typing := false
 
 func _ready() -> void:
 	for folder in LEVEL_FOLDERS:
@@ -34,6 +35,8 @@ func load_level(index: int) -> void:
 
 
 func restart() -> void:
+	if dialogue_typing:
+		return
 	restarting = true
 	get_tree().paused = false
 	get_tree().reload_current_scene()

@@ -52,6 +52,7 @@ func display_text(text : String):
 		dialogue.visible_characters = 0
 		typing_time = 0
 		typewriter.play()
+		LevelManager.dialogue_typing = true
 		while dialogue.visible_characters < dialogue.get_total_character_count():
 			if dialogue.text[dialogue.visible_characters] == "/":
 				dialogue.text = dialogue.text.erase(dialogue.visible_characters, 1)
@@ -66,6 +67,7 @@ func display_text(text : String):
 				target = next_pause
 			dialogue.visible_characters = target
 			await get_tree().process_frame
+		LevelManager.dialogue_typing = false
 		typewriter.stop()
 		next_icon.show()
 		await continue_dialogue
@@ -73,6 +75,10 @@ func display_text(text : String):
 	next_icon.hide()
 	get_tree().paused = false
 	dialogue_finished.emit()
+
+
+func _exit_tree() -> void:
+	LevelManager.dialogue_typing = false
 
 
 func _unhandled_input(event: InputEvent) -> void:
