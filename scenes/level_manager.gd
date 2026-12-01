@@ -3,7 +3,8 @@ extends Node
 const LEVEL_FOLDERS := [
 	"res://scenes/levels/tutorials/",
 	"res://scenes/levels/hue/",
-	"res://scenes/levels/"
+	"res://scenes/levels/",
+	"res://scenes/levels/nova_levels/",
 ]
 const LEVEL_SELECT := "res://scenes/ui/level_select.tscn"
 
