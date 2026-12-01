@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cuqomjcc84dsx"]
 
 [ext_resource type="Script" uid="uid://6u7smwwwwxul" path="res://scenes/game_objects/box.gd" id="1_761wl"]
-[ext_resource type="Texture2D" uid="uid://dtk46i15pw8yj" path="res://assets/textures/box.png" id="2_761wl"]
+[ext_resource type="Texture2D" uid="uid://dem5m8oe6lu13" path="res://assets/textures/box.png" id="2_761wl"]
 
 [node name="Box" type="Node2D" unique_id=874453324]
 texture_filter = 1

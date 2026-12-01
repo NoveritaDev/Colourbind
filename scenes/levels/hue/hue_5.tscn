@@ -12,52 +12,11 @@
 [ext_resource type="Material" uid="uid://crig00m5k0smv" path="res://assets/materials/hues/hue5-1.tres" id="11_lf7c0"]
 [ext_resource type="Material" uid="uid://b80s6a7wxqw1t" path="res://assets/materials/hues/hue5-2.tres" id="12_8nmp0"]
 [ext_resource type="Script" uid="uid://davnqp7h8jtdw" path="res://scripts/transition_cutscene.gd" id="12_ggtvi"]
-[ext_resource type="FontFile" uid="uid://b5bn34o3h4i00" path="res://assets/fonts/OpenDyslexic-Regular.otf" id="13_8nmp0"]
-[ext_resource type="Texture2D" uid="uid://c7g5d5ymebejo" path="res://icon.svg" id="13_ttgkg"]
 [ext_resource type="Material" uid="uid://sd51ecief0el" path="res://assets/materials/hues/hue5-3.tres" id="13_x4x4a"]
-[ext_resource type="Texture2D" uid="uid://cr5nd7whwtakc" path="res://assets/textures/dialogue/steel_frame.png" id="14_8l8fj"]
 [ext_resource type="Material" uid="uid://dsjnng4prshhp" path="res://assets/materials/hues/hue5-4.tres" id="14_ttgkg"]
-[ext_resource type="Script" uid="uid://meduxdv8w5ru" path="res://scripts/typewriterEffect.gd" id="14_x4x4a"]
 [ext_resource type="PackedScene" uid="uid://bwnco00y4ru0f" path="res://scenes/game_objects/background.tscn" id="15_a3db4"]
-[ext_resource type="AudioStream" uid="uid://hky5a24fadrg" path="res://assets/audio/Typewriter.wav" id="15_ttgkg"]
+[ext_resource type="PackedScene" uid="uid://codkklieiwwqu" path="res://scenes/ui/dialogue_box.tscn" id="16_dlgbx"]
 [ext_resource type="PackedScene" uid="uid://dkb3lg7bk5u0i" path="res://scenes/ui/deadlock_notifyer.tscn" id="21_mjine"]
-
-[sub_resource type="Animation" id="Animation_8nmp0"]
-resource_name = "Hue_5_TypeWriter"
-length = 4.5333333
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../SpeakerText:visible_ratio")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.7097, 0.93, 2.99, 3.4, 4.5333333),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [0.0, 0.17741962, 0.177, 0.7475, 0.748, 1.0]
-}
-
-[sub_resource type="Animation" id="Animation_x4x4a"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("../SpeakerText:visible_ratio")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.0]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_8l8fj"]
-_data = {
-&"Hue_5_TypeWriter": SubResource("Animation_8nmp0"),
-&"RESET": SubResource("Animation_x4x4a")
-}
 
 [node name="hue-5" type="Node2D" unique_id=1177659242]
 script = ExtResource("12_ggtvi")
@@ -72,7 +31,7 @@ grid_height = 8
 [node name="Background" parent="Grid" unique_id=978619325 instance=ExtResource("15_a3db4")]
 
 [node name="Walls" parent="Grid" unique_id=848851813 instance=ExtResource("4_s18qt")]
-tile_map_data = PackedByteArray("AAAAAAAAAAAGAAAAAAAAAAEAAAAAAAIAAAAAAAIAAAAAAAIAAAAAAAMAAAAAAAIAAAAAAAQAAAAAAAIAAAAAAAUAAAAAAAIAAAAAAAYAAAAAAAIAAAAAAAcAAAAGAAEAAAABAAcAAAACAAMAAAACAAcAAAACAAMAAAADAAcAAAAFAAEAAAAEAAcAAAACAAMAAAAFAAcAAAACAAMAAAAGAAcAAAAFAAEAAAAHAAcAAAACAAMAAAAIAAcAAAACAAMAAAAJAAcAAAAHAAEAAAABAAAAAAACAAMAAAACAAAAAAACAAMAAAAEAAAAAAACAAMAAAAFAAAAAAACAAMAAAAGAAAAAAAEAAAAAAAHAAAAAAACAAMAAAAIAAAAAAACAAMAAAAJAAAAAAAHAAAAAAAJAAEAAAAAAAIAAAAJAAIAAAAAAAIAAAAJAAMAAAAAAAIAAAAJAAQAAAAAAAIAAAAJAAUAAAAAAAIAAAAJAAYAAAAAAAIAAAAFAAIAAAACAAMAAAAEAAIAAAACAAMAAAAGAAIAAAAHAAEAAAADAAIAAAAGAAEAAAAEAAUAAAACAAMAAAAFAAUAAAACAAMAAAAGAAUAAAAHAAAAAAADAAUAAAAGAAAAAAAGAAYAAAAAAAIAAAADAAYAAAAAAAIAAAADAAEAAAAAAAIAAAAGAAEAAAAAAAIAAAADAAAAAAAEAAAAAAA=")
+tile_map_data = PackedByteArray("AAAAAAAAAAAGAAAAAAAAAAEAAAAAAAIAAAAAAAIAAAAAAAIAAAAAAAMAAAAAAAIAAAAAAAQAAAAAAAIAAAAAAAUAAAAAAAIAAAAAAAYAAAAAAAIAAAAAAAcAAAAGAAEAAAABAAcAAAACAAMAAAACAAcAAAACAAMAAAADAAcAAAAFAAEAAAAEAAcAAAACAAMAAAAFAAcAAAACAAMAAAAGAAcAAAAFAAEAAAAHAAcAAAACAAMAAAAIAAcAAAACAAMAAAAJAAcAAAAHAAEAAAABAAAAAAACAAMAAAACAAAAAAACAAMAAAAEAAAAAAACAAMAAAAFAAAAAAACAAMAAAAHAAAAAAACAAMAAAAIAAAAAAACAAMAAAAJAAAAAAAHAAAAAAAJAAEAAAAAAAIAAAAJAAIAAAAAAAIAAAAJAAMAAAAAAAIAAAAJAAQAAAAAAAIAAAAJAAUAAAAAAAIAAAAJAAYAAAAAAAIAAAAFAAIAAAACAAMAAAAEAAIAAAACAAMAAAAGAAIAAAAHAAEAAAADAAIAAAAGAAEAAAAEAAUAAAACAAMAAAAFAAUAAAACAAMAAAAGAAUAAAAHAAAAAAADAAUAAAAGAAAAAAAGAAYAAAAAAAIAAAADAAYAAAAAAAIAAAADAAEAAAAAAAIAAAAGAAEAAAAAAAIAAAADAAAAAAAEAAAAAAAGAAAAAAAEAAAAAAA=")
 
 [node name="Button" parent="Grid" unique_id=1203081120 instance=ExtResource("6_8nmp0")]
 position = Vector2(96, 96)
@@ -119,64 +78,14 @@ colour_2 = ExtResource("12_8nmp0")
 colour_3 = ExtResource("13_x4x4a")
 colour_4 = ExtResource("14_ttgkg")
 
-[node name="Dialogue" type="Node2D" parent="." unique_id=296723019]
-visible = false
-position = Vector2(8, 376)
-
-[node name="ColorRect" type="ColorRect" parent="Dialogue" unique_id=1459457872]
-offset_left = -240.0
-offset_top = -222.0
-offset_right = 872.0
-offset_bottom = -38.0
-color = Color(0.012617188, 0.012617188, 0.012617188, 0.85)
-
-[node name="SpeakerThumbnail" type="Sprite2D" parent="Dialogue" unique_id=114136293]
-position = Vector2(-146, -127.99999)
-scale = Vector2(0.9062501, 0.9062502)
-texture = ExtResource("13_ttgkg")
-
-[node name="BorderLeft" type="Sprite2D" parent="Dialogue" unique_id=1914015504]
-position = Vector2(-225.25, -128)
-scale = Vector2(0.13235278, 0.2777778)
-texture = ExtResource("14_8l8fj")
-
-[node name="BorderRight" type="Sprite2D" parent="Dialogue" unique_id=1874827728]
-position = Vector2(856, -126)
-scale = Vector2(0.13235295, 0.2777778)
-texture = ExtResource("14_8l8fj")
-
-[node name="BorderTop" type="Sprite2D" parent="Dialogue" unique_id=1934473166]
-position = Vector2(308.4982, -207.65314)
-rotation = 1.5707964
-scale = Vector2(0.10104137, 1.9249007)
-texture = ExtResource("14_8l8fj")
-
-[node name="BorderBottom" type="Sprite2D" parent="Dialogue" unique_id=2133037675]
-position = Vector2(308.31842, -49.664825)
-rotation = 1.5707964
-scale = Vector2(0.07519953, 1.9242766)
-texture = ExtResource("14_8l8fj")
-
-[node name="SpeakerText" type="RichTextLabel" parent="." unique_id=1364498538]
-offset_left = -64.0
-offset_top = 168.0
-offset_right = 856.0
-offset_bottom = 328.0
-theme_override_fonts/normal_font = ExtResource("13_8nmp0")
-theme_override_font_sizes/normal_font_size = 32
-text = "Hey Buddy, looks like you've 
-stopped progressing. What's going on?"
-vertical_alignment = 1
-visible_characters = 0
-visible_ratio = 0.0
-
-[node name="TypewriterEffect" type="AnimationPlayer" parent="." unique_id=124747474]
-root_node = NodePath("../Grid")
-libraries/ = SubResource("AnimationLibrary_8l8fj")
-script = ExtResource("14_x4x4a")
-
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=615948416]
-stream = ExtResource("15_ttgkg")
-volume_db = -2.737
-
 [node name="DeadlockNotifyer" parent="." unique_id=1011323386 instance=ExtResource("21_mjine")]
+
+[node name="Dialogue box" parent="." unique_id=1246570147 instance=ExtResource("16_dlgbx")]
+offset_left = -200.0
+offset_right = -200.0
+text = "Hey Buddy,/ looks like you've
+stopped progressing./ What's going on?
+|
+What!?/ You can't tell them apart?/
+Hmm let me come down there and sort things out"
+play_on_start = false

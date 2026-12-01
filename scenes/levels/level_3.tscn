@@ -15,7 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://bwnco00y4ru0f" path="res://scenes/game_objects/background.tscn" id="13_0h8h8"]
 [ext_resource type="PackedScene" uid="uid://dkb3lg7bk5u0i" path="res://scenes/ui/deadlock_notifyer.tscn" id="14_t4txi"]
 
-[node name="Level3" type="Node2D" unique_id=615450944]
+[node name="Level01" type="Node2D" unique_id=615450944]
 
 [node name="CvdCamera" parent="." unique_id=1028353294 instance=ExtResource("1_cw75u")]
 

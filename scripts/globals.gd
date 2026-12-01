@@ -1,6 +1,7 @@
 extends Node
 
 var stop_cvd_cycle: bool = false
+var dialogue_active: bool = false
 
 var tracked_actions: Array[StringName] = []
 var history: Array[Dictionary] = []

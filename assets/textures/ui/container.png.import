@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cr5nd7whwtakc"
-path="res://.godot/imported/steel_frame.png-65025e93766e17b74c80d611346ae67b.ctex"
+uid="uid://b0bnij3k6wdst"
+path="res://.godot/imported/container.png-e98ed570677ca9b1d218c106f8108215.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/dialogue/steel_frame.png"
-dest_files=["res://.godot/imported/steel_frame.png-65025e93766e17b74c80d611346ae67b.ctex"]
+source_file="res://assets/textures/ui/container.png"
+dest_files=["res://.godot/imported/container.png-e98ed570677ca9b1d218c106f8108215.ctex"]
 
 [params]
 
