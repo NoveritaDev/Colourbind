@@ -2,7 +2,14 @@
 
 [ext_resource type="Script" uid="uid://p2lbfpwpu5mb" path="res://scenes/game_objects/grid.gd" id="1_sr5c7"]
 [ext_resource type="PackedScene" uid="uid://qg88fdcrj6sy" path="res://scenes/game_objects/walls.tscn" id="2_sg3kw"]
-[ext_resource type="PackedScene" uid="uid://bwnco0zy4ruzf" path="res://scenes/game_objects/background.tscn" id="3_em7tc"]
+[ext_resource type="PackedScene" uid="uid://bwnco00y4ru0f" path="res://scenes/game_objects/background.tscn" id="3_em7tc"]
+[ext_resource type="AudioStream" uid="uid://cshtcvvxoguno" path="res://assets/audio/boxMove.mp3" id="4_jvvt4"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_4wfvb"]
+playback_mode = 1
+random_pitch = 1.0905077
+streams_count = 1
+stream_0/stream = ExtResource("4_jvvt4")
 
 [node name="Grid" type="Node2D" unique_id=2044820807]
 script = ExtResource("1_sr5c7")
@@ -10,3 +17,7 @@ script = ExtResource("1_sr5c7")
 [node name="Background" parent="." unique_id=978619325 instance=ExtResource("3_em7tc")]
 
 [node name="Walls" parent="." unique_id=848851813 instance=ExtResource("2_sg3kw")]
+
+[node name="boxMoveSound" type="AudioStreamPlayer" parent="." unique_id=189523775]
+stream = SubResource("AudioStreamRandomizer_4wfvb")
+max_polyphony = 10

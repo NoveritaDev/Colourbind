@@ -10,7 +10,7 @@ extends Node2D
 @export_range(1, 256) var tile_size : int = 64
 @warning_ignore("integer_division")
 @onready var tile_offset := tile_size / 2
-
+@onready var box_move_sound: AudioStreamPlayer = $boxMoveSound
 @export var camera_offset := Vector2.ZERO
 
 signal s_box_moved
@@ -131,6 +131,8 @@ func push(pos: Vector2i, dir: Vector2i, max_recurs: int) -> bool:
 		if obj is Pushable:
 			moveManager.add_move(obj, dir)
 			move(obj, pos + dir)
+			if(box_move_sound != null):
+				box_move_sound.play()	
 			check_deadPos(obj)
 	
 	# Only emit the signal to check at the end of the recursion
@@ -143,7 +145,8 @@ func push(pos: Vector2i, dir: Vector2i, max_recurs: int) -> bool:
 	# Any empty space cascades back pushing all objects forward
 	# Any blocked space cascades back halting all object movement
 	# Starts at player next position and goes until reaching a stop cell
-
+	
+	
 func load_grid() -> void:
 	for y in range(grid_height):
 		for x in range(grid_width):
