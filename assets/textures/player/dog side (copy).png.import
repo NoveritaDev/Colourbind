@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dtal3445ekgx2"
-path="res://.godot/imported/dialogue_box.png-1f997325ab560d43f518f54899be6dd7.ctex"
+uid="uid://bwcianbbn27ol"
+path="res://.godot/imported/dog side (copy).png-644eed1df2d2572ba9dee4c89af1bd17.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/ui/dialogue_box.png"
-dest_files=["res://.godot/imported/dialogue_box.png-1f997325ab560d43f518f54899be6dd7.ctex"]
+source_file="res://assets/textures/player/dog side (copy).png"
+dest_files=["res://.godot/imported/dog side (copy).png-644eed1df2d2572ba9dee4c89af1bd17.ctex"]
 
 [params]
 

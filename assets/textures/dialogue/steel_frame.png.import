@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://co8oryep1pqsq"
-path="res://.godot/imported/container_inverted.png-8fb5edef0a3b385b6e3f4f9654963c43.ctex"
+uid="uid://cr5nd7whwtakc"
+path="res://.godot/imported/steel_frame.png-65025e93766e17b74c80d611346ae67b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/ui/container_inverted.png"
-dest_files=["res://.godot/imported/container_inverted.png-8fb5edef0a3b385b6e3f4f9654963c43.ctex"]
+source_file="res://assets/textures/dialogue/steel_frame.png"
+dest_files=["res://.godot/imported/steel_frame.png-65025e93766e17b74c80d611346ae67b.ctex"]
 
 [params]
 

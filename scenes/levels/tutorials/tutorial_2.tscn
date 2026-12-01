@@ -1,6 +1,8 @@
 [gd_scene format=4 uid="uid://b504gvgylejsv"]
 
+[ext_resource type="Script" uid="uid://bunx1brlktbxd" path="res://scripts/level.gd" id="1_8pad2"]
 [ext_resource type="PackedScene" uid="uid://2gww3woy0ukh" path="res://scenes/game_objects/cvd_camera.tscn" id="1_htkxo"]
+[ext_resource type="PackedScene" uid="uid://dkb3lg7bk5u0i" path="res://scenes/ui/deadlock_notifyer.tscn" id="2_f40nl"]
 [ext_resource type="Script" uid="uid://p2lbfpwpu5mb" path="res://scenes/game_objects/grid.gd" id="2_p23lr"]
 [ext_resource type="PackedScene" uid="uid://qg88fdcrj6sy" path="res://scenes/game_objects/walls.tscn" id="3_y53a8"]
 [ext_resource type="PackedScene" uid="uid://cuqomjcc84dsx" path="res://scenes/game_objects/box.tscn" id="4_cw8ci"]
@@ -8,15 +10,62 @@
 [ext_resource type="PackedScene" uid="uid://bb7yi4mxkv7q3" path="res://scenes/player.tscn" id="6_xh4mi"]
 [ext_resource type="PackedScene" uid="uid://c8tvnqlumv3n7" path="res://scenes/ui/hud.tscn" id="7_2eey3"]
 [ext_resource type="PackedScene" uid="uid://csfgkbaoyiysn" path="res://scenes/game_objects/SceneMaterialManager.tscn" id="8_51qki"]
+[ext_resource type="Texture2D" uid="uid://c7g5d5ymebejo" path="res://icon.svg" id="10_c6oxi"]
+[ext_resource type="Texture2D" uid="uid://cr5nd7whwtakc" path="res://assets/textures/dialogue/steel_frame.png" id="11_f40nl"]
+[ext_resource type="FontFile" uid="uid://b5bn34o3h4i00" path="res://assets/fonts/OpenDyslexic-Regular.otf" id="11_p23lr"]
 [ext_resource type="PackedScene" uid="uid://deoliglyr7slk" path="res://scenes/move_manager.tscn" id="12_y53a8"]
 [ext_resource type="Material" uid="uid://c62sn8ve51gvi" path="res://assets/materials/hues/hue2-1.tres" id="13_8pad2"]
 [ext_resource type="Material" uid="uid://sh4irilhl720" path="res://assets/materials/hues/hue1-2.tres" id="14_ro01v"]
+[ext_resource type="Script" uid="uid://meduxdv8w5ru" path="res://scripts/typewriterEffect.gd" id="15_57xax"]
 [ext_resource type="Material" uid="uid://do57rb5pwt1ap" path="res://assets/materials/hues/hue2-3.tres" id="15_c6oxi"]
+[ext_resource type="AudioStream" uid="uid://hky5a24fadrg" path="res://assets/audio/Typewriter.wav" id="16_8pad2"]
 [ext_resource type="PackedScene" uid="uid://bwnco00y4ru0f" path="res://scenes/game_objects/background.tscn" id="16_qjzx9"]
-[ext_resource type="PackedScene" uid="uid://codkklieiwwqu" path="res://scenes/ui/dialogue_box.tscn" id="18_ccsb8"]
-[ext_resource type="PackedScene" uid="uid://dkb3lg7bk5u0i" path="res://scenes/ui/deadlock_notifyer.tscn" id="2_f40nl"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_quffy"]
+font = ExtResource("11_p23lr")
+font_size = 32
+
+[sub_resource type="Animation" id="Animation_57xax"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../SpeakerText:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_d66pk"]
+resource_name = "TUT2_typewriter"
+length = 4.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../SpeakerText:visible_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.58, 1.0333, 4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.145, 0.147, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ccsb8"]
+_data = {
+&"RESET": SubResource("Animation_57xax"),
+&"TUT2_typewriter": SubResource("Animation_d66pk")
+}
 
 [node name="Level" type="Node2D" unique_id=1177659242]
+script = ExtResource("1_8pad2")
+
+[node name="DeadlockNotifyer" parent="." unique_id=1011323386 instance=ExtResource("2_f40nl")]
 
 [node name="CvdCamera" parent="." unique_id=1028353294 instance=ExtResource("1_htkxo")]
 
@@ -42,6 +91,44 @@ color = 1
 [node name="Player" parent="Grid" unique_id=187205818 instance=ExtResource("6_xh4mi")]
 position = Vector2(160, 160)
 
+[node name="Instructions" type="Label" parent="Grid" unique_id=417394852]
+visible = false
+offset_left = -187.0
+offset_top = -188.0
+offset_right = 835.0
+offset_bottom = -64.0
+text = "Good job. Now I want you to cross
+the pickup zone to grab the box"
+label_settings = SubResource("LabelSettings_quffy")
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="SpeakerThumbnail" type="Sprite2D" parent="Grid" unique_id=1287093350]
+position = Vector2(-144, -128)
+texture = ExtResource("10_c6oxi")
+
+[node name="BorderLeft" type="Sprite2D" parent="Grid" unique_id=1770495315]
+position = Vector2(-225.25, -128)
+scale = Vector2(0.13235278, 0.2777778)
+texture = ExtResource("11_f40nl")
+
+[node name="BorderRight" type="Sprite2D" parent="Grid" unique_id=6058501]
+position = Vector2(841.25, -128)
+scale = Vector2(0.13235295, 0.2777778)
+texture = ExtResource("11_f40nl")
+
+[node name="BorderTop" type="Sprite2D" parent="Grid" unique_id=364985259]
+position = Vector2(308.4982, -207.65314)
+rotation = 1.5707964
+scale = Vector2(0.10104137, 1.9249007)
+texture = ExtResource("11_f40nl")
+
+[node name="BorderBottom" type="Sprite2D" parent="Grid" unique_id=540505978]
+position = Vector2(308.31842, -49.664825)
+rotation = 1.5707964
+scale = Vector2(0.07519953, 1.9242766)
+texture = ExtResource("11_f40nl")
+
 [node name="HUD" parent="." unique_id=446530125 instance=ExtResource("7_2eey3")]
 
 [node name="MoveManager" parent="." unique_id=957101793 instance=ExtResource("12_y53a8")]
@@ -51,12 +138,23 @@ colour_1 = ExtResource("13_8pad2")
 colour_2 = ExtResource("14_ro01v")
 colour_3 = ExtResource("15_c6oxi")
 
-[node name="DeadlockNotifyer" parent="." unique_id=1011323386 instance=ExtResource("2_f40nl")]
-
-[node name="Dialogue box" parent="." unique_id=1246570147 instance=ExtResource("18_ccsb8")]
-offset_left = -202.0
-offset_top = -179.0
-offset_right = -202.0
-offset_bottom = -179.0
-text = "Good job./ Now I want you to cross
+[node name="SpeakerText" type="RichTextLabel" parent="." unique_id=1579910537]
+offset_left = -69.0
+offset_top = -190.0
+offset_right = 835.0
+offset_bottom = -66.0
+theme_override_fonts/normal_font = ExtResource("11_p23lr")
+theme_override_font_sizes/normal_font_size = 32
+text = "Good job. Now I want you to cross
 the pickup zone to grab the box"
+vertical_alignment = 1
+visible_characters = 0
+visible_ratio = 0.0
+
+[node name="TypewriterEffect" type="AnimationPlayer" parent="." unique_id=957113788]
+root_node = NodePath("../Grid")
+libraries/ = SubResource("AnimationLibrary_ccsb8")
+script = ExtResource("15_57xax")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1932420926]
+stream = ExtResource("16_8pad2")
