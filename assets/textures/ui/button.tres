@@ -1,0 +1,33 @@
+[gd_resource type="Theme" format=3 uid="uid://bndgvcy7syhmt"]
+
+[ext_resource type="Texture2D" uid="uid://co8oryep1pqsq" path="res://assets/textures/ui/container_inverted.png" id="2_ayyx6"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_byfgr"]
+texture = ExtResource("2_ayyx6")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ayyx6"]
+texture = ExtResource("2_ayyx6")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+modulate_color = Color(1.1638972, 1.1638972, 1.1638972, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_i85da"]
+texture = ExtResource("2_ayyx6")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+modulate_color = Color(1.353256, 1.353256, 1.353256, 1)
+
+[resource]
+Button/styles/disabled = SubResource("StyleBoxTexture_byfgr")
+Button/styles/focus = SubResource("StyleBoxTexture_byfgr")
+Button/styles/hover = SubResource("StyleBoxTexture_ayyx6")
+Button/styles/normal = SubResource("StyleBoxTexture_byfgr")
+Button/styles/pressed = SubResource("StyleBoxTexture_i85da")
