@@ -20,40 +20,40 @@
 
 [node name="Grid" type="Node2D" parent="." unique_id=2044820807]
 script = ExtResource("2_tqv5a")
-grid_width = 9
-grid_height = 9
+grid_width = 7
+grid_height = 7
 
 [node name="Background" parent="Grid" unique_id=978619325 instance=ExtResource("3_ppjov")]
 
 [node name="Walls" parent="Grid" unique_id=848851813 instance=ExtResource("4_pafwe")]
-tile_map_data = PackedByteArray("AAAEAAAAAAACAAMAAAAFAAAAAAACAAMAAAAGAAAAAAAHAAAAAAADAAAAAAAGAAAAAAADAAEAAAAHAAEAAAAGAAEAAAAGAAEAAAAHAAEAAAACAAMAAAAIAAEAAAAHAAAAAAAIAAIAAAAAAAIAAAAIAAMAAAAAAAIAAAAIAAQAAAAHAAEAAAAHAAQAAAAGAAAAAAAHAAUAAAAAAAIAAAAHAAYAAAAHAAEAAAAGAAYAAAACAAMAAAAFAAYAAAACAAMAAAAEAAYAAAACAAMAAAADAAYAAAAGAAEAAAADAAUAAAAHAAAAAAACAAUAAAAGAAEAAAACAAQAAAAAAAIAAAACAAMAAAAAAAIAAAACAAIAAAAAAAIAAAACAAEAAAAGAAAAAAA=")
+tile_map_data = PackedByteArray("AAABAAAAAAALAAIAAAAAAAAAAAABAAAAAAABAAEAAAADAAIAAAAAAAEAAAAGAAIAAAAAAAIAAAAAAAIAAAAAAAMAAAAAAAIAAAAAAAQAAAAAAAIAAAABAAUAAAADAAAAAAAAAAUAAAAKAAIAAAABAAYAAAAGAAMAAAAAAAYAAAABAAIAAAACAAYAAAACAAMAAAACAAAAAAACAAMAAAADAAAAAAACAAMAAAADAAYAAAACAAMAAAAEAAAAAAACAAMAAAAEAAYAAAACAAMAAAAFAAAAAAAHAAIAAAAFAAEAAAABAAIAAAAFAAYAAAACAAMAAAAGAAAAAAACAAAAAAAGAAEAAAACAAIAAAAGAAQAAAABAAAAAAAGAAUAAAABAAEAAAAGAAYAAAAKAAMAAAAHAAAAAAADAAAAAAAHAAEAAAALAAMAAAAHAAIAAAAAAAIAAAAHAAMAAAAAAAIAAAAHAAQAAAAHAAMAAAAHAAUAAAADAAEAAAAHAAYAAAADAAIAAAA=")
 
 [node name="Button" parent="Grid" unique_id=1203081120 instance=ExtResource("5_gf2l7")]
-position = Vector2(352, 160)
+position = Vector2(225, 159)
 color = 2
 
 [node name="Button2" parent="Grid" unique_id=946785190 instance=ExtResource("5_gf2l7")]
-position = Vector2(287, 224)
+position = Vector2(160, 223)
 color = 3
 
 [node name="Button3" parent="Grid" unique_id=506749543 instance=ExtResource("5_gf2l7")]
-position = Vector2(352, 283)
+position = Vector2(225, 282)
 color = 1
 
 [node name="Box" parent="Grid" unique_id=874453324 instance=ExtResource("6_glmj6")]
-position = Vector2(288, 283)
+position = Vector2(161, 282)
 color = 2
 
 [node name="Box2" parent="Grid" unique_id=1267091128 instance=ExtResource("6_glmj6")]
-position = Vector2(352, 224)
+position = Vector2(225, 223)
 color = 3
 
 [node name="Box3" parent="Grid" unique_id=674441133 instance=ExtResource("6_glmj6")]
-position = Vector2(288, 160)
+position = Vector2(161, 159)
 color = 1
 
 [node name="Player" parent="Grid" unique_id=187205818 instance=ExtResource("7_cfbu6")]
-position = Vector2(224, 224)
+position = Vector2(97, 223)
 
 [node name="HUD" parent="." unique_id=446530125 instance=ExtResource("8_bvftm")]
 
