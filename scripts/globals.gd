@@ -1,15 +1,19 @@
 extends Node
 
 var stop_cvd_cycle: bool = false
-var dialogue_active: bool = false
+var menu_open := false
+var dialogue_blocking := false  # dialogue has more pages to show
 
 var tracked_actions: Array[StringName] = []
 var history: Array[Dictionary] = []
 const RESULTS_SCENE: PackedScene = preload("res://scenes/ResultsScreen.tscn")
 var active_viewer: Control = null
 
+func input_blocked() -> bool:
+	return menu_open or dialogue_blocking
+
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_echo():
+	if event.is_echo() or input_blocked():
 		return
 		
 	if event.is_action_pressed(&"get_results"):

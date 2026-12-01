@@ -8,7 +8,6 @@
 [ext_resource type="AudioStream" uid="uid://hky5a24fadrg" path="res://assets/audio/Typewriter.wav" id="5_h44io"]
 
 [node name="Dialogue box" type="Control" unique_id=1246570147]
-process_mode = 3
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

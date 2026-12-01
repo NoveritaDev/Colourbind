@@ -44,7 +44,14 @@ func undo() -> void:
 	GRID.moveManager.undo()
 
 
+func restart() -> void:
+	while not GRID.moveManager.turnList.is_empty():
+		undo()
+
+
 func _physics_process(delta: float) -> void:
+	if Globals.input_blocked():
+		return
 	if Input.is_action_just_pressed("move_up"):
 		move(Vector2i.UP)
 	if Input.is_action_just_pressed("move_down"):

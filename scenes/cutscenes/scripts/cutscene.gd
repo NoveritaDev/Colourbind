@@ -42,7 +42,7 @@ func move(who: String, pos: Vector2, seconds := 0.5) -> void:
 
 func _tween(who: String, property: String, value, seconds: float) -> void:
 	character(who).show()
-	await create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).tween_property(character(who), property, value, seconds).finished
+	await create_tween().tween_property(character(who), property, value, seconds).finished
 
 
 func set_background(texture: Texture2D) -> void:

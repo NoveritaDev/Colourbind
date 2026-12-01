@@ -4,7 +4,6 @@ extends CanvasLayer
 @onready var end_of_level_menu: Control = $Control/EndOfLevelMenu
 
 var won := false
-var pause_state := false
 
 func _ready() -> void:
 	if is_instance_valid(GameObject.GRID):
@@ -23,18 +22,20 @@ func _unhandled_input(event: InputEvent) -> void:
 func _on_level_won() -> void:
 	won = true
 	end_of_level_menu.show()
-	get_tree().paused = true
+	Globals.menu_open = true
 
 func open_settings() -> void:
 	if won:
 		return
 	settings_menu.show()
-	pause_state = get_tree().paused
-	get_tree().paused = true
+	Globals.menu_open = true
 
 func close_settings() -> void:
 	settings_menu.hide()
-	get_tree().paused = pause_state
+	Globals.menu_open = false
+
+func _exit_tree() -> void:
+	Globals.menu_open = false
 
 func _on_settings_button_pressed() -> void:
 	open_settings()
