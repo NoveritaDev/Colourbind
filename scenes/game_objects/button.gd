@@ -3,11 +3,14 @@ extends GameObject
 
 var activated : bool
 
+@onready var push_sound: AudioStreamPlayer = $pushSound
+
 signal s_activation(change: bool)
 
 func press() -> void:
 	activated = true
 	s_activation.emit(activated)
+	push_sound.play()
 	print("Pressed!") #**
 
 func depress() -> void:
