@@ -4,10 +4,13 @@ extends Control
 @export var font_size : int = 24
 @export var pause_delay : float = 0.5
 @export var play_on_start := true
+@export var idle_texture : Texture2D
+@export var talking_texture : Texture2D
 @onready var dialogue : RichTextLabel = %Text
 @onready var typewriter = %AudioStreamPlayer
 @onready var next_icon = %NextIcon
-@onready var dim = %Dim
+@onready var idle = %Idle
+@onready var talking = %Talking
 
 
 var typing_speed : float = 40
@@ -19,8 +22,11 @@ signal dialogue_finished
 
 
 func _ready() -> void:
+	if idle_texture:
+		idle.texture = idle_texture
+	if talking_texture:
+		talking.texture = talking_texture
 	if LevelManager.restarting:
-		dim.hide()
 		next_icon.hide()
 		dialogue.visible_characters = -1
 		var page := text.split("|")
@@ -39,11 +45,12 @@ func start() -> void:
 	dialogue.add_theme_font_size_override("normal_font_size", font_size)
 	get_tree().paused = true
 	await get_tree().create_timer(0.5).timeout
+	if not is_inside_tree():
+		return
 	display_text(text)
 
 
 func display_text(text : String):
-	dim.show()
 	show()
 	get_tree().paused = true
 	for page in text.split("|"):
@@ -53,12 +60,20 @@ func display_text(text : String):
 		typing_time = 0
 		typewriter.play()
 		LevelManager.dialogue_typing = true
+		idle.hide()
+		talking.show()
 		while dialogue.visible_characters < dialogue.get_total_character_count():
 			if dialogue.text[dialogue.visible_characters] == "/":
 				dialogue.text = dialogue.text.erase(dialogue.visible_characters, 1)
 				typewriter.stop()
+				idle.show()
+				talking.hide()
 				await get_tree().create_timer(pause_delay).timeout
+				if not is_inside_tree():
+					return
 				typewriter.play()
+				idle.hide()
+				talking.show()
 				typing_time = (dialogue.visible_characters + 1) / typing_speed
 			typing_time += get_process_delta_time()
 			var target := int(typing_speed * typing_time)
@@ -67,11 +82,16 @@ func display_text(text : String):
 				target = next_pause
 			dialogue.visible_characters = target
 			await get_tree().process_frame
+			if not is_inside_tree():
+				return
 		LevelManager.dialogue_typing = false
+		idle.show()
+		talking.hide()
 		typewriter.stop()
 		next_icon.show()
 		await continue_dialogue
-	dim.hide()
+		if not is_inside_tree():
+			return
 	next_icon.hide()
 	get_tree().paused = false
 	dialogue_finished.emit()

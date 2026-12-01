@@ -1,11 +1,11 @@
 extends Node
 
-const LEVEL_FOLDERS := [
-	"res://scenes/levels/tutorials/",
-	"res://scenes/levels/hue/",
-	"res://scenes/levels/",
-	"res://scenes/levels/nova_levels/",
-]
+const LEVEL_FOLDERS := {
+	"Tutorials": "res://scenes/levels/tutorials/",
+	"Hues": "res://scenes/levels/hue/",
+	"Nova levels": "res://scenes/levels/nova_levels",
+	"Other levels": "res://scenes/levels/",
+}
 const LEVEL_SELECT := "res://scenes/ui/level_select.tscn"
 
 var levels: Array[String] = []
@@ -15,12 +15,13 @@ var restarting := false
 var dialogue_typing := false
 
 func _ready() -> void:
-	for folder in LEVEL_FOLDERS:
+	for section_name in LEVEL_FOLDERS:
+		var folder: String = LEVEL_FOLDERS[section_name]
 		var files: Array[String] = []
 		for file in ResourceLoader.list_directory(folder):
 			if file.ends_with(".tscn"):
 				files.append(file)
-		var section := {"name": folder.trim_suffix("/").get_file(), "indices": []}
+		var section := {"name": section_name, "indices": []}
 		for file in files:
 			section["indices"].append(levels.size())
 			levels.append(folder + file)
