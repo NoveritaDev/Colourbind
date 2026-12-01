@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://p2lbfpwpu5mb" path="res://scenes/game_objects/grid.gd" id="8_8nmp0"]
 [ext_resource type="PackedScene" uid="uid://c8tvnqlumv3n7" path="res://scenes/ui/hud.tscn" id="8_ttgkg"]
 [ext_resource type="PackedScene" uid="uid://deoliglyr7slk" path="res://scenes/move_manager.tscn" id="9_8l8fj"]
+[ext_resource type="AudioStream" uid="uid://cshtcvvxoguno" path="res://assets/audio/boxMove.mp3" id="9_cfh2b"]
 [ext_resource type="PackedScene" uid="uid://csfgkbaoyiysn" path="res://scenes/game_objects/SceneMaterialManager.tscn" id="10_cfh2b"]
 [ext_resource type="Material" uid="uid://crig00m5k0smv" path="res://assets/materials/hues/hue5-1.tres" id="11_lf7c0"]
 [ext_resource type="Material" uid="uid://b80s6a7wxqw1t" path="res://assets/materials/hues/hue5-2.tres" id="12_8nmp0"]
@@ -17,6 +18,12 @@
 [ext_resource type="PackedScene" uid="uid://bwnco00y4ru0f" path="res://scenes/game_objects/background.tscn" id="15_a3db4"]
 [ext_resource type="PackedScene" uid="uid://codkklieiwwqu" path="res://scenes/ui/dialogue_box.tscn" id="16_dlgbx"]
 [ext_resource type="PackedScene" uid="uid://dkb3lg7bk5u0i" path="res://scenes/ui/deadlock_notifyer.tscn" id="21_mjine"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_xr1o0"]
+playback_mode = 1
+random_pitch = 1.0905077
+streams_count = 1
+stream_0/stream = ExtResource("9_cfh2b")
 
 [node name="hue-5" type="Node2D" unique_id=1177659242]
 script = ExtResource("12_ggtvi")
@@ -67,6 +74,10 @@ color = 4
 
 [node name="Player" parent="Grid" unique_id=187205818 instance=ExtResource("7_x4x4a")]
 position = Vector2(160, 288)
+
+[node name="boxMoveSound" type="AudioStreamPlayer" parent="Grid" unique_id=99135360]
+stream = SubResource("AudioStreamRandomizer_xr1o0")
+max_polyphony = 10
 
 [node name="HUD" parent="." unique_id=446530125 instance=ExtResource("8_ttgkg")]
 
