@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://d3ckwq4v5ymlc"]
+
+[ext_resource type="PackedScene" uid="uid://bpq146tjjauj0" path="res://scenes/game_objects/ComplexSceneMaterialManager.tscn" id="1_dg3ud"]
+[ext_resource type="PackedScene" uid="uid://2gww3woy0ukh" path="res://scenes/game_objects/cvd_camera.tscn" id="1_v8nm6"]
+[ext_resource type="Script" uid="uid://bghh7rhq1gxl" path="res://scripts/AccessibilityItem.gd" id="2_78bsl"]
+[ext_resource type="Script" uid="uid://p2lbfpwpu5mb" path="res://scenes/game_objects/grid.gd" id="2_d6bmo"]
+[ext_resource type="PackedScene" uid="uid://qg88fdcrj6sy" path="res://scenes/game_objects/walls.tscn" id="3_j5vav"]
+[ext_resource type="Texture2D" uid="uid://cvm25aee80e7x" path="res://assets/textures/patterns/drop.png" id="3_ofjxs"]
+[ext_resource type="Texture2D" uid="uid://cucx8m43qgt3x" path="res://assets/textures/patterns/dots.png" id="4_4yssw"]
+[ext_resource type="PackedScene" uid="uid://d28b4nu3hm2ji" path="res://scenes/game_objects/button.tscn" id="4_ac106"]
+[ext_resource type="PackedScene" uid="uid://cuqomjcc84dsx" path="res://scenes/game_objects/box.tscn" id="5_3do2y"]
+[ext_resource type="Texture2D" uid="uid://dsesst84nwk42" path="res://assets/textures/patterns/heart.png" id="5_ko4b2"]
+[ext_resource type="PackedScene" uid="uid://bb7yi4mxkv7q3" path="res://scenes/player.tscn" id="6_gwwxe"]
+[ext_resource type="Texture2D" uid="uid://bm43jsekd0bhr" path="res://assets/textures/patterns/hatching.png" id="6_yr3rf"]
+[ext_resource type="Texture2D" uid="uid://b55gk6nahstef" path="res://assets/textures/patterns/leaf.png" id="7_btjis"]
+[ext_resource type="PackedScene" uid="uid://c8tvnqlumv3n7" path="res://scenes/ui/hud.tscn" id="7_o54qu"]
+[ext_resource type="Texture2D" uid="uid://d3fbvjm07ohua" path="res://assets/textures/patterns/stripes.png" id="8_mk008"]
+[ext_resource type="PackedScene" uid="uid://deoliglyr7slk" path="res://scenes/move_manager.tscn" id="12_ynx5l"]
+[ext_resource type="PackedScene" uid="uid://dkb3lg7bk5u0i" path="res://scenes/ui/deadlock_notifyer.tscn" id="13_0pxax"]
+[ext_resource type="PackedScene" uid="uid://co35lxrk2gp87" path="res://scenes/ui/AccessibilityToggles.tscn" id="14_5ffya"]
+
+[sub_resource type="Resource" id="Resource_6bvy0"]
+script = ExtResource("2_78bsl")
+base_colour = Vector3(0.5, 0.5, 0.5)
+access_colour = Vector3(0.299, 0.351, 0.321)
+pattern = ExtResource("4_4yssw")
+pattern_tint = Vector3(0.6, 0.3, 1)
+icon = ExtResource("3_ofjxs")
+icon_tint = Vector3(0.6, 0.3, 1)
+metadata/_custom_type_script = "uid://bghh7rhq1gxl"
+
+[sub_resource type="Resource" id="Resource_3b1o7"]
+script = ExtResource("2_78bsl")
+base_colour = Vector3(0.5, 0.5, 0.5)
+access_colour = Vector3(0.453, 0.473, 0.816)
+pattern = ExtResource("6_yr3rf")
+pattern_tint = Vector3(0, 0, 0)
+icon = ExtResource("5_ko4b2")
+metadata/_custom_type_script = "uid://bghh7rhq1gxl"
+
+[sub_resource type="Resource" id="Resource_xrynl"]
+script = ExtResource("2_78bsl")
+base_colour = Vector3(0.5, 0.5, 0.5)
+access_colour = Vector3(0.197, 0.199, 0.621)
+pattern = ExtResource("8_mk008")
+pattern_tint = Vector3(0.5, 0, 0.1)
+icon = ExtResource("7_btjis")
+icon_tint = Vector3(0.5, 0, 0.1)
+metadata/_custom_type_script = "uid://bghh7rhq1gxl"
+
+[node name="Level" type="Node2D" unique_id=1551878882]
+
+[node name="ComplexSceneMaterialManager" parent="." unique_id=2063061120 instance=ExtResource("1_dg3ud")]
+items = Array[ExtResource("2_78bsl")]([SubResource("Resource_6bvy0"), SubResource("Resource_3b1o7"), SubResource("Resource_xrynl")])
+
+[node name="CvdCamera" parent="." unique_id=1028353294 instance=ExtResource("1_v8nm6")]
+
+[node name="Grid" type="Node2D" parent="." unique_id=1095923107]
+script = ExtResource("2_d6bmo")
+grid_width = 7
+grid_height = 9
+
+[node name="Background" type="ColorRect" parent="Grid" unique_id=1246583129]
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(0.23031491, 0.23031494, 0.23031494, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="Walls" parent="Grid" unique_id=848851813 instance=ExtResource("3_j5vav")]
+
+[node name="Button2" parent="Grid" unique_id=1203081120 instance=ExtResource("4_ac106")]
+position = Vector2(32, 483)
+color = 2
+
+[node name="Button3" parent="Grid" unique_id=1398907062 instance=ExtResource("4_ac106")]
+position = Vector2(29, 555)
+color = 3
+
+[node name="Button" parent="Grid" unique_id=710240526 instance=ExtResource("4_ac106")]
+position = Vector2(161, 290)
+color = 1
+
+[node name="Box" parent="Grid" unique_id=874453324 instance=ExtResource("5_3do2y")]
+position = Vector2(224, 213)
+color = 1
+
+[node name="Box2" parent="Grid" unique_id=1526537085 instance=ExtResource("5_3do2y")]
+position = Vector2(97, 214)
+color = 2
+
+[node name="Box3" parent="Grid" unique_id=989664206 instance=ExtResource("5_3do2y")]
+position = Vector2(225, 289)
+color = 3
+
+[node name="Player" parent="Grid" unique_id=187205818 instance=ExtResource("6_gwwxe")]
+position = Vector2(287, 210)
+
+[node name="HUD" parent="." unique_id=446530125 instance=ExtResource("7_o54qu")]
+
+[node name="AccessibilityToggles" parent="HUD" unique_id=1305039309 instance=ExtResource("14_5ffya")]
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="MoveManager" parent="." unique_id=957101793 instance=ExtResource("12_ynx5l")]
+
+[node name="DeadlockNotifyer" parent="." unique_id=1011323386 instance=ExtResource("13_0pxax")]

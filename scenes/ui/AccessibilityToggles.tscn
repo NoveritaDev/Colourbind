@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://co35lxrk2gp87"]
+
+[ext_resource type="Script" uid="uid://cy8ingjf2bcr6" path="res://scenes/ui/accessibility_toggles.gd" id="1_6bvy0"]
+
+[node name="AccessibilityToggles" type="Control" unique_id=1305039309 node_paths=PackedStringArray("color_toggle", "pattern_toggle", "icon_toggle", "glint_toggle")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6bvy0")
+color_toggle = NodePath("GridContainer/ColoursToggle")
+pattern_toggle = NodePath("GridContainer/PatternsToggle")
+icon_toggle = NodePath("GridContainer/IconsToggle")
+glint_toggle = NodePath("GridContainer/GlintToggle")
+
+[node name="GridContainer" type="GridContainer" parent="." unique_id=1735756464]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+columns = 2
+
+[node name="PatternsToggle" type="CheckButton" parent="GridContainer" unique_id=480035507]
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="GridContainer" unique_id=184771022]
+layout_mode = 2
+text = "Patterns"
+fit_content = true
+autowrap_mode = 0
+
+[node name="IconsToggle" type="CheckButton" parent="GridContainer" unique_id=1568184010]
+layout_mode = 2
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="GridContainer" unique_id=53427886]
+layout_mode = 2
+text = "Icons"
+fit_content = true
+autowrap_mode = 0
+
+[node name="ColoursToggle" type="CheckButton" parent="GridContainer" unique_id=1578885136]
+layout_mode = 2
+
+[node name="RichTextLabel3" type="RichTextLabel" parent="GridContainer" unique_id=1739529476]
+layout_mode = 2
+text = "Colours"
+fit_content = true
+autowrap_mode = 0
+
+[node name="GlintToggle" type="CheckButton" parent="GridContainer" unique_id=1938175672]
+layout_mode = 2
+
+[node name="RichTextLabel4" type="RichTextLabel" parent="GridContainer" unique_id=1769115683]
+layout_mode = 2
+text = "Glint"
+fit_content = true
+autowrap_mode = 0

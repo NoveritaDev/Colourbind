@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bpq146tjjauj0"]
+
+[ext_resource type="Script" uid="uid://b7s15f1u0m7ai" path="res://scenes/game_objects/complex_scene_material_manager.gd" id="1_o1nvb"]
+[ext_resource type="Material" uid="uid://cdtn2bppoyu4e" path="res://assets/materials/template_accessible_material.tres" id="2_d6xra"]
+
+[node name="ComplexSceneMaterialManager" type="Node" unique_id=2063061120]
+script = ExtResource("1_o1nvb")
+template_material = ExtResource("2_d6xra")

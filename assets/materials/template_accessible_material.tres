@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cdtn2bppoyu4e"]
+
+[ext_resource type="Shader" uid="uid://cf8wbyunl61lq" path="res://assets/simulated_cvd_shaders/tint_shader_fancy.gdshader" id="1_vwwnw"]
+
+[resource]
+shader = ExtResource("1_vwwnw")
+shader_parameter/tint = Vector3(1, 1, 1)
+shader_parameter/pattern_tint = Vector3(1, 1, 1)
+shader_parameter/icon_tint = Vector3(1, 1, 1)
+shader_parameter/glint_intensity = 0.0
