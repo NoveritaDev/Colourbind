@@ -15,6 +15,11 @@ const PUSH_SPRITES := {
 	Vector2i.LEFT: preload("res://assets/textures/player/dog push side left.png"),
 }
 
+@export var auto_repeat_rate := 8. # Times per second
+@export var repeat_time := .25 # Time before starting auto repeat
+var auto_repeat_func : Callable
+var auto_repeat_check_func : Callable
+
 @onready var sprite: Sprite2D = $Sprite2D
 
 
@@ -43,17 +48,36 @@ func undo() -> void:
 		sprite.texture = sprite_history.pop_back()
 	GRID.moveManager.undo()
 
+func auto_repeat(f: Callable, fc: Callable):
+	$AutoRepeat.stop()
+	auto_repeat_func = f
+	f.call()
+	auto_repeat_check_func = fc
+	$AutoRepeat.start(repeat_time)
+
+
+func restart() -> void:
+	while not GRID.moveManager.turnList.is_empty():
+		undo()
+
 
 func _physics_process(delta: float) -> void:
+	if Globals.input_blocked():
+		return
 	if Input.is_action_just_pressed("move_up"):
-		move(Vector2i.UP)
+		auto_repeat(move.bind(Vector2i.UP), Input.is_action_pressed.bind("move_up"))
 	if Input.is_action_just_pressed("move_down"):
-		move(Vector2i.DOWN)
+		auto_repeat(move.bind(Vector2i.DOWN), Input.is_action_pressed.bind("move_down"))
 	if Input.is_action_just_pressed("move_left"):
-		move(Vector2i.LEFT)
+		auto_repeat(move.bind(Vector2i.LEFT), Input.is_action_pressed.bind("move_left"))
 	if Input.is_action_just_pressed("move_right"):
-		move(Vector2i.RIGHT)
+		auto_repeat(move.bind(Vector2i.RIGHT), Input.is_action_pressed.bind("move_right"))
 	if Input.is_action_just_pressed("undo"):
-		undo()
+		auto_repeat(undo.bind(), Input.is_action_pressed.bind("undo"))
 	if Input.is_action_just_pressed("restart"):
 		LevelManager.restart()
+
+func _on_auto_repeat_timeout() -> void:
+	if auto_repeat_check_func.call():
+		auto_repeat_func.call()
+		$AutoRepeat.start(1. / auto_repeat_rate)

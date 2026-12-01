@@ -31,7 +31,7 @@ func _on_start_pressed() -> void:
 	select_sound.play()
 	await get_tree().create_timer(0.2).timeout
 	select_sound.stop()
-	get_tree().change_scene_to_file("res://scenes/levels/tutorials/tutorial_1.tscn")
+	get_tree().change_scene_to_file("res://scenes/cutscenes/01-intro.tscn")
 
 func _on_settings_pressed() -> void:
 	settings_button.disabled = true

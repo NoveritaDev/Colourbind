@@ -6,7 +6,6 @@
 [ext_resource type="PackedScene" uid="uid://b3kyh44r0lxhj" path="res://scenes/ui/end_of_level_menu.tscn" id="4_8qguk"]
 
 [node name="HUD" type="CanvasLayer" unique_id=446530125]
-process_mode = 3
 script = ExtResource("1_bo48s")
 
 [node name="Control" type="Control" parent="." unique_id=1722405454]
