@@ -2,23 +2,7 @@ extends Control
 
 signal restart_pressed
 signal home_pressed
-
-@onready var sound_slider: HSlider = $NinePatchRect/MarginContainer/VBoxContainer/Volume/Sound/SoundSlider
-@onready var music_slider: HSlider = $NinePatchRect/MarginContainer/VBoxContainer/Volume/Music/MusicSlider
-
-
-func _ready() -> void:
-	setup_slider(sound_slider, "SFX")
-	setup_slider(music_slider, "Music")
-
-
-func setup_slider(slider: HSlider, bus_name: String) -> void:
-	var bus := AudioServer.get_bus_index(bus_name)
-	slider.value = db_to_linear(AudioServer.get_bus_volume_db(bus))
-	slider.value_changed.connect(func(value: float) -> void:
-		AudioServer.set_bus_volume_db(bus, linear_to_db(value))
-		AudioServer.set_bus_mute(bus, value == 0))
-
+signal next_level_pressed
 
 func _on_restart_button_pressed() -> void:
 	restart_pressed.emit()
@@ -26,3 +10,11 @@ func _on_restart_button_pressed() -> void:
 
 func _on_home_button_pressed() -> void:
 	home_pressed.emit()
+
+
+func _on_next_level_button_pressed() -> void:
+	next_level_pressed.emit()
+	
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and event.keycode == KEY_SPACE:
+		next_level_pressed.emit()

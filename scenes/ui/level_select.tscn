@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://q5gjwqygcn4k"]
 
 [ext_resource type="Script" uid="uid://dxe77ttlswcja" path="res://scenes/ui/level_select.gd" id="1_x15a5"]
-[ext_resource type="FontFile" uid="uid://b5bn34o3h4i00" path="res://assets/fonts/OpenDyslexic-Regular.otf" id="2_l0h45"]
 
 [node name="LevelSelect" type="Control" unique_id=1471966475]
 layout_mode = 3
@@ -19,139 +18,12 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 128
+theme_override_constants/margin_left = 32
 theme_override_constants/margin_top = 32
 theme_override_constants/margin_right = 32
 theme_override_constants/margin_bottom = 32
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1606367889]
-layout_mode = 2
-
-[node name="Title" type="ColorRect" parent="MarginContainer/VBoxContainer" unique_id=2120909082]
-custom_minimum_size = Vector2(0, 80)
-layout_mode = 2
-size_flags_vertical = 4
-offset_transform_enabled = true
-offset_transform_position = Vector2(4.87, -45.985)
-offset_transform_scale = Vector2(0.68, 0.68)
-color = Color(1, 1, 1, 0)
-metadata/_edit_group_ = true
-
-[node name="C" type="Label" parent="MarginContainer/VBoxContainer/Title" unique_id=1233263311]
-layout_mode = 0
-offset_left = 40.0
-offset_top = 8.0
-offset_right = 635.0
-offset_bottom = 192.0
-theme_override_colors/font_color = Color(0.2, 0.047058824, 0.18431373, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.62352943)
-theme_override_fonts/font = ExtResource("2_l0h45")
-theme_override_font_sizes/font_size = 100
-text = "C"
-
-[node name="O" type="Label" parent="MarginContainer/VBoxContainer/Title" unique_id=1395327976]
-layout_mode = 0
-offset_left = 120.0
-offset_top = 8.0
-offset_right = 715.0
-offset_bottom = 190.0
-theme_override_colors/font_color = Color(0.48235294, 0.15686275, 0.49019608, 1)
-theme_override_fonts/font = ExtResource("2_l0h45")
-theme_override_font_sizes/font_size = 100
-text = "O"
-
-[node name="L" type="Label" parent="MarginContainer/VBoxContainer/Title" unique_id=1635374533]
-layout_mode = 0
-offset_left = 216.0
-offset_top = 8.0
-offset_right = 707.0
-offset_bottom = 190.0
-theme_override_colors/font_color = Color(0.4392157, 0.40392157, 0.8117647, 1)
-theme_override_fonts/font = ExtResource("2_l0h45")
-theme_override_font_sizes/font_size = 100
-text = "L"
-
-[node name="O2" type="Label" parent="MarginContainer/VBoxContainer/Title" unique_id=374069335]
-layout_mode = 0
-offset_left = 288.0
-offset_top = 8.0
-offset_right = 675.0
-offset_bottom = 190.0
-theme_override_colors/font_color = Color(0.27450982, 0.5921569, 0.7294118, 1)
-theme_override_fonts/font = ExtResource("2_l0h45")
-theme_override_font_sizes/font_size = 100
-text = "O"
-
-[node name="U" type="Label" parent="MarginContainer/VBoxContainer/Title" unique_id=799908455]
-layout_mode = 0
-offset_left = 384.0
-offset_top = 8.0
-offset_right = 571.0
-offset_bottom = 192.0
-theme_override_colors/font_color = Color(0.48235294, 0.15686275, 0.49019608, 1)
-theme_override_fonts/font = ExtResource("2_l0h45")
-theme_override_font_sizes/font_size = 100
-text = "U"
-
-[node name="R" type="Label" parent="MarginContainer/VBoxContainer/Title" unique_id=569857556]
-layout_mode = 0
-offset_left = 472.0
-offset_top = 8.0
-offset_right = 747.0
-offset_bottom = 190.0
-theme_override_colors/font_color = Color(0.4822746, 0.45775273, 0.6993055, 1)
-theme_override_fonts/font = ExtResource("2_l0h45")
-theme_override_font_sizes/font_size = 100
-text = "R"
-
-[node name="B" type="Label" parent="MarginContainer/VBoxContainer/Title" unique_id=1749974027]
-layout_mode = 0
-offset_left = 552.0
-offset_top = 8.0
-offset_right = 827.0
-offset_bottom = 190.0
-theme_override_colors/font_color = Color(0.27450982, 0.5921569, 0.7294118, 1)
-theme_override_fonts/font = ExtResource("2_l0h45")
-theme_override_font_sizes/font_size = 100
-text = "B"
-
-[node name="I" type="Label" parent="MarginContainer/VBoxContainer/Title" unique_id=1908116220]
-layout_mode = 0
-offset_left = 632.0
-offset_top = 8.0
-offset_right = 907.0
-offset_bottom = 190.0
-theme_override_colors/font_color = Color(0.48235294, 0.15686275, 0.49019608, 1)
-theme_override_fonts/font = ExtResource("2_l0h45")
-theme_override_font_sizes/font_size = 100
-text = "I"
-
-[node name="N" type="Label" parent="MarginContainer/VBoxContainer/Title" unique_id=1551893192]
-layout_mode = 0
-offset_left = 664.0
-offset_top = 8.0
-offset_right = 939.0
-offset_bottom = 190.0
-theme_override_colors/font_color = Color(0.4392157, 0.40392157, 0.8117647, 1)
-theme_override_fonts/font = ExtResource("2_l0h45")
-theme_override_font_sizes/font_size = 100
-text = "N"
-
-[node name="D" type="Label" parent="MarginContainer/VBoxContainer/Title" unique_id=2131143086]
-layout_mode = 0
-offset_left = 752.0
-offset_top = 8.0
-offset_right = 1027.0
-offset_bottom = 190.0
-theme_override_colors/font_color = Color(0.2, 0.047058824, 0.18431373, 1)
-theme_override_fonts/font = ExtResource("2_l0h45")
-theme_override_font_sizes/font_size = 100
-text = "D"
-
-[node name="Sections" type="VBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=472384795]
+[node name="Sections" type="VBoxContainer" parent="MarginContainer" unique_id=472384795]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 16
-
-[node name="GridContainer" type="GridContainer" parent="MarginContainer/VBoxContainer" unique_id=373522912]
-layout_mode = 2

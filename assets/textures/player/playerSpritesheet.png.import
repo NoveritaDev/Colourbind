@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dtal3445ekgx2"
-path="res://.godot/imported/dialogue_box.png-1f997325ab560d43f518f54899be6dd7.ctex"
+uid="uid://c3eps5nmc3vj1"
+path="res://.godot/imported/playerSpritesheet.png-6fe16fc54e0b0cde42d0f6c21b6d86e8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/ui/dialogue_box.png"
-dest_files=["res://.godot/imported/dialogue_box.png-1f997325ab560d43f518f54899be6dd7.ctex"]
+source_file="res://assets/textures/player/playerSpritesheet.png"
+dest_files=["res://.godot/imported/playerSpritesheet.png-6fe16fc54e0b0cde42d0f6c21b6d86e8.ctex"]
 
 [params]
 

@@ -6,6 +6,13 @@
 [ext_resource type="AudioStream" uid="uid://3ddcyvn8saca" path="res://assets/audio/TitleTheme.mp3" id="5_cfe2f"]
 [ext_resource type="Script" uid="uid://cerpbqwv00btj" path="res://scripts/cvd_cam_cycle.gd" id="5_r23qo"]
 [ext_resource type="AudioStream" uid="uid://pspxjw6ll4pr" path="res://assets/audio/SelectSound.mp3" id="6_cfe2f"]
+[ext_resource type="Texture2D" uid="uid://dem5m8oe6lu13" path="res://assets/textures/box.png" id="8_jsbfx"]
+[ext_resource type="Texture2D" uid="uid://hbjwy7btrc55" path="res://assets/textures/player/dog win.png" id="9_7oraf"]
+[ext_resource type="Texture2D" uid="uid://dc1t4pujgxghf" path="res://assets/textures/button.png" id="9_lddph"]
+
+[sub_resource type="FontVariation" id="FontVariation_uvoo7"]
+base_font = ExtResource("2_aqpy5")
+spacing_glyph = -18
 
 [sub_resource type="FontVariation" id="FontVariation_m2qby"]
 spacing_glyph = -18
@@ -53,8 +60,18 @@ grow_horizontal = 2
 grow_vertical = 0
 theme_override_fonts/font = ExtResource("2_aqpy5")
 theme_override_font_sizes/font_size = 24
-text = "Level Select
-"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Level Select" unique_id=1619053082]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 17.0
+offset_right = 268.0
+offset_bottom = 97.0
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("2_aqpy5")
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "[wave amp=30 freq=2 speed=0.5 ease=-20]Level Select"
 
 [node name="Start" type="Button" parent="." unique_id=464156865]
 layout_mode = 0
@@ -64,7 +81,18 @@ offset_right = 328.0
 offset_bottom = 520.0
 theme_override_fonts/font = ExtResource("2_aqpy5")
 theme_override_font_sizes/font_size = 24
-text = "Start"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Start" unique_id=633240168]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 17.0
+offset_right = 316.0
+offset_bottom = 97.0
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("2_aqpy5")
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "[wave amp=30 freq=2 speed=0.5 ease=-20]Start"
 
 [node name="Settings" type="Button" parent="." unique_id=403088342]
 layout_mode = 0
@@ -74,8 +102,20 @@ offset_right = 1064.0
 offset_bottom = 520.0
 theme_override_fonts/font = ExtResource("2_aqpy5")
 theme_override_font_sizes/font_size = 24
-text = "Settings
+text = "
 "
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Settings" unique_id=1019127516]
+layout_mode = 0
+offset_left = 45.0
+offset_top = 13.0
+offset_right = 301.0
+offset_bottom = 93.0
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("2_aqpy5")
+theme_override_font_sizes/normal_font_size = 24
+bbcode_enabled = true
+text = "[wave amp=30 freq=2 speed=0.5 ease=-20]Settings"
 
 [node name="Title" type="ColorRect" parent="." unique_id=1263170393]
 layout_mode = 1
@@ -213,16 +253,17 @@ theme_override_fonts/font = ExtResource("2_aqpy5")
 theme_override_font_sizes/font_size = 100
 text = "D"
 
-[node name="RichTextLabel" type="RichTextLabel" parent="Title" unique_id=444511703]
+[node name="RichTextLabel" type="RichTextLabel" parent="Title" unique_id=284978289]
 layout_mode = 0
-offset_left = 42.0
-offset_top = 7.0
-offset_right = 875.0
-offset_bottom = 254.0
-theme_override_fonts/normal_font = SubResource("FontVariation_m2qby")
+offset_left = 40.0
+offset_top = 8.0
+offset_right = 1040.0
+offset_bottom = 190.0
+theme_override_fonts/normal_font = SubResource("FontVariation_uvoo7")
 theme_override_font_sizes/normal_font_size = 100
 bbcode_enabled = true
-text = "[tornado radius=5 freq=3 connected=1][color=#330c2f]C[/color][color=#7b287d]O[/color][color=#7067cf]L[/color][color=#4697ba]O[/color][color=#7b287d]U[/color][color=#7b75b2]R[/color][color=#4697ba]B[/color][color=#7b287d]I[/color][color=#7067cf]N[/color][color=#330c2f]D[/color]"
+text = "[tornado radius=10 freq=3 connected=1][rainbow freq=0.5 val=0.8 speed=1][color=#330c2f]C[/color][color=#7b287d]O[/color][color=#7067cf]L[/color][color=#4697ba]O[/color][color=#7b287d]U[/color][color=#7b75b2]R[/color][color=#4697ba]B[/color][color=#7b287d]I[/color][color=#7067cf]N[/color][color=#330c2f]D[/color]"
+fit_content = true
 
 [node name="cvd_cam_cycle" type="Camera2D" parent="." unique_id=991050152]
 anchor_mode = 0
@@ -249,11 +290,27 @@ mouse_filter = 2
 [node name="TitleTheme" type="AudioStreamPlayer2D" parent="." unique_id=1790679072]
 stream = ExtResource("5_cfe2f")
 autoplay = true
-bus = &"Music"
 
 [node name="SelectSound" type="AudioStreamPlayer2D" parent="." unique_id=1553000229]
 stream = ExtResource("6_cfe2f")
-bus = &"SFX"
+
+[node name="DogWin" type="Sprite2D" parent="." unique_id=487595832]
+visible = false
+position = Vector2(664, 401)
+scale = Vector2(1.3125, 1.3125)
+texture = ExtResource("9_7oraf")
+
+[node name="Box" type="Sprite2D" parent="." unique_id=1861436265]
+visible = false
+position = Vector2(481.25, 408.75003)
+scale = Vector2(3.9687467, 3.9687467)
+texture = ExtResource("8_jsbfx")
+
+[node name="Button" type="Sprite2D" parent="." unique_id=163335027]
+visible = false
+position = Vector2(121, 403)
+scale = Vector2(4.375, 4.375)
+texture = ExtResource("9_lddph")
 
 [connection signal="pressed" from="Level Select" to="." method="_on_level_select_pressed"]
 [connection signal="pressed" from="Start" to="." method="_on_button_pressed"]

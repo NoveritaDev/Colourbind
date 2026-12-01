@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://xjjcx7f4i7w0"
-path="res://.godot/imported/dabossdemo_icon.png-392678c6217ad08c813c1c08e4d74c88.ctex"
+uid="uid://py18m2gmbsm7"
+path="res://.godot/imported/settings.png-46dc62d34e50cdd30850459b74608382.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/textures/ui/dabossdemo_icon.png"
-dest_files=["res://.godot/imported/dabossdemo_icon.png-392678c6217ad08c813c1c08e4d74c88.ctex"]
+source_file="res://assets/textures/settings.png"
+dest_files=["res://.godot/imported/settings.png-46dc62d34e50cdd30850459b74608382.ctex"]
 
 [params]
 
