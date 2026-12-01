@@ -21,6 +21,10 @@ func check_for_box() -> void:
 	
 	var cell := GRID.get_at(GRID.world_to_grid(position))
 	
+	if cell == null:
+		push_warning("Button at is outside grid bounds at ")
+		return
+	
 	var obj_found := false
 	for obj in cell.objs:
 		if obj is Pushable && obj.color == color:
