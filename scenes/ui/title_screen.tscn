@@ -3,9 +3,9 @@
 [ext_resource type="Script" uid="uid://dpu5q7fcl3c5g" path="res://scripts/TitleScreen.gd" id="1_eb34j"]
 [ext_resource type="FontFile" uid="uid://b5bn34o3h4i00" path="res://assets/fonts/OpenDyslexic-Regular.otf" id="2_aqpy5"]
 [ext_resource type="Shader" uid="uid://lqowtwjdxdfk" path="res://assets/simulated_cvd_shaders/multi_cvd.gdshader" id="4_r23qo"]
-[ext_resource type="AudioStream" uid="uid://3ddcyvn8saca" path="res://assets/audio/TitleTheme.mp3" id="5_cfe2f"]
 [ext_resource type="Script" uid="uid://cerpbqwv00btj" path="res://scripts/cvd_cam_cycle.gd" id="5_r23qo"]
-[ext_resource type="AudioStream" uid="uid://pspxjw6ll4pr" path="res://assets/audio/SelectSound.mp3" id="6_cfe2f"]
+[ext_resource type="AudioStream" uid="uid://bbuaoldpex2wc" path="res://assets/audio/SelectSound.wav" id="6_6ik4u"]
+[ext_resource type="AudioStream" uid="uid://e01nhjna11ee" path="res://assets/audio/ButtonHover.wav" id="7_6ik4u"]
 
 [sub_resource type="FontVariation" id="FontVariation_m2qby"]
 spacing_glyph = -18
@@ -246,14 +246,11 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="TitleTheme" type="AudioStreamPlayer2D" parent="." unique_id=1790679072]
-stream = ExtResource("5_cfe2f")
-autoplay = true
-bus = &"Music"
+[node name="HoverSound" type="AudioStreamPlayer" parent="." unique_id=1619196042]
+stream = ExtResource("7_6ik4u")
 
-[node name="SelectSound" type="AudioStreamPlayer2D" parent="." unique_id=1553000229]
-stream = ExtResource("6_cfe2f")
-bus = &"SFX"
+[node name="SelectSound" type="AudioStreamPlayer" parent="." unique_id=554039219]
+stream = ExtResource("6_6ik4u")
 
 [connection signal="pressed" from="Level Select" to="." method="_on_level_select_pressed"]
 [connection signal="pressed" from="Start" to="." method="_on_button_pressed"]

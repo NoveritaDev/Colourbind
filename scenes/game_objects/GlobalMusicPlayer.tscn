@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://do7ctfnw4y4rq"]
+
+[ext_resource type="AudioStream" uid="uid://cdumoihi7o4bj" path="res://assets/audio/bgm.wav" id="1_h4p61"]
+
+[node name="GlobalMusicPlayer" type="AudioStreamPlayer" unique_id=469438794]
+stream = ExtResource("1_h4p61")
+volume_db = -2.01
+autoplay = true
+bus = &"Music"

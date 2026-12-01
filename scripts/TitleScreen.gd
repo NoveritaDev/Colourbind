@@ -3,11 +3,23 @@ extends Control
 @onready var start_button: Button = $Start
 @onready var lvl_button: Button = $"Level Select"
 @onready var settings_button: Button = $Settings
-@onready var title_theme: AudioStreamPlayer2D = $TitleTheme
-@onready var select_sound: AudioStreamPlayer2D = $SelectSound
+
+@onready var select_sound: AudioStreamPlayer = $SelectSound
+@onready var hover_sound: AudioStreamPlayer = $HoverSound
 
 func _ready() -> void:
-	title_theme.play(1.0)
+	var buttons: Array[Button] = [start_button, lvl_button, settings_button]
+	for button in buttons:		
+		button.pivot_offset_ratio = Vector2(0.5, 0.5)
+		button.mouse_entered.connect(_on_button_entered.bind(button))
+		button.mouse_exited.connect(_on_button_exited.bind(button))
+
+func _on_button_entered(button: Button) -> void:
+	button.scale = Vector2(1.05, 1.05)
+	hover_sound.play()
+	
+func _on_button_exited(button: Button) -> void:
+	button.scale = Vector2(1.00, 1.00)
 
 func _on_start_pressed() -> void:
 	# CHANGE TO INTRO CUTSCENE
@@ -16,9 +28,8 @@ func _on_start_pressed() -> void:
 	Globals.stop_cvd_cycle = true
 	
 	# Delay sound effect before loading next scene
-	title_theme.stop()
 	select_sound.play()
-	await get_tree().create_timer(2.0).timeout
+	await get_tree().create_timer(0.2).timeout
 	select_sound.stop()
 	get_tree().change_scene_to_file("res://scenes/levels/tutorials/tutorial_1.tscn")
 
@@ -28,9 +39,8 @@ func _on_settings_pressed() -> void:
 	Globals.stop_cvd_cycle = true
 	
 	# Delay sound effect before loading next scene
-	title_theme.stop()
 	select_sound.play()
-	await get_tree().create_timer(2.0).timeout
+	await get_tree().create_timer(0.2).timeout
 	select_sound.stop()
 	get_tree().change_scene_to_file("res://scenes/ui/settings_menu.tscn")
 
@@ -40,8 +50,7 @@ func _on_level_select_pressed() -> void:
 	Globals.stop_cvd_cycle = true
 	
 	# Delay sound effect before loading next scene
-	title_theme.stop()
 	select_sound.play()
-	await get_tree().create_timer(2.0).timeout
+	await get_tree().create_timer(0.2).timeout
 	select_sound.stop()
 	get_tree().change_scene_to_file("res://scenes/ui/level_select.tscn")
