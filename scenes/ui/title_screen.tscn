@@ -64,6 +64,7 @@ offset_left = 12.0
 offset_top = 17.0
 offset_right = 268.0
 offset_bottom = 97.0
+mouse_filter = 2
 theme_override_fonts/normal_font = ExtResource("2_aqpy5")
 theme_override_font_sizes/normal_font_size = 24
 bbcode_enabled = true
@@ -84,6 +85,7 @@ offset_left = 60.0
 offset_top = 17.0
 offset_right = 316.0
 offset_bottom = 97.0
+mouse_filter = 2
 theme_override_fonts/normal_font = ExtResource("2_aqpy5")
 theme_override_font_sizes/normal_font_size = 24
 bbcode_enabled = true
@@ -106,6 +108,7 @@ offset_left = 45.0
 offset_top = 13.0
 offset_right = 301.0
 offset_bottom = 93.0
+mouse_filter = 2
 theme_override_fonts/normal_font = ExtResource("2_aqpy5")
 theme_override_font_sizes/normal_font_size = 24
 bbcode_enabled = true
@@ -289,16 +292,19 @@ autoplay = true
 stream = ExtResource("6_cfe2f")
 
 [node name="DogWin" type="Sprite2D" parent="." unique_id=487595832]
+visible = false
 position = Vector2(664, 401)
 scale = Vector2(1.3125, 1.3125)
 texture = ExtResource("9_7oraf")
 
 [node name="Box" type="Sprite2D" parent="." unique_id=1861436265]
+visible = false
 position = Vector2(481.25, 408.75003)
 scale = Vector2(3.9687467, 3.9687467)
 texture = ExtResource("8_jsbfx")
 
 [node name="Button" type="Sprite2D" parent="." unique_id=163335027]
+visible = false
 position = Vector2(121, 403)
 scale = Vector2(4.375, 4.375)
 texture = ExtResource("9_lddph")
