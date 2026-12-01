@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://c8tvnqlumv3n7"]
 
-[ext_resource type="Texture2D" uid="uid://py18m2gmbsm7" path="res://assets/textures/settings.png" id="1_0mwgc"]
 [ext_resource type="Script" uid="uid://dcd5o5ffi26lo" path="res://scenes/ui/hud.gd" id="1_bo48s"]
+[ext_resource type="FontFile" uid="uid://b5bn34o3h4i00" path="res://assets/fonts/OpenDyslexic-Regular.otf" id="2_bo48s"]
 [ext_resource type="PackedScene" uid="uid://b5g85q54i6dk0" path="res://scenes/ui/settings_menu.tscn" id="2_hqnrr"]
+[ext_resource type="PackedScene" uid="uid://b3kyh44r0lxhj" path="res://scenes/ui/end_of_level_menu.tscn" id="4_8qguk"]
 
 [node name="HUD" type="CanvasLayer" unique_id=446530125]
 process_mode = 3
@@ -27,7 +28,9 @@ anchor_right = 1.0
 offset_left = -64.0
 offset_bottom = 64.0
 grow_horizontal = 0
-icon = ExtResource("1_0mwgc")
+theme_override_fonts/font = ExtResource("2_bo48s")
+theme_override_font_sizes/font_size = 24
+text = "Settings"
 icon_alignment = 1
 expand_icon = true
 
@@ -35,7 +38,17 @@ expand_icon = true
 visible = false
 layout_mode = 1
 
+[node name="EndOfLevelMenu" parent="Control" unique_id=2136997474 instance=ExtResource("4_8qguk")]
+visible = false
+layout_mode = 1
+
 [connection signal="pressed" from="Control/SettingsButton" to="." method="_on_settings_button_pressed"]
-[connection signal="home_pressed" from="Control/SettingsMenu" to="." method="_on_settings_menu_home_pressed"]
-[connection signal="next_level_pressed" from="Control/SettingsMenu" to="." method="_on_settings_menu_next_level_pressed"]
-[connection signal="restart_pressed" from="Control/SettingsMenu" to="." method="_on_settings_menu_restart_pressed"]
+[connection signal="home_pressed" from="Control/SettingsMenu" to="." method="_on_home_pressed"]
+[connection signal="restart_pressed" from="Control/SettingsMenu" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="Control/SettingsMenu/NinePatchRect/CloseButton" to="." method="close_settings"]
+[connection signal="pressed" from="Control/EndOfLevelMenu/NinePatchRect/MarginContainer/VBoxContainer/ButtonsRow/RestartButton" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="Control/EndOfLevelMenu/NinePatchRect/MarginContainer/VBoxContainer/ButtonsRow/NextLevelButton" to="." method="_on_next_level_pressed"]
+[connection signal="pressed" from="Control/EndOfLevelMenu/NinePatchRect/MarginContainer/VBoxContainer/ButtonsRow/HomeButton" to="." method="_on_home_pressed"]
+
+[editable path="Control/SettingsMenu"]
+[editable path="Control/EndOfLevelMenu"]
