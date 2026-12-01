@@ -4,6 +4,7 @@ extends Control
 @export var font_size : int = 24
 @export var pause_delay : float = 0.5
 @export var play_on_start := true
+@export var clear_on_end := false
 @export var idle_texture : Texture2D
 @export var talking_texture : Texture2D
 @onready var dialogue : RichTextLabel = %Text
@@ -93,8 +94,12 @@ func display_text(text : String):
 		if not is_inside_tree():
 			return
 	next_icon.hide()
+	if clear_on_end:
+		hide()
 	get_tree().paused = false
+	
 	dialogue_finished.emit()
+
 
 
 func _exit_tree() -> void:

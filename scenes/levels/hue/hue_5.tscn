@@ -9,14 +9,14 @@
 [ext_resource type="PackedScene" uid="uid://c8tvnqlumv3n7" path="res://scenes/ui/hud.tscn" id="8_ttgkg"]
 [ext_resource type="PackedScene" uid="uid://deoliglyr7slk" path="res://scenes/move_manager.tscn" id="9_8l8fj"]
 [ext_resource type="PackedScene" uid="uid://csfgkbaoyiysn" path="res://scenes/game_objects/SceneMaterialManager.tscn" id="10_cfh2b"]
+[ext_resource type="Material" uid="uid://crig00m5k0smv" path="res://assets/materials/hues/hue5-1.tres" id="11_lf7c0"]
+[ext_resource type="Material" uid="uid://b80s6a7wxqw1t" path="res://assets/materials/hues/hue5-2.tres" id="12_8nmp0"]
 [ext_resource type="Script" uid="uid://davnqp7h8jtdw" path="res://scripts/transition_cutscene.gd" id="12_ggtvi"]
+[ext_resource type="Material" uid="uid://sd51ecief0el" path="res://assets/materials/hues/hue5-3.tres" id="13_x4x4a"]
+[ext_resource type="Material" uid="uid://dsjnng4prshhp" path="res://assets/materials/hues/hue5-4.tres" id="14_ttgkg"]
 [ext_resource type="PackedScene" uid="uid://bwnco00y4ru0f" path="res://scenes/game_objects/background.tscn" id="15_a3db4"]
 [ext_resource type="PackedScene" uid="uid://codkklieiwwqu" path="res://scenes/ui/dialogue_box.tscn" id="16_dlgbx"]
 [ext_resource type="PackedScene" uid="uid://dkb3lg7bk5u0i" path="res://scenes/ui/deadlock_notifyer.tscn" id="21_mjine"]
-[ext_resource type="Material" uid="uid://dsjnng4prshhp" path="res://assets/materials/hues/hue5-4.tres" id="14_ttgkg"]
-[ext_resource type="Material" uid="uid://sd51ecief0el" path="res://assets/materials/hues/hue5-3.tres" id="13_x4x4a"]
-[ext_resource type="Material" uid="uid://b80s6a7wxqw1t" path="res://assets/materials/hues/hue5-2.tres" id="12_8nmp0"]
-[ext_resource type="Material" uid="uid://crig00m5k0smv" path="res://assets/materials/hues/hue5-1.tres" id="11_lf7c0"]
 
 [node name="hue-5" type="Node2D" unique_id=1177659242]
 script = ExtResource("12_ggtvi")
@@ -31,7 +31,7 @@ grid_height = 8
 [node name="Background" parent="Grid" unique_id=978619325 instance=ExtResource("15_a3db4")]
 
 [node name="Walls" parent="Grid" unique_id=848851813 instance=ExtResource("4_s18qt")]
-tile_map_data = PackedByteArray("AAAAAAAAAAAGAAAAAAAAAAEAAAAAAAIAAAAAAAIAAAAAAAIAAAAAAAMAAAAAAAIAAAAAAAQAAAAAAAIAAAAAAAUAAAAAAAIAAAAAAAYAAAAAAAIAAAAAAAcAAAAGAAEAAAABAAcAAAACAAMAAAACAAcAAAACAAMAAAADAAcAAAAFAAEAAAAEAAcAAAACAAMAAAAFAAcAAAACAAMAAAAGAAcAAAAFAAEAAAAHAAcAAAACAAMAAAAIAAcAAAACAAMAAAAJAAcAAAAHAAEAAAABAAAAAAACAAMAAAACAAAAAAACAAMAAAAEAAAAAAACAAMAAAAFAAAAAAACAAMAAAAGAAAAAAAEAAAAAAAHAAAAAAACAAMAAAAIAAAAAAACAAMAAAAJAAAAAAAHAAAAAAAJAAEAAAAAAAIAAAAJAAIAAAAAAAIAAAAJAAMAAAAAAAIAAAAJAAQAAAAAAAIAAAAJAAUAAAAAAAIAAAAJAAYAAAAAAAIAAAAFAAIAAAACAAMAAAAEAAIAAAACAAMAAAAGAAIAAAAHAAEAAAADAAIAAAAGAAEAAAAEAAUAAAACAAMAAAAFAAUAAAACAAMAAAAGAAUAAAAHAAAAAAADAAUAAAAGAAAAAAAGAAYAAAAAAAIAAAADAAYAAAAAAAIAAAADAAEAAAAAAAIAAAAGAAEAAAAAAAIAAAADAAAAAAAEAAAAAAA=")
+tile_map_data = PackedByteArray("AAAAAAAAAAAGAAAAAAAAAAEAAAAAAAIAAAAAAAIAAAAAAAIAAAAAAAMAAAAAAAIAAAAAAAQAAAAAAAIAAAAAAAUAAAAAAAIAAAAAAAYAAAAAAAIAAAAAAAcAAAAGAAEAAAABAAcAAAACAAMAAAACAAcAAAACAAMAAAADAAcAAAAFAAEAAAAEAAcAAAACAAMAAAAFAAcAAAACAAMAAAAGAAcAAAAFAAEAAAAHAAcAAAACAAMAAAAIAAcAAAACAAMAAAAJAAcAAAAHAAEAAAABAAAAAAACAAMAAAACAAAAAAACAAMAAAAEAAAAAAACAAMAAAAFAAAAAAACAAMAAAAHAAAAAAACAAMAAAAIAAAAAAACAAMAAAAJAAAAAAAHAAAAAAAJAAEAAAAAAAIAAAAJAAIAAAAAAAIAAAAJAAMAAAAAAAIAAAAJAAQAAAAAAAIAAAAJAAUAAAAAAAIAAAAJAAYAAAAAAAIAAAAFAAIAAAACAAMAAAAEAAIAAAACAAMAAAAGAAIAAAAHAAEAAAADAAIAAAAGAAEAAAAEAAUAAAACAAMAAAAFAAUAAAACAAMAAAAGAAUAAAAHAAAAAAADAAUAAAAGAAAAAAAGAAYAAAAAAAIAAAADAAYAAAAAAAIAAAADAAEAAAAAAAIAAAAGAAEAAAAAAAIAAAADAAAAAAAEAAAAAAAGAAAAAAAEAAAAAAA=")
 
 [node name="Button" parent="Grid" unique_id=1203081120 instance=ExtResource("6_8nmp0")]
 position = Vector2(96, 96)
@@ -81,10 +81,8 @@ colour_4 = ExtResource("14_ttgkg")
 [node name="DeadlockNotifyer" parent="." unique_id=1011323386 instance=ExtResource("21_mjine")]
 
 [node name="Dialogue box" parent="." unique_id=1246570147 instance=ExtResource("16_dlgbx")]
-offset_left = -196.0
-offset_top = 166.0
-offset_right = -196.0
-offset_bottom = 166.0
+offset_left = -200.0
+offset_right = -200.0
 text = "Hey Buddy,/ looks like you've
 stopped progressing./ What's going on?
 |
