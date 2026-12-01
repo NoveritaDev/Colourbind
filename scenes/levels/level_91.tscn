@@ -1,9 +1,7 @@
 [gd_scene format=4 uid="uid://dhxkooaw8eva0"]
 
 [ext_resource type="PackedScene" uid="uid://2gww3woy0ukh" path="res://scenes/game_objects/cvd_camera.tscn" id="1_r3n8r"]
-[ext_resource type="Script" uid="uid://p2lbfpwpu5mb" path="res://scenes/game_objects/grid.gd" id="2_ko8rk"]
-[ext_resource type="PackedScene" uid="uid://bwnco00y4ru0f" path="res://scenes/game_objects/background.tscn" id="3_gttrq"]
-[ext_resource type="PackedScene" uid="uid://qg88fdcrj6sy" path="res://scenes/game_objects/walls.tscn" id="4_n3gcc"]
+[ext_resource type="PackedScene" uid="uid://57xo3k2lm642" path="res://scenes/game_objects/grid.tscn" id="2_cg027"]
 [ext_resource type="PackedScene" uid="uid://bb7yi4mxkv7q3" path="res://scenes/player.tscn" id="5_c7e1w"]
 [ext_resource type="PackedScene" uid="uid://cuqomjcc84dsx" path="res://scenes/game_objects/box.tscn" id="6_ilo0b"]
 [ext_resource type="PackedScene" uid="uid://d28b4nu3hm2ji" path="res://scenes/game_objects/button.tscn" id="7_hl75t"]
@@ -19,15 +17,12 @@
 
 [node name="CvdCamera" parent="." unique_id=1028353294 instance=ExtResource("1_r3n8r")]
 
-[node name="Grid" type="Node2D" parent="." unique_id=2044820807]
-script = ExtResource("2_ko8rk")
+[node name="Grid" parent="." unique_id=2044820807 instance=ExtResource("2_cg027")]
 grid_width = 9
 grid_height = 9
 
-[node name="Background" parent="Grid" unique_id=978619325 instance=ExtResource("3_gttrq")]
-
-[node name="Walls" parent="Grid" unique_id=848851813 instance=ExtResource("4_n3gcc")]
-tile_map_data = PackedByteArray("AAACAAAAAAACAAMAAAADAAAAAAACAAMAAAAEAAAAAAACAAMAAAAFAAAAAAACAAMAAAAGAAEAAAABAAIAAAAIAAIAAAAAAAIAAAAIAAUAAAAFAAAAAAAHAAUAAAACAAMAAAAIAAYAAAAAAAIAAAAHAAgAAAACAAMAAAAGAAgAAAACAAMAAAAFAAgAAAACAAMAAAAEAAcAAAADAAAAAAADAAcAAAACAAAAAAACAAcAAAACAAAAAAABAAcAAAACAAAAAAABAAUAAAADAAIAAAABAAQAAAADAAEAAAAAAAEAAAAAAAIAAAABAAAAAAACAAMAAAAAAAIAAAAAAAIAAAAAAAMAAAAKAAIAAAAAAAQAAAABAAEAAAAAAAUAAAAGAAIAAAAAAAYAAAAAAAIAAAAAAAcAAAAKAAIAAAAIAAQAAAAAAAIAAAAIAAMAAAAAAAIAAAAHAAEAAAACAAIAAAAEAAgAAAAGAAMAAAADAAQAAAAAAAAAAAAGAAUAAAABAAMAAAAIAAgAAAAHAAEAAAAAAAAAAAAGAAAAAAAIAAEAAAALAAMAAAAGAAAAAAAHAAIAAAABAAMAAAADAAAAAAAIAAcAAAAAAAIAAAAAAAgAAAABAAIAAAABAAgAAAACAAIAAAACAAgAAAACAAIAAAADAAgAAAACAAIAAAAHAAAAAAACAAAAAAAIAAAAAAADAAAAAAA=")
+[node name="Walls" parent="Grid" index="1" unique_id=848851813]
+tile_map_data = PackedByteArray("AAAAAAAAAAAGAAAAAAAAAAEAAAAAAAIAAAAAAAIAAAAAAAIAAAAAAAMAAAAKAAIAAAAAAAQAAAABAAEAAAAAAAUAAAAGAAIAAAAAAAYAAAAAAAIAAAAAAAcAAAAKAAIAAAAAAAgAAAABAAIAAAABAAAAAAACAAMAAAABAAMAAAADAAAAAAABAAQAAAADAAEAAAABAAUAAAADAAIAAAABAAcAAAACAAAAAAABAAgAAAACAAIAAAACAAAAAAACAAMAAAACAAcAAAACAAAAAAACAAgAAAACAAIAAAADAAAAAAACAAMAAAADAAQAAAAAAAAAAAADAAcAAAACAAAAAAADAAgAAAACAAIAAAAEAAAAAAACAAMAAAAEAAcAAAADAAAAAAAEAAgAAAAGAAMAAAAFAAAAAAACAAMAAAAFAAgAAAACAAMAAAAGAAAAAAAHAAIAAAAGAAEAAAABAAIAAAAGAAUAAAABAAMAAAAGAAgAAAACAAMAAAAHAAAAAAACAAAAAAAHAAEAAAACAAIAAAAHAAUAAAACAAMAAAAHAAgAAAACAAMAAAAIAAAAAAADAAAAAAAIAAEAAAALAAMAAAAIAAIAAAAAAAIAAAAIAAMAAAAAAAIAAAAIAAQAAAAAAAIAAAAIAAUAAAAFAAAAAAAIAAYAAAAAAAIAAAAIAAcAAAAAAAIAAAAIAAgAAAAHAAEAAAA=")
 
 [node name="Player" parent="Grid" unique_id=187205818 instance=ExtResource("5_c7e1w")]
 position = Vector2(416, 288)
@@ -76,3 +71,5 @@ colour_3 = ExtResource("13_nk72f")
 [node name="DeadlockNotifyer" parent="." unique_id=1011323386 instance=ExtResource("8_omffp")]
 position = Vector2(4592, 7696)
 scale = Vector2(64, 64)
+
+[editable path="Grid"]
