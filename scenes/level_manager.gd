@@ -11,6 +11,7 @@ const LEVEL_SELECT := "res://scenes/ui/level_select.tscn"
 var levels: Array[String] = []
 var current := 0
 var sections: Array[Dictionary] = []
+var restarting := false
 
 func _ready() -> void:
 	for folder in LEVEL_FOLDERS:
@@ -26,17 +27,20 @@ func _ready() -> void:
 			sections.append(section)
 
 func load_level(index: int) -> void:
+	restarting = false
 	current = index
 	get_tree().paused = false
 	get_tree().change_scene_to_file(levels[index])
 
 
 func restart() -> void:
+	restarting = true
 	get_tree().paused = false
 	get_tree().reload_current_scene()
 
 
 func next_level() -> void:
+	current = levels.find(get_tree().current_scene.scene_file_path)
 	if current + 1 < levels.size():
 		load_level(current + 1)
 

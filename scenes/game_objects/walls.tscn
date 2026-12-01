@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://qg88fdcrj6sy"]
 
-[ext_resource type="Texture2D" uid="uid://bed5ugomq4k55" path="res://assets/textures/tilemaps/wall_tilemap_plain.png" id="1_h2kky"]
+[ext_resource type="Texture2D" uid="uid://cn0rakljlio01" path="res://assets/textures/tilemaps/wall_tilemap_plain.png" id="1_h2kky"]
 [ext_resource type="Texture2D" uid="uid://b4quysefsfx7h" path="res://assets/textures/WhiteSquare_16x.png" id="2_282bj"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_282bj"]

@@ -1,0 +1,135 @@
+[gd_scene format=3 uid="uid://b3kyh44r0lxhj"]
+
+[ext_resource type="Texture2D" uid="uid://cmxhy4ck8rtvi" path="res://assets/textures/ui/pause_menu.png" id="1_bbr1u"]
+[ext_resource type="FontFile" uid="uid://b5bn34o3h4i00" path="res://assets/fonts/OpenDyslexic-Regular.otf" id="2_t5aq3"]
+[ext_resource type="Texture2D" uid="uid://b0bnij3k6wdst" path="res://assets/textures/ui/container.png" id="4_lug0j"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_t5aq3"]
+texture = ExtResource("4_lug0j")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lug0j"]
+texture = ExtResource("4_lug0j")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+modulate_color = Color(1.353256, 1.353256, 1.353256, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4lor3"]
+texture = ExtResource("4_lug0j")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+modulate_color = Color(1.1638972, 1.1638972, 1.1638972, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_o2xcb"]
+texture = ExtResource("4_lug0j")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
+[node name="EndOfLevelMenu" type="Control" unique_id=2136997474]
+process_mode = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="." unique_id=1174752834]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.012617188, 0.012617188, 0.012617188, 0.5803922)
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=593951010]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = -200.0
+offset_right = 400.0
+offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_bbr1u")
+patch_margin_left = 10
+patch_margin_top = 10
+patch_margin_right = 10
+patch_margin_bottom = 10
+
+[node name="MarginContainer" type="MarginContainer" parent="NinePatchRect" unique_id=737482811]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="NinePatchRect/MarginContainer" unique_id=1334659785]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="NinePatchRect/MarginContainer/VBoxContainer" unique_id=911228862]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_t5aq3")
+theme_override_font_sizes/font_size = 42
+text = "Level Complete"
+horizontal_alignment = 1
+
+[node name="ButtonsRow" type="HBoxContainer" parent="NinePatchRect/MarginContainer/VBoxContainer" unique_id=1113961250]
+layout_mode = 2
+size_flags_vertical = 10
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="RestartButton" type="Button" parent="NinePatchRect/MarginContainer/VBoxContainer/ButtonsRow" unique_id=1996226904]
+texture_filter = 1
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_t5aq3")
+theme_override_font_sizes/font_size = 32
+text = "Restart"
+icon_alignment = 1
+expand_icon = true
+
+[node name="NextLevelButton" type="Button" parent="NinePatchRect/MarginContainer/VBoxContainer/ButtonsRow" unique_id=1165006364]
+texture_filter = 1
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_t5aq3")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxTexture_t5aq3")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_lug0j")
+theme_override_styles/hover = SubResource("StyleBoxTexture_4lor3")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_o2xcb")
+text = "Next [E]"
+icon_alignment = 1
+expand_icon = true
+
+[node name="HomeButton" type="Button" parent="NinePatchRect/MarginContainer/VBoxContainer/ButtonsRow" unique_id=540640680]
+texture_filter = 1
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_t5aq3")
+theme_override_font_sizes/font_size = 32
+text = "Levels"
+icon_alignment = 1
+expand_icon = true

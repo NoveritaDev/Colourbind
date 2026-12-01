@@ -225,11 +225,13 @@ mouse_filter = 2
 [node name="TitleTheme" type="AudioStreamPlayer2D" parent="." unique_id=1790679072]
 stream = ExtResource("5_cfe2f")
 autoplay = true
+bus = &"Music"
 
 [node name="SelectSound" type="AudioStreamPlayer2D" parent="." unique_id=1553000229]
 stream = ExtResource("6_cfe2f")
+bus = &"SFX"
 
 [connection signal="pressed" from="Level Select" to="." method="_on_level_select_pressed"]
-[connection signal="pressed" from="Start" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="Start" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="Settings" to="." method="_on_settings_pressed"]

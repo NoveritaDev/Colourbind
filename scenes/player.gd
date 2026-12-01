@@ -21,3 +21,5 @@ func _physics_process(delta: float) -> void:
 		move(Vector2i.RIGHT)
 	if Input.is_action_just_pressed("undo"):
 		GRID.moveManager.undo()
+	if Input.is_action_just_pressed("restart"):
+		LevelManager.restart()

@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://codkklieiwwqu"]
+
+[ext_resource type="Texture2D" uid="uid://dtal3445ekgx2" path="res://assets/textures/ui/dialogue_box.png" id="1_xg44k"]
+[ext_resource type="Texture2D" uid="uid://ccrt16rw4lu8p" path="res://assets/textures/PC.png" id="2_daetb"]
+[ext_resource type="Script" uid="uid://duoji145c28h7" path="res://scenes/ui/dialogue.gd" id="3_4mjmi"]
+[ext_resource type="FontFile" uid="uid://b5bn34o3h4i00" path="res://assets/fonts/OpenDyslexic-Regular.otf" id="4_pyby6"]
+[ext_resource type="AudioStream" uid="uid://hky5a24fadrg" path="res://assets/audio/Typewriter.wav" id="5_h44io"]
+
+[node name="Dialogue box" type="Control" unique_id=1246570147]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_4mjmi")
+text = "template test 1 | template test 2 | template test 3"
+
+[node name="Dim" type="ColorRect" parent="." unique_id=1610737545]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.11764706)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -5000.0
+offset_top = -5000.0
+offset_right = 3848.0
+offset_bottom = 4352.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1900834695]
+layout_mode = 0
+offset_right = 1032.0
+offset_bottom = 164.0
+mouse_filter = 2
+texture = ExtResource("1_xg44k")
+stretch_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="TextureRect" unique_id=716899198]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TextureRect/MarginContainer" unique_id=1308341063]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 32
+
+[node name="TextureRect" type="TextureRect" parent="TextureRect/MarginContainer/HBoxContainer" unique_id=1977790217]
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("2_daetb")
+expand_mode = 2
+
+[node name="Dialogue" type="Control" parent="TextureRect/MarginContainer/HBoxContainer" unique_id=1105130798]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Text" type="RichTextLabel" parent="TextureRect/MarginContainer/HBoxContainer/Dialogue" unique_id=1056056947]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_fonts/normal_font = ExtResource("4_pyby6")
+theme_override_font_sizes/normal_font_size = 24
+text = "Template text with font size = 24.
+\"|\" = new page
+\"/\" = x seconds delay"
+scroll_active = false
+
+[node name="NextIcon" type="Label" parent="TextureRect" unique_id=347768131]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -51.0
+offset_top = -51.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 24
+text = "[E]"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1080527676]
+unique_name_in_owner = true
+stream = ExtResource("5_h44io")
+bus = &"SFX"
