@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://xwffane0fxg0"]
+
+[ext_resource type="Script" uid="uid://bqiouy5eqav1y" path="res://scenes/cutscenes/scripts/all-cutscene-scripts.gd" id="1_i3apv"]
+[ext_resource type="Script" uid="uid://byj5hfugetr3r" path="res://scenes/cutscenes/scripts/cutscene_character.gd" id="2_char"]
+[ext_resource type="Texture2D" uid="uid://cmg1w3ije586x" path="res://assets/textures/ui/dabossdemo.png" id="3_idle"]
+[ext_resource type="Texture2D" uid="uid://ifua6rshm8j8" path="res://assets/textures/ui/dabossdemoopen.png" id="4_talk"]
+[ext_resource type="PackedScene" uid="uid://codkklieiwwqu" path="res://scenes/ui/dialogue_box.tscn" id="5_box"]
+[ext_resource type="Texture2D" uid="uid://dg7faimvpfm48" path="res://assets/textures/player/dog win.png" id="5_idocp"]
+
+[node name="cutscene" type="CanvasLayer" unique_id=398432003]
+script = ExtResource("1_i3apv")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1461516918]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Characters" type="Node2D" parent="." unique_id=1739204581]
+
+[node name="Boss" type="Sprite2D" parent="Characters" unique_id=902615377]
+position = Vector2(860, 300)
+texture = ExtResource("3_idle")
+script = ExtResource("2_char")
+idle_texture = ExtResource("3_idle")
+talking_texture = ExtResource("4_talk")
+
+[node name="Player" type="Sprite2D" parent="Characters" unique_id=266859737]
+position = Vector2(860, 300)
+texture = ExtResource("5_idocp")
+script = ExtResource("2_char")
+idle_texture = ExtResource("5_idocp")
+talking_texture = ExtResource("5_idocp")
+
+[node name="Dialogue box" parent="." unique_id=1246570147 instance=ExtResource("5_box")]
+offset_left = 60.0
+offset_top = 470.0
+offset_right = 60.0
+offset_bottom = 470.0
+text = ""
+play_on_start = false
+clear_on_end = true
+show_portrait = false
+show_nametag = true

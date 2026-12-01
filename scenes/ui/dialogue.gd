@@ -7,7 +7,12 @@ extends Control
 @export var clear_on_end := false
 @export var idle_texture : Texture2D
 @export var talking_texture : Texture2D
+@export var show_portrait := true
+@export var speaker_name := ""
+@export var show_nametag := false
 @onready var dialogue : RichTextLabel = %Text
+@onready var nametag = $TextureRect/Nametag
+@onready var nametag_label : Label = $TextureRect/Nametag/MarginContainer/Name
 @onready var typewriter = %AudioStreamPlayer
 @onready var next_icon = %NextIcon
 @onready var idle = %Idle
@@ -20,6 +25,7 @@ var typing_time : float
 
 signal continue_dialogue
 signal dialogue_finished
+signal talking_changed(is_talking: bool)
 
 
 func _ready() -> void:
@@ -27,6 +33,9 @@ func _ready() -> void:
 		idle.texture = idle_texture
 	if talking_texture:
 		talking.texture = talking_texture
+	dialogue.add_theme_font_size_override("normal_font_size", font_size)
+	_update_nametag()
+	_set_talking(false)
 	if LevelManager.restarting:
 		next_icon.hide()
 		dialogue.visible_characters = -1
@@ -43,7 +52,6 @@ func start() -> void:
 	show()
 	next_icon.hide()
 	dialogue.visible_characters = 0
-	dialogue.add_theme_font_size_override("normal_font_size", font_size)
 	get_tree().paused = true
 	await get_tree().create_timer(0.5).timeout
 	if not is_inside_tree():
@@ -53,6 +61,7 @@ func start() -> void:
 
 func display_text(text : String):
 	show()
+	_update_nametag()
 	get_tree().paused = true
 	for page in text.split("|"):
 		next_icon.hide()
@@ -61,20 +70,17 @@ func display_text(text : String):
 		typing_time = 0
 		typewriter.play()
 		LevelManager.dialogue_typing = true
-		idle.hide()
-		talking.show()
+		_set_talking(true)
 		while dialogue.visible_characters < dialogue.get_total_character_count():
 			if dialogue.text[dialogue.visible_characters] == "/":
 				dialogue.text = dialogue.text.erase(dialogue.visible_characters, 1)
 				typewriter.stop()
-				idle.show()
-				talking.hide()
+				_set_talking(false)
 				await get_tree().create_timer(pause_delay).timeout
 				if not is_inside_tree():
 					return
 				typewriter.play()
-				idle.hide()
-				talking.show()
+				_set_talking(true)
 				typing_time = (dialogue.visible_characters + 1) / typing_speed
 			typing_time += get_process_delta_time()
 			var target := int(typing_speed * typing_time)
@@ -86,8 +92,7 @@ func display_text(text : String):
 			if not is_inside_tree():
 				return
 		LevelManager.dialogue_typing = false
-		idle.show()
-		talking.hide()
+		_set_talking(false)
 		typewriter.stop()
 		next_icon.show()
 		await continue_dialogue
@@ -100,6 +105,16 @@ func display_text(text : String):
 	
 	dialogue_finished.emit()
 
+
+func _update_nametag() -> void:
+	nametag_label.text = speaker_name
+	nametag.visible = show_nametag and speaker_name != ""
+
+
+func _set_talking(is_talking: bool) -> void:
+	idle.visible = show_portrait and not is_talking
+	talking.visible = show_portrait and is_talking
+	talking_changed.emit(is_talking)
 
 
 func _exit_tree() -> void:
