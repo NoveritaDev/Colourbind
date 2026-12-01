@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://cmxhy4ck8rtvi" path="res://assets/textures/ui/pause_menu.png" id="1_bbr1u"]
 [ext_resource type="FontFile" uid="uid://b5bn34o3h4i00" path="res://assets/fonts/OpenDyslexic-Regular.otf" id="2_t5aq3"]
+[ext_resource type="Texture2D" uid="uid://dg7faimvpfm48" path="res://assets/textures/player/dog win.png" id="4_4lor3"]
 [ext_resource type="Texture2D" uid="uid://b0bnij3k6wdst" path="res://assets/textures/ui/container.png" id="4_lug0j"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_t5aq3"]
@@ -133,3 +134,8 @@ theme_override_font_sizes/font_size = 32
 text = "Levels"
 icon_alignment = 1
 expand_icon = true
+
+[node name="DogWin" type="Sprite2D" parent="." unique_id=1468462072]
+position = Vector2(571.00006, 313)
+scale = Vector2(3.28125, 3.28125)
+texture = ExtResource("4_4lor3")
