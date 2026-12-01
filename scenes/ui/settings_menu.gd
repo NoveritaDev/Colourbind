@@ -14,3 +14,7 @@ func _on_home_button_pressed() -> void:
 
 func _on_next_level_button_pressed() -> void:
 	next_level_pressed.emit()
+	
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and event.keycode == KEY_SPACE:
+		next_level_pressed.emit()
