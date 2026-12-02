@@ -25,8 +25,12 @@ func _on_copy_pressed() -> void:
 		return
 		
 	var compressed_data = Globals.get_logs_as_base64()
+	var buffer: PackedByteArray = compressed_data.to_utf8_buffer()
 	DisplayServer.clipboard_set(compressed_data)
 	copy_button.text = "Copied as compressed Base64"
+	if OS.has_feature("web"):
+		JavaScriptBridge.download_buffer(buffer, "playtest_log.txt", "text/plain")
+	
 	
 	# Reset button text after 1.5 seconds
 	await get_tree().create_timer(1.5).timeout
