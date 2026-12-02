@@ -1,5 +1,7 @@
 extends Node
 
+@onready var scene_path = get_tree().current_scene.scene_file_path
+
 const LEVEL_FOLDERS := {
 	"Tutorials": "res://scenes/levels/tutorials/",
 	"Hues": "res://scenes/levels/hue/",
@@ -44,9 +46,39 @@ func next_level() -> void:
 	for section in sections:
 		var indices: Array = section["indices"]
 
+		#if current == indices[-1]:
+			## We've reached the end of this section
+			#print(section.get("name"))
+			#get_tree().change_scene_to_file("res://scenes/cutscenes/PostTutorial.tscn")
+			#return
+			
+	for i in range(sections.size()):
+		var section = sections[i]
+		var indices: Array = section["indices"]
+
 		if current == indices[-1]:
-			# We've reached the end of this section
-			get_tree().change_scene_to_file("res://scenes/cutscenes/PostTutorial.tscn")
+			if section["name"] == "Tutorials":
+				# We've reached the end of the tutorials
+				get_tree().change_scene_to_file("res://scenes/cutscenes/PostTutorial.tscn")
+				return
+			if section["name"] == "Hues":
+				# We've reached the end of the tutorials
+				get_tree().change_scene_to_file("res://scenes/cutscenes/PostHue.tscn")
+				return
+			
+			print("Finished section: ", section.get("name"))
+			
+			#play tutorial ending 
+			if(section.get("name") == "Tutorials"):
+				get_tree().change_scene_to_file("res://scenes/cutscenes/PostTutorial.tscn")
+			
+			# Is there another section
+			if i + 1 < sections.size():
+				var next_section = sections[i + 1]
+				current = next_section["indices"][0] #next section
+				print("Moving to: ", next_section.get("name"))
+				load_level(current)
+				
 			return
 	
 	if current + 1 < levels.size():

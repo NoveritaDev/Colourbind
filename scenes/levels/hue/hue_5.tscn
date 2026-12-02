@@ -95,9 +95,9 @@ colour_4 = ExtResource("14_ttgkg")
 [node name="Dialogue box" parent="." unique_id=1246570147 instance=ExtResource("16_dlgbx")]
 offset_left = -200.0
 offset_right = -200.0
-text = "Hey Buddy,/ looks like you've
-stopped progressing./ What's going on?
+text = "Hey Buddy,/ I'm not just paying you to sit there and look cute./ What's the hold up?
 |
-What!?/ You can't tell them apart?/
-Hmm let me come down there and sort things out"
+What?/ You're seriously telling me you can't tell the boxes these apart?
+|
+Stay there. I'm coming to check things out for myself."
 play_on_start = false
