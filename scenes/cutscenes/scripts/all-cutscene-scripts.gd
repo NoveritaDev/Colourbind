@@ -92,11 +92,11 @@ func _run() -> void:
 			await wait(1)
 			await say("Boss", "I'm sorry, Buddy. I didn't realize the patterns weren't well designed either. So not only does there need to be contrast in between colours but also patterns. ")
 			await say("Boss", "It's not enough to have the same stripes but rotated or in varying widths, or the same dots in different shades.")
-			await say("Boss", "I'll have our foreman do some research into better diversity for these patterns, but we'd be happy to incorporate any that you know work well for your needs.")
+			await say("Boss", "I'll have our foreman do some research into better diversity for these patterns, but we'd be happy to incorporate any that you know work well for you.")
 			await say("You", "...")
 			await wait(1)
 			await say("Boss", "Huh? Temporal flashing? I can't see the benefit but I'm not the colourblind one. Give it a shot.")
-			change_scene("res://scenes/levels/patternee/pattern_6.tscn")
+			change_scene("res://scenes/levels/pattern/pattern_6.tscn")
 		
 		"res://scenes/cutscenes/PostPattern.tscn":
 			show_character("Boss")
