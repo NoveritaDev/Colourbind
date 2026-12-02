@@ -70,7 +70,7 @@ position = Vector2(224, 288)
 color = 4
 
 [node name="Button5" parent="Grid" unique_id=1628836876 instance=ExtResource("4_lej28")]
-position = Vector2(224, 416)
+position = Vector2(288, 480)
 color = 4
 
 [node name="Button6" parent="Grid" unique_id=854517588 instance=ExtResource("4_lej28")]
