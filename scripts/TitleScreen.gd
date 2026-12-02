@@ -3,6 +3,7 @@ extends Control
 @onready var start_button: Button = $Start
 @onready var lvl_button: Button = $"Level Select"
 @onready var settings_button: Button = $Settings
+@onready var settings_menu: Control = $SettingsMenu
 
 @onready var select_sound: AudioStreamPlayer = $SelectSound
 @onready var hover_sound: AudioStreamPlayer = $HoverSound
@@ -42,7 +43,9 @@ func _on_settings_pressed() -> void:
 	select_sound.play()
 	await get_tree().create_timer(0.2).timeout
 	select_sound.stop()
-	get_tree().change_scene_to_file("res://scenes/ui/settings_menu.tscn")
+	#get_tree().change_scene_to_file("res://scenes/ui/settings_menu.tscn")
+	settings_menu.show()
+	Globals.menu_open = true
 
 func _on_level_select_pressed() -> void:
 	lvl_button.disabled = true
@@ -54,3 +57,18 @@ func _on_level_select_pressed() -> void:
 	await get_tree().create_timer(0.2).timeout
 	select_sound.stop()
 	get_tree().change_scene_to_file("res://scenes/ui/level_select.tscn")
+	
+func _on_restart_pressed() -> void:
+	pass
+
+func _on_home_pressed() -> void:
+	pass
+
+func _on_next_level_pressed() -> void:
+	pass
+	
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("settings") and settings_menu.visible:
+		settings_menu.hide()
+		Globals.menu_open = false
+		settings_button.disabled = false
