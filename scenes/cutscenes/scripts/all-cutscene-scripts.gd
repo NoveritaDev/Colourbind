@@ -30,6 +30,28 @@ func _run() -> void:
 			await say("Boss", "Hello")
 			change_scene("res://scenes/levels/tutorials/tutorial_1.tscn")
 			
+		"res://scenes/cutscenes/Introduction.tscn":
+			show_character("Boss")
+			await wait(1.5)
+			await say("Boss", "Hello there. You must be the new warehouse manager. Welcome to the team.")
+			await say("Boss", "I'm your boss and CEO - the Chief Eagle Officer, if you will.")
+			await say("Boss", "Your role will have you organize and move the packages to the appropriate pickup locations. Think that is something you can manage?")
+			await wait(0.5)
+			await say("Boss", "Great! Let's get started with your onboarding")
+			change_scene("res://scenes/levels/tutorials/tutorial_1.tscn")
 			
+		"res://scenes/cutscenes/PostTutorial.tscn":
+			show_character("Boss")
+			await wait(1.5)
+			await say("Boss", "I think your ready to handle these shipments by yourself. Just give me a shout if you need anything.")
+			await say("You", "...")
+			await wait(1)
+			await say("Boss", "You need accomodations for protanopia? What the hell is that?")
+			await say("You", "...")
+			await wait(1)
+			await say("Boss", "Oh, you're colourblind? Why didn't you just say that. I think you'll be able to manage.")
+			await say("Boss", "Each shipment's packaging matches the colour of the distributor's branding. They should be different enough that you can still see them.")
+			await say("Boss", "Alright, enough chatter. Time is money, after all.")
+			change_scene("res://scenes/levels/hue/hue_1.tscn")
 		_:
 			return

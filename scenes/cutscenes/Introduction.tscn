@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://ds03k31y2q51e"]
+
+[ext_resource type="PackedScene" uid="uid://xwffane0fxg0" path="res://scenes/cutscenes/cutscene.tscn" id="1_3ndb1"]
+
+[node name="Control" type="Control" unique_id=1573288743]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="cutscene" parent="." unique_id=398432003 instance=ExtResource("1_3ndb1")]
+
+[node name="Boss" parent="cutscene/Characters" parent_id_path=PackedInt32Array(398432003, 1739204581) index="0" unique_id=902615377]
+position = Vector2(589.25, 307.25)
+scale = Vector2(2.2714841, 2.4746096)
+
+[node name="Player" parent="cutscene/Characters" parent_id_path=PackedInt32Array(398432003, 1739204581) index="1" unique_id=266859737]
+visible = false
+position = Vector2(240.5, 289.5)
+scale = Vector2(4.296875, 4.296875)
+
+[editable path="cutscene"]
