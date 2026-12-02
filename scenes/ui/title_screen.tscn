@@ -132,6 +132,6 @@ stream = ExtResource("7_6ik4u")
 stream = ExtResource("6_6ik4u")
 
 [connection signal="pressed" from="Level Select" to="." method="_on_level_select_pressed"]
-[connection signal="pressed" from="Start" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="Start" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="Settings" to="." method="_on_settings_pressed"]

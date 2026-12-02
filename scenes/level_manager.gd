@@ -40,6 +40,15 @@ func restart() -> void:
 
 func next_level() -> void:
 	current = levels.find(get_tree().current_scene.scene_file_path)
+	# Check which section the current level belongs to
+	for section in sections:
+		var indices: Array = section["indices"]
+
+		if current == indices[-1]:
+			# We've reached the end of this section
+			get_tree().change_scene_to_file("res://scenes/cutscenes/PostTutorial.tscn")
+			return
+	
 	if current + 1 < levels.size():
 		load_level(current + 1)
 
