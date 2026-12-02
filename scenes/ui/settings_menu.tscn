@@ -149,7 +149,7 @@ offset_bottom = 31.0
 grow_horizontal = 0
 theme_override_fonts/font = ExtResource("3_x3vyp")
 theme_override_font_sizes/font_size = 32
-text = "[Escape]"
+text = "[ESC]"
 metadata/_edit_use_anchors_ = true
 
 [connection signal="pressed" from="NinePatchRect/MarginContainer/VBoxContainer/ButtonsRow/RestartButton" to="." method="_on_restart_button_pressed"]
