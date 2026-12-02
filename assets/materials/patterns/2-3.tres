@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://tu7u800yw1lu"]
+
+[ext_resource type="Shader" uid="uid://cwrp8vxtkh3jv" path="res://assets/simulated_cvd_shaders/tint_shader.gdshader" id="1_h3kw3"]
+[ext_resource type="Texture2D" uid="uid://u6rtx30o6cuw" path="res://assets/textures/patterns/stripes_inverted.png" id="2_rtlut"]
+
+[resource]
+shader = ExtResource("1_h3kw3")
+shader_parameter/tint = Vector3(0.305, 0.608, 0.5)
+shader_parameter/overlay = ExtResource("2_rtlut")
+shader_parameter/overlay_tint = Vector3(0.4, 0.7, 0.6)
+shader_parameter/glint_intensity = 0.0

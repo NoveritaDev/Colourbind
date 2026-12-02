@@ -1,0 +1,76 @@
+[gd_scene format=4 uid="uid://dg8v7uf2oktyt"]
+
+[ext_resource type="Script" uid="uid://davnqp7h8jtdw" path="res://scripts/transition_cutscene.gd" id="1_bmmf4"]
+[ext_resource type="PackedScene" uid="uid://2gww3woy0ukh" path="res://scenes/game_objects/cvd_camera.tscn" id="2_6wuio"]
+[ext_resource type="PackedScene" uid="uid://57xo3k2lm642" path="res://scenes/game_objects/grid.tscn" id="3_3vaun"]
+[ext_resource type="PackedScene" uid="uid://bb7yi4mxkv7q3" path="res://scenes/player.tscn" id="4_ucl2d"]
+[ext_resource type="PackedScene" uid="uid://cuqomjcc84dsx" path="res://scenes/game_objects/box.tscn" id="5_vy5cq"]
+[ext_resource type="PackedScene" uid="uid://d28b4nu3hm2ji" path="res://scenes/game_objects/button.tscn" id="6_wyvtk"]
+[ext_resource type="PackedScene" uid="uid://c8tvnqlumv3n7" path="res://scenes/ui/hud.tscn" id="7_1mcjk"]
+[ext_resource type="PackedScene" uid="uid://csfgkbaoyiysn" path="res://scenes/game_objects/SceneMaterialManager.tscn" id="8_jdllv"]
+[ext_resource type="Material" uid="uid://du6w4mxmhwkde" path="res://assets/materials/patterns/5-1.tres" id="9_e7os0"]
+[ext_resource type="Material" uid="uid://buxm6l2cxlbpd" path="res://assets/materials/patterns/5-2.tres" id="10_2ukgb"]
+[ext_resource type="Material" uid="uid://crrfehoc6jaq2" path="res://assets/materials/patterns/5-3.tres" id="11_jo8wu"]
+[ext_resource type="PackedScene" uid="uid://deoliglyr7slk" path="res://scenes/move_manager.tscn" id="12_kfuij"]
+[ext_resource type="PackedScene" uid="uid://dkb3lg7bk5u0i" path="res://scenes/ui/deadlock_notifyer.tscn" id="13_wq26i"]
+[ext_resource type="PackedScene" uid="uid://codkklieiwwqu" path="res://scenes/ui/dialogue_box.tscn" id="14_3cbx2"]
+
+[node name="Level10" type="Node2D" unique_id=615450944]
+script = ExtResource("1_bmmf4")
+
+[node name="CvdCamera" parent="." unique_id=1028353294 instance=ExtResource("2_6wuio")]
+
+[node name="Grid2" parent="." unique_id=2044820807 instance=ExtResource("3_3vaun")]
+grid_width = 9
+grid_height = 9
+
+[node name="Walls" parent="Grid2" index="1" unique_id=848851813]
+tile_map_data = PackedByteArray("AAAAAAAAAAABAAAAAAAAAAEAAAABAAEAAAAAAAIAAAABAAEAAAAAAAMAAAABAAEAAAAAAAQAAAABAAEAAAAAAAUAAAAGAAIAAAAAAAYAAAAAAAIAAAAAAAcAAAAAAAIAAAAAAAgAAAAGAAEAAAABAAAAAAACAAAAAAABAAEAAAACAAEAAAABAAIAAAAEAAIAAAABAAMAAAADAAEAAAABAAQAAAADAAEAAAABAAUAAAADAAIAAAABAAgAAAACAAMAAAACAAAAAAALAAIAAAACAAEAAAADAAEAAAACAAIAAAADAAIAAAACAAgAAAACAAMAAAADAAAAAAACAAMAAAADAAYAAAAAAAAAAAADAAgAAAACAAMAAAAEAAAAAAACAAMAAAAEAAIAAAAAAAEAAAAEAAMAAAAAAAMAAAAEAAgAAAACAAMAAAAFAAAAAAACAAMAAAAFAAYAAAAAAAAAAAAFAAgAAAACAAMAAAAGAAAAAAAHAAIAAAAGAAEAAAABAAEAAAAGAAIAAAABAAIAAAAGAAgAAAACAAMAAAAHAAAAAAACAAAAAAAHAAEAAAACAAEAAAAHAAIAAAAFAAIAAAAHAAMAAAABAAEAAAAHAAQAAAABAAEAAAAHAAUAAAABAAIAAAAHAAgAAAACAAMAAAAIAAAAAAADAAAAAAAIAAEAAAADAAEAAAAIAAIAAAADAAEAAAAIAAMAAAADAAEAAAAIAAQAAAADAAEAAAAIAAUAAAALAAMAAAAIAAYAAAAAAAIAAAAIAAcAAAAAAAIAAAAIAAgAAAAHAAEAAAA=")
+
+[node name="Player" parent="Grid2" unique_id=187205818 instance=ExtResource("4_ucl2d")]
+position = Vector2(416, 288)
+
+[node name="Box" parent="Grid2" unique_id=874453324 instance=ExtResource("5_vy5cq")]
+position = Vector2(352, 288)
+color = 2
+
+[node name="Box2" parent="Grid2" unique_id=1896609136 instance=ExtResource("5_vy5cq")]
+position = Vector2(288, 352)
+color = 3
+
+[node name="Box3" parent="Grid2" unique_id=199820105 instance=ExtResource("5_vy5cq")]
+position = Vector2(224, 288)
+color = 1
+
+[node name="Button" parent="Grid2" unique_id=1203081120 instance=ExtResource("6_wyvtk")]
+position = Vector2(224, 160)
+color = 2
+
+[node name="Button2" parent="Grid2" unique_id=993436204 instance=ExtResource("6_wyvtk")]
+position = Vector2(352, 160)
+color = 1
+
+[node name="Button3" parent="Grid2" unique_id=1921459933 instance=ExtResource("6_wyvtk")]
+position = Vector2(288, 288)
+color = 3
+
+[node name="HUD" parent="." unique_id=446530125 instance=ExtResource("7_1mcjk")]
+
+[node name="SceneMaterialManager" parent="." unique_id=964364232 instance=ExtResource("8_jdllv")]
+colour_1 = ExtResource("9_e7os0")
+colour_2 = ExtResource("10_2ukgb")
+colour_3 = ExtResource("11_jo8wu")
+
+[node name="MoveManager" parent="." unique_id=957101793 instance=ExtResource("12_kfuij")]
+
+[node name="DeadlockNotifyer" parent="." unique_id=1011323386 instance=ExtResource("13_wq26i")]
+position = Vector2(4592, 7696)
+scale = Vector2(64, 64)
+
+[node name="Dialogue box" parent="." unique_id=822488632 instance=ExtResource("14_3cbx2")]
+offset_left = -200.0
+offset_right = -200.0
+text = "Press 'Q' to have a spotlight shine on matching pairs. Keep pressing it to cycle through all pairs"
+clear_on_end = true
+
+[editable path="Grid2"]

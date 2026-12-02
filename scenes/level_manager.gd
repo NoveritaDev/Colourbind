@@ -57,20 +57,22 @@ func next_level() -> void:
 		var indices: Array = section["indices"]
 
 		if current == indices[-1]:
-			if section["name"] == "Tutorials":
-				# We've reached the end of the tutorials
-				get_tree().change_scene_to_file("res://scenes/cutscenes/PostTutorial.tscn")
-				return
-			if section["name"] == "Hues":
-				# We've reached the end of the tutorials
-				get_tree().change_scene_to_file("res://scenes/cutscenes/PostHue.tscn")
-				return
-			
 			print("Finished section: ", section.get("name"))
 			
 			#play tutorial ending 
-			if(section.get("name") == "Tutorials"):
+			if (section.get("name") == "Tutorials"):
 				get_tree().change_scene_to_file("res://scenes/cutscenes/PostTutorial.tscn")
+				return
+				
+			if (section.get("name") == "Hues"):
+				# We've reached the end of the hue levels
+				get_tree().change_scene_to_file("res://scenes/cutscenes/PostHue.tscn")
+				return
+				
+			if (section.get("name") == "Patterns"):
+				# We've reached the end of the pattern levels
+				get_tree().change_scene_to_file("res://scenes/cutscenes/PostPattern.tscn")
+				return
 			
 			# Is there another section
 			if i + 1 < sections.size():
