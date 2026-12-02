@@ -74,7 +74,7 @@ func _run() -> void:
 		"res://scenes/cutscenes/PostHue.tscn":
 			show_character("Boss")
 			await wait(1.0)
-			await say("Boss", "Seems like these patterns work well for you. I'll go update the rest of our warehouses with patterns to help you out.")
+			await say("Boss", "Seems like these patterns help you differentiate more than the colours. I'll go update the rest of our warehouses with them so you can get back to work.")
 			await say("Boss", "Should solve all of your problems going forward.")
 			change_scene("res://scenes/ResultsScreen.tscn")
 		_:
