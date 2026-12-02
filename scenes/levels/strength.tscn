@@ -1,0 +1,368 @@
+[gd_scene format=4 uid="uid://dp5yljy068lnr"]
+
+[ext_resource type="Script" uid="uid://dwkpa5bie66xs" path="res://assets/simulated_cvd_shaders/change_cvd_mode.gd" id="1_vkc71"]
+[ext_resource type="Shader" uid="uid://lqowtwjdxdfk" path="res://assets/simulated_cvd_shaders/multi_cvd.gdshader" id="2_jgdx5"]
+[ext_resource type="PackedScene" uid="uid://57xo3k2lm642" path="res://scenes/game_objects/grid.tscn" id="3_u5xki"]
+[ext_resource type="PackedScene" uid="uid://d28b4nu3hm2ji" path="res://scenes/game_objects/button.tscn" id="4_refyl"]
+[ext_resource type="PackedScene" uid="uid://bb7yi4mxkv7q3" path="res://scenes/player.tscn" id="5_yh8qj"]
+[ext_resource type="PackedScene" uid="uid://cuqomjcc84dsx" path="res://scenes/game_objects/box.tscn" id="6_l3tor"]
+[ext_resource type="PackedScene" uid="uid://c8tvnqlumv3n7" path="res://scenes/ui/hud.tscn" id="7_sqdam"]
+[ext_resource type="PackedScene" uid="uid://deoliglyr7slk" path="res://scenes/move_manager.tscn" id="8_iu0sb"]
+[ext_resource type="PackedScene" uid="uid://csfgkbaoyiysn" path="res://scenes/game_objects/SceneMaterialManager.tscn" id="9_dov40"]
+[ext_resource type="Material" uid="uid://dw7qsca1f8d0m" path="res://assets/materials/colour_1.tres" id="10_ohf31"]
+[ext_resource type="Material" uid="uid://bo5y7lsmqogf" path="res://assets/materials/colour_2.tres" id="11_vujdk"]
+[ext_resource type="Material" uid="uid://bqsdrlcsl08jx" path="res://assets/materials/colour_3.tres" id="12_nbfu3"]
+[ext_resource type="Material" uid="uid://cwthrheeblpqc" path="res://assets/materials/colour_4.tres" id="13_4lt0j"]
+[ext_resource type="Script" uid="uid://by8b6ktef5cr8" path="res://scenes/ui/deadlock_notifyer.gd" id="14_y5oux"]
+[ext_resource type="FontFile" uid="uid://b5bn34o3h4i00" path="res://assets/fonts/OpenDyslexic-Regular.otf" id="15_htqqg"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ijgl7"]
+shader = ExtResource("2_jgdx5")
+shader_parameter/cvd_type = 0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_kig8k"]
+
+[node name="AlexL4" type="Node2D" unique_id=1900529333]
+
+[node name="CvdCamera" type="Node2D" parent="." unique_id=165922105]
+
+[node name="Camera2D" type="Camera2D" parent="CvdCamera" unique_id=473485310]
+position = Vector2(576, 324)
+zoom = Vector2(0.66, 0.66)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="CvdCamera/Camera2D" unique_id=406219333]
+layer = 128
+script = ExtResource("1_vkc71")
+
+[node name="ColorRect" type="ColorRect" parent="CvdCamera/Camera2D/CanvasLayer" unique_id=2012434190]
+material = SubResource("ShaderMaterial_ijgl7")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Grid" parent="." unique_id=2044820807 instance=ExtResource("3_u5xki")]
+grid_width = 21
+
+[node name="Background" parent="Grid" index="0" unique_id=978619325]
+metadata/_edit_use_anchors_ = true
+
+[node name="Walls" parent="Grid" index="1" unique_id=848851813]
+tile_map_data = PackedByteArray("AAABAAIAAAAAAAIAAAABAAEAAAAGAAAAAAACAAEAAAACAAMAAAADAAEAAAACAAMAAAAEAAEAAAACAAMAAAAFAAEAAAACAAMAAAAGAAEAAAACAAMAAAABAAMAAAAAAAIAAAABAAQAAAAAAAIAAAABAAUAAAAAAAIAAAABAAYAAAAAAAIAAAABAAcAAAAAAAIAAAABAAgAAAAAAAIAAAABAAkAAAAAAAIAAAABAAoAAAAAAAIAAAABAAsAAAAAAAIAAAABAAwAAAAAAAIAAAABAA0AAAAAAAIAAAABAA4AAAAGAAEAAAACAA4AAAACAAMAAAADAA4AAAACAAMAAAAEAA4AAAACAAMAAAAFAA4AAAACAAMAAAAGAA4AAAACAAMAAAAHAA4AAAAFAAEAAAAIAA4AAAACAAMAAAAJAA4AAAACAAMAAAAKAA4AAAACAAMAAAALAA4AAAACAAMAAAAIAAEAAAACAAMAAAAJAAEAAAACAAMAAAAKAAEAAAACAAMAAAALAAEAAAACAAMAAAAHAAEAAAAEAAAAAAAMAAEAAAACAAMAAAANAAEAAAAEAAAAAAAOAAEAAAACAAMAAAAPAAEAAAACAAMAAAAQAA4AAAACAAMAAAAPAA4AAAACAAMAAAAOAA4AAAACAAMAAAANAA4AAAAFAAEAAAAMAA4AAAACAAMAAAARAA4AAAACAAMAAAASAA4AAAACAAMAAAATAA4AAAAHAAEAAAATAAEAAAAHAAAAAAASAAEAAAACAAMAAAARAAEAAAACAAMAAAAHAA0AAAAAAAEAAAAHAAsAAAAAAAMAAAAHAAoAAAAAAAIAAAAHAAkAAAAAAAIAAAAHAAgAAAAAAAIAAAAHAAcAAAAAAAIAAAAHAAYAAAAAAAIAAAAHAAUAAAAAAAIAAAAHAAQAAAAAAAIAAAAHAAMAAAAAAAIAAAAHAAIAAAAAAAIAAAANAA0AAAAAAAIAAAANAAwAAAAAAAIAAAANAAsAAAAAAAIAAAANAAoAAAAAAAIAAAANAAkAAAAAAAIAAAANAAgAAAAAAAIAAAANAAcAAAAAAAIAAAANAAYAAAAAAAIAAAANAAUAAAAAAAIAAAANAAQAAAAAAAEAAAANAAIAAAAAAAMAAAAQAAEAAAACAAMAAAATAAIAAAAAAAIAAAATAAMAAAAAAAIAAAATAAQAAAAAAAIAAAATAAUAAAAAAAIAAAATAAYAAAAAAAIAAAATAAcAAAAAAAIAAAATAAgAAAAAAAIAAAATAAkAAAAAAAIAAAATAAoAAAAAAAIAAAATAAsAAAAAAAIAAAATAA0AAAAAAAIAAAATAAwAAAAAAAIAAAA=")
+
+[node name="Button" parent="Grid" unique_id=1203081120 instance=ExtResource("4_refyl")]
+position = Vector2(1056, 800)
+color = 1
+
+[node name="Player" parent="Grid" unique_id=187205818 instance=ExtResource("5_yh8qj")]
+position = Vector2(288, 160)
+
+[node name="Box" parent="Grid" unique_id=874453324 instance=ExtResource("6_l3tor")]
+position = Vector2(288, 224)
+color = 1
+
+[node name="Box2" parent="Grid" unique_id=1245852270 instance=ExtResource("6_l3tor")]
+position = Vector2(288, 416)
+color = 2
+
+[node name="Box3" parent="Grid" unique_id=352398403 instance=ExtResource("6_l3tor")]
+position = Vector2(352, 480)
+color = 2
+
+[node name="Box4" parent="Grid" unique_id=466984366 instance=ExtResource("6_l3tor")]
+position = Vector2(224, 352)
+color = 2
+
+[node name="Box5" parent="Grid" unique_id=408707817 instance=ExtResource("6_l3tor")]
+position = Vector2(160, 480)
+color = 2
+
+[node name="Box6" parent="Grid" unique_id=1215402935 instance=ExtResource("6_l3tor")]
+position = Vector2(288, 608)
+color = 2
+
+[node name="Box7" parent="Grid" unique_id=1659155057 instance=ExtResource("6_l3tor")]
+position = Vector2(224, 672)
+color = 2
+
+[node name="Box8" parent="Grid" unique_id=551233843 instance=ExtResource("6_l3tor")]
+position = Vector2(352, 608)
+color = 2
+
+[node name="Box9" parent="Grid" unique_id=1250725651 instance=ExtResource("6_l3tor")]
+position = Vector2(288, 544)
+color = 2
+
+[node name="Box10" parent="Grid" unique_id=1146413859 instance=ExtResource("6_l3tor")]
+position = Vector2(352, 736)
+color = 2
+
+[node name="Box11" parent="Grid" unique_id=696103905 instance=ExtResource("6_l3tor")]
+position = Vector2(288, 672)
+color = 2
+
+[node name="Box12" parent="Grid" unique_id=570441921 instance=ExtResource("6_l3tor")]
+position = Vector2(352, 352)
+color = 2
+
+[node name="Box13" parent="Grid" unique_id=262239664 instance=ExtResource("6_l3tor")]
+position = Vector2(160, 352)
+color = 2
+
+[node name="Box14" parent="Grid" unique_id=1853234778 instance=ExtResource("6_l3tor")]
+position = Vector2(160, 672)
+color = 2
+
+[node name="Box15" parent="Grid" unique_id=1368423582 instance=ExtResource("6_l3tor")]
+position = Vector2(288, 864)
+color = 2
+
+[node name="Box16" parent="Grid" unique_id=1026216119 instance=ExtResource("6_l3tor")]
+position = Vector2(160, 864)
+color = 2
+
+[node name="Box17" parent="Grid" unique_id=1438941415 instance=ExtResource("6_l3tor")]
+position = Vector2(416, 736)
+color = 2
+
+[node name="Box18" parent="Grid" unique_id=1196915748 instance=ExtResource("6_l3tor")]
+position = Vector2(416, 480)
+color = 2
+
+[node name="Box19" parent="Grid" unique_id=1145377039 instance=ExtResource("6_l3tor")]
+position = Vector2(416, 352)
+color = 2
+
+[node name="Box20" parent="Grid" unique_id=1721031151 instance=ExtResource("6_l3tor")]
+position = Vector2(544, 800)
+color = 2
+
+[node name="Box21" parent="Grid" unique_id=672673315 instance=ExtResource("6_l3tor")]
+position = Vector2(672, 800)
+color = 2
+
+[node name="Box22" parent="Grid" unique_id=1433359436 instance=ExtResource("6_l3tor")]
+position = Vector2(800, 224)
+color = 2
+
+[node name="Box23" parent="Grid" unique_id=431765534 instance=ExtResource("6_l3tor")]
+position = Vector2(736, 224)
+color = 2
+
+[node name="Box24" parent="Grid" unique_id=1378477067 instance=ExtResource("6_l3tor")]
+position = Vector2(672, 224)
+color = 2
+
+[node name="Box25" parent="Grid" unique_id=503181944 instance=ExtResource("6_l3tor")]
+position = Vector2(672, 288)
+color = 2
+
+[node name="Box26" parent="Grid" unique_id=971474927 instance=ExtResource("6_l3tor")]
+position = Vector2(672, 352)
+color = 2
+
+[node name="Box27" parent="Grid" unique_id=1802295454 instance=ExtResource("6_l3tor")]
+position = Vector2(672, 416)
+color = 2
+
+[node name="Box28" parent="Grid" unique_id=1409421214 instance=ExtResource("6_l3tor")]
+position = Vector2(672, 480)
+color = 2
+
+[node name="Box29" parent="Grid" unique_id=73827793 instance=ExtResource("6_l3tor")]
+position = Vector2(672, 544)
+color = 2
+
+[node name="Box30" parent="Grid" unique_id=169167284 instance=ExtResource("6_l3tor")]
+position = Vector2(672, 608)
+color = 2
+
+[node name="Box31" parent="Grid" unique_id=394108319 instance=ExtResource("6_l3tor")]
+position = Vector2(672, 672)
+color = 2
+
+[node name="Box32" parent="Grid" unique_id=636626996 instance=ExtResource("6_l3tor")]
+position = Vector2(672, 736)
+color = 2
+
+[node name="Box34" parent="Grid" unique_id=1453568318 instance=ExtResource("6_l3tor")]
+position = Vector2(672, 160)
+color = 2
+
+[node name="Box35" parent="Grid" unique_id=1429006998 instance=ExtResource("6_l3tor")]
+position = Vector2(608, 480)
+color = 2
+
+[node name="Box36" parent="Grid" unique_id=221433325 instance=ExtResource("6_l3tor")]
+position = Vector2(736, 736)
+color = 2
+
+[node name="Box37" parent="Grid" unique_id=745871222 instance=ExtResource("6_l3tor")]
+position = Vector2(800, 608)
+color = 2
+
+[node name="Box38" parent="Grid" unique_id=168461990 instance=ExtResource("6_l3tor")]
+position = Vector2(800, 480)
+color = 2
+
+[node name="Box39" parent="Grid" unique_id=512163795 instance=ExtResource("6_l3tor")]
+position = Vector2(800, 544)
+color = 2
+
+[node name="Box40" parent="Grid" unique_id=315063843 instance=ExtResource("6_l3tor")]
+position = Vector2(544, 608)
+color = 2
+
+[node name="Box41" parent="Grid" unique_id=786060979 instance=ExtResource("6_l3tor")]
+position = Vector2(544, 544)
+color = 2
+
+[node name="Box42" parent="Grid" unique_id=1684768091 instance=ExtResource("6_l3tor")]
+position = Vector2(544, 480)
+color = 2
+
+[node name="Box43" parent="Grid" unique_id=85397188 instance=ExtResource("6_l3tor")]
+position = Vector2(736, 608)
+color = 2
+
+[node name="Box45" parent="Grid" unique_id=305828775 instance=ExtResource("6_l3tor")]
+position = Vector2(608, 352)
+color = 2
+
+[node name="Box33" parent="Grid" unique_id=830415259 instance=ExtResource("6_l3tor")]
+position = Vector2(1184, 736)
+color = 2
+
+[node name="Box44" parent="Grid" unique_id=1251557650 instance=ExtResource("6_l3tor")]
+position = Vector2(1120, 800)
+color = 2
+
+[node name="Box46" parent="Grid" unique_id=747102735 instance=ExtResource("6_l3tor")]
+position = Vector2(1056, 736)
+color = 2
+
+[node name="Box47" parent="Grid" unique_id=1297829449 instance=ExtResource("6_l3tor")]
+position = Vector2(992, 800)
+color = 2
+
+[node name="Box48" parent="Grid" unique_id=1555812154 instance=ExtResource("6_l3tor")]
+position = Vector2(928, 736)
+color = 2
+
+[node name="Box49" parent="Grid" unique_id=1423526800 instance=ExtResource("6_l3tor")]
+position = Vector2(992, 672)
+color = 2
+
+[node name="Box50" parent="Grid" unique_id=2038562899 instance=ExtResource("6_l3tor")]
+position = Vector2(1120, 672)
+color = 2
+
+[node name="Box51" parent="Grid" unique_id=46524601 instance=ExtResource("6_l3tor")]
+position = Vector2(928, 608)
+color = 2
+
+[node name="Box52" parent="Grid" unique_id=1114347341 instance=ExtResource("6_l3tor")]
+position = Vector2(992, 544)
+color = 2
+
+[node name="Box53" parent="Grid" unique_id=1338913057 instance=ExtResource("6_l3tor")]
+position = Vector2(1184, 608)
+color = 2
+
+[node name="Box54" parent="Grid" unique_id=96054947 instance=ExtResource("6_l3tor")]
+position = Vector2(1120, 544)
+color = 2
+
+[node name="Box55" parent="Grid" unique_id=723684900 instance=ExtResource("6_l3tor")]
+position = Vector2(1056, 480)
+color = 2
+
+[node name="Box56" parent="Grid" unique_id=165060178 instance=ExtResource("6_l3tor")]
+position = Vector2(928, 480)
+color = 2
+
+[node name="Box57" parent="Grid" unique_id=595554710 instance=ExtResource("6_l3tor")]
+position = Vector2(1184, 480)
+color = 2
+
+[node name="Box58" parent="Grid" unique_id=728284870 instance=ExtResource("6_l3tor")]
+position = Vector2(1120, 416)
+color = 2
+
+[node name="Box59" parent="Grid" unique_id=873643391 instance=ExtResource("6_l3tor")]
+position = Vector2(992, 416)
+color = 2
+
+[node name="Box60" parent="Grid" unique_id=852488192 instance=ExtResource("6_l3tor")]
+position = Vector2(928, 352)
+color = 2
+
+[node name="Box61" parent="Grid" unique_id=125029376 instance=ExtResource("6_l3tor")]
+position = Vector2(1184, 352)
+color = 2
+
+[node name="Box62" parent="Grid" unique_id=1975212265 instance=ExtResource("6_l3tor")]
+position = Vector2(1120, 288)
+color = 2
+
+[node name="Box63" parent="Grid" unique_id=1076917888 instance=ExtResource("6_l3tor")]
+position = Vector2(992, 288)
+color = 2
+
+[node name="Box64" parent="Grid" unique_id=1357525507 instance=ExtResource("6_l3tor")]
+position = Vector2(1056, 224)
+color = 2
+
+[node name="Box65" parent="Grid" unique_id=1866053377 instance=ExtResource("6_l3tor")]
+position = Vector2(928, 864)
+color = 2
+
+[node name="Box66" parent="Grid" unique_id=2083565655 instance=ExtResource("6_l3tor")]
+position = Vector2(1184, 864)
+color = 2
+
+[node name="HUD" parent="." unique_id=446530125 instance=ExtResource("7_sqdam")]
+
+[node name="MoveManager" parent="." unique_id=957101793 instance=ExtResource("8_iu0sb")]
+
+[node name="SceneMaterialManager" parent="." unique_id=964364232 instance=ExtResource("9_dov40")]
+colour_1 = ExtResource("10_ohf31")
+colour_2 = ExtResource("11_vujdk")
+colour_3 = ExtResource("12_nbfu3")
+colour_4 = ExtResource("13_4lt0j")
+
+[node name="DeadlockNotifyer" type="Node2D" parent="." unique_id=740059080]
+script = ExtResource("14_y5oux")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="DeadlockNotifyer" unique_id=1982904883]
+visible = false
+
+[node name="PanelContainer" type="PanelContainer" parent="DeadlockNotifyer/CanvasLayer" unique_id=1857235988]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -240.0
+offset_top = -112.0
+offset_right = 240.0
+offset_bottom = 112.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_kig8k")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="DeadlockNotifyer/CanvasLayer/PanelContainer" unique_id=1716637868]
+layout_mode = 2
+theme_override_colors/default_color = Color(0.8677093, 0.17946935, 1.92523e-07, 1)
+theme_override_constants/outline_size = 27
+theme_override_fonts/normal_font = ExtResource("15_htqqg")
+theme_override_font_sizes/normal_font_size = 104
+bbcode_enabled = true
+text = "[shake rate=10.0 level=30 connected=1]Stuck![/shake]
+"
+scroll_active = false
+
+[editable path="Grid"]
