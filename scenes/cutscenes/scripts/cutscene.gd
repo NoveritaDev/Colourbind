@@ -22,6 +22,10 @@ func say(who: String, text: String) -> void:
 	await $"Dialogue box".dialogue_finished
 	speaker = null
 
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("continue"):
+		print("Continue action pressed!")
+		var result: bool = $"Dialogue box".skip_text()
 
 func character(who: String) -> Node2D:
 	return $Characters.get_node(who)

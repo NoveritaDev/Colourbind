@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://cerpbqwv00btj" path="res://scripts/cvd_cam_cycle.gd" id="5_r23qo"]
 [ext_resource type="AudioStream" uid="uid://bbuaoldpex2wc" path="res://assets/audio/SelectSound.wav" id="6_6ik4u"]
 [ext_resource type="AudioStream" uid="uid://e01nhjna11ee" path="res://assets/audio/ButtonHover.wav" id="7_6ik4u"]
+[ext_resource type="PackedScene" uid="uid://b5g85q54i6dk0" path="res://scenes/ui/settings_menu.tscn" id="7_aqu7r"]
 
 [sub_resource type="FontVariation" id="FontVariation_m2qby"]
 spacing_glyph = -18
@@ -130,6 +131,10 @@ stream = ExtResource("7_6ik4u")
 
 [node name="SelectSound" type="AudioStreamPlayer" parent="." unique_id=554039219]
 stream = ExtResource("6_6ik4u")
+
+[node name="SettingsMenu" parent="." unique_id=1737992732 instance=ExtResource("7_aqu7r")]
+visible = false
+layout_mode = 1
 
 [connection signal="pressed" from="Level Select" to="." method="_on_level_select_pressed"]
 [connection signal="pressed" from="Start" to="." method="_on_start_pressed"]

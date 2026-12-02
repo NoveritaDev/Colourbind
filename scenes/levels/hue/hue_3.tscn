@@ -18,7 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://bwnco00y4ru0f" path="res://scenes/game_objects/background.tscn" id="15_hsp01"]
 [ext_resource type="PackedScene" uid="uid://dkb3lg7bk5u0i" path="res://scenes/ui/deadlock_notifyer.tscn" id="16_puj1v"]
 
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_8867g"]
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_jqblx"]
 playback_mode = 1
 random_pitch = 1.0905077
 streams_count = 1
@@ -74,9 +74,10 @@ color = 4
 [node name="Player" parent="Grid" unique_id=187205818 instance=ExtResource("7_puj1v")]
 position = Vector2(96, 224)
 
-[node name="boxMoveSound" type="AudioStreamPlayer" parent="Grid" unique_id=552981197]
-stream = SubResource("AudioStreamRandomizer_8867g")
+[node name="boxMoveSound" type="AudioStreamPlayer" parent="Grid" unique_id=1801152861]
+stream = SubResource("AudioStreamRandomizer_jqblx")
 max_polyphony = 10
+bus = &"SFX"
 
 [node name="HUD" parent="." unique_id=446530125 instance=ExtResource("8_jqblx")]
 
