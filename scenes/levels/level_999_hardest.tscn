@@ -56,6 +56,7 @@ color = 1
 [node name="boxMoveSound" type="AudioStreamPlayer" parent="Grid" unique_id=210189320]
 stream = SubResource("AudioStreamRandomizer_oemm5")
 max_polyphony = 10
+bus = &"SFX"
 
 [node name="Button" parent="Grid" unique_id=1203081120 instance=ExtResource("6_wikac")]
 position = Vector2(288, 352)
