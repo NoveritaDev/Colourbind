@@ -12,7 +12,9 @@
 [ext_resource type="Material" uid="uid://dw7qsca1f8d0m" path="res://assets/materials/colour_1.tres" id="8_dga24"]
 [ext_resource type="Material" uid="uid://bo5y7lsmqogf" path="res://assets/materials/colour_2.tres" id="9_qxy0u"]
 [ext_resource type="PackedScene" uid="uid://deoliglyr7slk" path="res://scenes/move_manager.tscn" id="11_excbq"]
+[ext_resource type="Material" uid="uid://bqsdrlcsl08jx" path="res://assets/materials/colour_3.tres" id="12_wtwp4"]
 [ext_resource type="PackedScene" uid="uid://dkb3lg7bk5u0i" path="res://scenes/ui/deadlock_notifyer.tscn" id="13_dnkej"]
+[ext_resource type="Material" uid="uid://cwthrheeblpqc" path="res://assets/materials/colour_4.tres" id="13_iwr0g"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_iwr0g"]
 texture = ExtResource("3_mm8aj")
@@ -371,8 +373,16 @@ grid_height = 8
 tile_map_data = PackedByteArray("AAAAAAAAAAAGAAAAAAAAAAEAAAAAAAIAAAAAAAIAAAAAAAIAAAAAAAMAAAAAAAIAAAAAAAQAAAAAAAIAAAAAAAUAAAAKAAIAAAAAAAYAAAABAAEAAAAAAAcAAAABAAIAAAABAAAAAAACAAMAAAABAAUAAAADAAAAAAABAAYAAAADAAEAAAABAAcAAAAGAAMAAAACAAAAAAACAAMAAAACAAcAAAACAAMAAAADAAAAAAACAAMAAAADAAcAAAACAAMAAAAEAAAAAAACAAMAAAAEAAcAAAACAAMAAAAFAAAAAAACAAMAAAAFAAUAAAABAAAAAAAFAAYAAAABAAEAAAAFAAcAAAAKAAMAAAAGAAAAAAAHAAAAAAAGAAEAAAAAAAIAAAAGAAIAAAAAAAIAAAAGAAMAAAAAAAIAAAAGAAQAAAAAAAIAAAAGAAUAAAAHAAMAAAAGAAYAAAADAAEAAAAGAAcAAAADAAIAAAA=")
 tile_set = SubResource("TileSet_np2pn")
 
+[node name="Button3" parent="Grid2" unique_id=1219439323 instance=ExtResource("3_v64ir")]
+position = Vector2(160, 224)
+color = 3
+
+[node name="Button4" parent="Grid2" unique_id=1267366005 instance=ExtResource("3_v64ir")]
+position = Vector2(160, 160)
+color = 3
+
 [node name="Button2" parent="Grid2" unique_id=2114804485 instance=ExtResource("3_v64ir")]
-position = Vector2(227, 343)
+position = Vector2(224, 352)
 color = 2
 
 [node name="Button" parent="Grid2" unique_id=1203081120 instance=ExtResource("3_v64ir")]
@@ -380,12 +390,20 @@ position = Vector2(225, 409)
 color = 1
 
 [node name="Box" parent="Grid2" unique_id=874453324 instance=ExtResource("5_w73a1")]
-position = Vector2(228, 274)
+position = Vector2(227, 288)
 color = 1
 
 [node name="Box2" parent="Grid2" unique_id=1501728900 instance=ExtResource("5_w73a1")]
-position = Vector2(226, 214)
+position = Vector2(227, 224)
 color = 2
+
+[node name="Box3" parent="Grid2" unique_id=872088158 instance=ExtResource("5_w73a1")]
+position = Vector2(288, 224)
+color = 3
+
+[node name="Box4" parent="Grid2" unique_id=1476742036 instance=ExtResource("5_w73a1")]
+position = Vector2(288, 160)
+color = 3
 
 [node name="Player" parent="Grid2" unique_id=187205818 instance=ExtResource("4_7vfie")]
 position = Vector2(224, 93)
@@ -395,6 +413,8 @@ position = Vector2(224, 93)
 [node name="SceneMaterialManager" parent="." unique_id=964364232 instance=ExtResource("7_s8va5")]
 colour_1 = ExtResource("8_dga24")
 colour_2 = ExtResource("9_qxy0u")
+colour_3 = ExtResource("12_wtwp4")
+colour_4 = ExtResource("13_iwr0g")
 
 [node name="MoveManager" parent="." unique_id=957101793 instance=ExtResource("11_excbq")]
 
