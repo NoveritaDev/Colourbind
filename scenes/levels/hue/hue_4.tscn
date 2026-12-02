@@ -83,9 +83,9 @@ max_polyphony = 10
 [node name="MoveManager" parent="." unique_id=957101793 instance=ExtResource("9_idfyi")]
 
 [node name="SceneMaterialManager" parent="." unique_id=964364232 instance=ExtResource("10_g3vit")]
-colour_1 = ExtResource("11_ywq7x")
-colour_2 = ExtResource("12_q18wy")
-colour_3 = ExtResource("13_75jua")
-colour_4 = ExtResource("14_h8flc")
+colour_1 = ExtResource("12_q18wy")
+colour_2 = ExtResource("13_75jua")
+colour_3 = ExtResource("14_h8flc")
+colour_4 = ExtResource("11_ywq7x")
 
 [node name="DeadlockNotifyer" parent="." unique_id=1011323386 instance=ExtResource("16_75jua")]

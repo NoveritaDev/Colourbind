@@ -6,9 +6,7 @@ extends Node
 func _ready() -> void:
 	# Hue 5: wait 10 seconds > start dialogue > dialogue complete > next level 
 	if scene_path == "res://scenes/levels/hue/hue_5.tscn":
-		if LevelManager.restarting:
-			return
 		await get_tree().create_timer(10.0, false).timeout
 		dialogue_box.start()
 		await dialogue_box.dialogue_finished
-		LevelManager.next_level()
+		get_tree().change_scene_to_file("res://scenes/cutscenes/PreHue.tscn")

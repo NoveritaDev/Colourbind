@@ -42,7 +42,7 @@ func _run() -> void:
 			
 		"res://scenes/cutscenes/PostTutorial.tscn":
 			show_character("Boss")
-			await wait(1.5)
+			await wait(1.0)
 			await say("Boss", "I think you're ready to handle these shipments by yourself. Just give me a shout if you need anything.")
 			await say("You", "...")
 			await wait(1)
@@ -53,5 +53,29 @@ func _run() -> void:
 			await say("Boss", "Each shipment's packaging matches the colour of the distributor's branding. They should be different enough that you can still see them.")
 			await say("Boss", "Alright, enough chatter. Time is money, after all.")
 			change_scene("res://scenes/levels/hue/hue_1.tscn")
+		
+		"res://scenes/cutscenes/PreHue.tscn":
+			show_character("Boss")
+			await wait(1.0)
+			await say("Boss", "What's this nonsense about you not being able to tell boxes apart?")
+			await say("You", "...")
+			await wait(1)
+			await say("Boss", "Oh yeah, you're colourblind. But there's only purple packaging in this warehouse, I don't see how that would affect you.")
+			await say("You", "...")
+			await wait(1)
+			await say("Boss", "Huh. The more you know. I really thought that you just couldn't tell the difference between reds and greens.")
+			await say("Boss", "I had no idea that shades also helped you tell them apart. Ok, I'll speak with the foreman about stocking each warehouse with high contrast colours.")
+			await say("Boss", "That's gonna take some time - how can I get you working in the meantime?")
+			await say("You", "...")
+			await wait(1)
+			await say("Boss", "Patterns? That doesn't seem too hard. Let me see what I can do.")
+			change_scene("res://scenes/levels/hue/hue_6.tscn")
+			
+		"res://scenes/cutscenes/PostHue.tscn":
+			show_character("Boss")
+			await wait(1.0)
+			await say("Boss", "Seems like these patterns work well for you. I'll go update the rest of our warehouses with patterns to help you out.")
+			await say("Boss", "Should solve all of your problems going forward.")
+			change_scene("res://scenes/ResultsScreen.tscn")
 		_:
 			return

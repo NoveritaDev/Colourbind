@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://d1rm2iysxuo12"]
+
+[ext_resource type="Shader" uid="uid://cwrp8vxtkh3jv" path="res://assets/simulated_cvd_shaders/tint_shader.gdshader" id="1_ft7kb"]
+[ext_resource type="Texture2D" uid="uid://cucx8m43qgt3x" path="res://assets/textures/patterns/dots.png" id="2_q6f57"]
+
+[resource]
+shader = ExtResource("1_ft7kb")
+shader_parameter/tint = Vector3(0, 0.21, 0.21)
+shader_parameter/overlay = ExtResource("2_q6f57")
+shader_parameter/overlay_tint = Vector3(0, 0.18, 0.18)
+shader_parameter/glint_intensity = 0.0

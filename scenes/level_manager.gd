@@ -1,5 +1,7 @@
 extends Node
 
+@onready var scene_path = get_tree().current_scene.scene_file_path
+
 const LEVEL_FOLDERS := {
 	"Tutorials": "res://scenes/levels/tutorials/",
 	"Hues": "res://scenes/levels/hue/",
@@ -45,10 +47,15 @@ func next_level() -> void:
 		var indices: Array = section["indices"]
 
 		if current == indices[-1]:
-			# We've reached the end of this section
-			get_tree().change_scene_to_file("res://scenes/cutscenes/PostTutorial.tscn")
-			return
-	
+			if section["name"] == "Tutorials":
+				# We've reached the end of the tutorials
+				get_tree().change_scene_to_file("res://scenes/cutscenes/PostTutorial.tscn")
+				return
+			if section["name"] == "Hues":
+				# We've reached the end of the tutorials
+				get_tree().change_scene_to_file("res://scenes/cutscenes/PostHue.tscn")
+				return
+			
 	if current + 1 < levels.size():
 		load_level(current + 1)
 
