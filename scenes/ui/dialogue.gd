@@ -21,7 +21,7 @@ extends Control
 
 var typing_speed : float = 40
 var typing_time : float
-
+var skip_requested : bool = false
 
 signal continue_dialogue
 signal dialogue_finished
@@ -51,6 +51,11 @@ func start() -> void:
 		return
 	display_text(text)
 
+func skip_text() -> bool:
+	if dialogue.visible_characters < dialogue.get_total_character_count():
+		skip_requested = true
+		return true
+	return false
 
 func display_text(text : String):
 	show()
@@ -59,6 +64,7 @@ func display_text(text : String):
 
 	for i in pages.size():
 		var page := pages[i]
+		skip_requested = false
 		Globals.dialogue_blocking = i < pages.size() - 1 # unblock input on last page
 
 		next_icon.hide()
@@ -70,8 +76,15 @@ func display_text(text : String):
 
 		
 		while dialogue.visible_characters < dialogue.get_total_character_count():
+
 			if(dialogue.visible_characters % 2 == 0):
 				typewriter.play()
+
+			if skip_requested:
+				dialogue.visible_characters = -1
+				skip_requested = false
+				break
+
 			if dialogue.text[dialogue.visible_characters] == "/":
 				dialogue.text = dialogue.text.erase(dialogue.visible_characters, 1)
 				typewriter.stop()
