@@ -1,0 +1,100 @@
+[gd_scene format=4 uid="uid://bfg6dacr8jgmn"]
+
+[ext_resource type="Script" uid="uid://dwkpa5bie66xs" path="res://assets/simulated_cvd_shaders/change_cvd_mode.gd" id="1_twj5x"]
+[ext_resource type="Shader" uid="uid://lqowtwjdxdfk" path="res://assets/simulated_cvd_shaders/multi_cvd.gdshader" id="2_ulcee"]
+[ext_resource type="PackedScene" uid="uid://57xo3k2lm642" path="res://scenes/game_objects/grid.tscn" id="3_cfeh8"]
+[ext_resource type="PackedScene" uid="uid://d28b4nu3hm2ji" path="res://scenes/game_objects/button.tscn" id="4_ppjb6"]
+[ext_resource type="PackedScene" uid="uid://cuqomjcc84dsx" path="res://scenes/game_objects/box.tscn" id="5_21ura"]
+[ext_resource type="PackedScene" uid="uid://bb7yi4mxkv7q3" path="res://scenes/player.tscn" id="6_8fubg"]
+[ext_resource type="PackedScene" uid="uid://c8tvnqlumv3n7" path="res://scenes/ui/hud.tscn" id="7_pu8r7"]
+[ext_resource type="PackedScene" uid="uid://deoliglyr7slk" path="res://scenes/move_manager.tscn" id="8_igg3j"]
+[ext_resource type="PackedScene" uid="uid://csfgkbaoyiysn" path="res://scenes/game_objects/SceneMaterialManager.tscn" id="9_bmtxb"]
+[ext_resource type="Material" uid="uid://dw7qsca1f8d0m" path="res://assets/materials/colour_1.tres" id="10_jfobf"]
+[ext_resource type="Material" uid="uid://bo5y7lsmqogf" path="res://assets/materials/colour_2.tres" id="11_oi8x0"]
+[ext_resource type="Material" uid="uid://bqsdrlcsl08jx" path="res://assets/materials/colour_3.tres" id="12_vyfqx"]
+[ext_resource type="Material" uid="uid://cwthrheeblpqc" path="res://assets/materials/colour_4.tres" id="13_o3t4h"]
+[ext_resource type="PackedScene" uid="uid://dkb3lg7bk5u0i" path="res://scenes/ui/deadlock_notifyer.tscn" id="14_gf56i"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ijgl7"]
+shader = ExtResource("2_ulcee")
+shader_parameter/cvd_type = 0
+
+[node name="AlexL2" type="Node2D" unique_id=254995915]
+
+[node name="CvdCamera" type="Node2D" parent="." unique_id=25148545]
+
+[node name="Camera2D" type="Camera2D" parent="CvdCamera" unique_id=163403250]
+position = Vector2(576, 324)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="CvdCamera/Camera2D" unique_id=560149145]
+layer = 128
+script = ExtResource("1_twj5x")
+
+[node name="ColorRect" type="ColorRect" parent="CvdCamera/Camera2D/CanvasLayer" unique_id=1971334174]
+material = SubResource("ShaderMaterial_ijgl7")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Grid" parent="." unique_id=2044820807 instance=ExtResource("3_cfeh8")]
+grid_width = 13
+grid_height = 9
+
+[node name="Background" parent="Grid" index="0" unique_id=978619325]
+metadata/_edit_use_anchors_ = true
+
+[node name="Walls" parent="Grid" index="1" unique_id=848851813]
+tile_map_data = PackedByteArray("AAABAAEAAAABAAAAAAACAAEAAAACAAAAAAADAAEAAAACAAAAAAAEAAEAAAACAAAAAAAEAAIAAAACAAEAAAADAAIAAAACAAEAAAACAAIAAAACAAEAAAABAAIAAAABAAEAAAAKAAEAAAACAAAAAAAJAAEAAAAHAAIAAAAIAAEAAAACAAMAAAALAAEAAAADAAAAAAALAAIAAAALAAMAAAALAAMAAAAAAAIAAAALAAQAAAAAAAIAAAALAAUAAAAAAAIAAAALAAYAAAAAAAIAAAALAAcAAAAHAAEAAAAKAAcAAAACAAMAAAAJAAcAAAACAAMAAAAIAAcAAAACAAMAAAAHAAcAAAACAAMAAAAGAAcAAAACAAMAAAAFAAcAAAACAAMAAAAEAAcAAAACAAMAAAADAAcAAAACAAMAAAACAAcAAAACAAMAAAABAAcAAAAGAAEAAAADAAUAAAABAAMAAAAEAAUAAAACAAMAAAAFAAUAAAADAAMAAAAHAAUAAAAAAAAAAAAJAAUAAAAAAAAAAAAHAAMAAAAAAAAAAAAFAAEAAAALAAIAAAAFAAIAAAADAAEAAAAFAAMAAAADAAIAAAAEAAMAAAACAAIAAAADAAMAAAACAAIAAAACAAMAAAACAAIAAAABAAMAAAAGAAIAAAABAAQAAAAAAAIAAAABAAUAAAAAAAIAAAABAAYAAAAAAAIAAAAGAAEAAAACAAMAAAAHAAEAAAACAAMAAAAJAAIAAAABAAIAAAAKAAIAAAACAAIAAAA=")
+
+[node name="Button" parent="Grid" unique_id=1203081120 instance=ExtResource("4_ppjb6")]
+position = Vector2(160, 416)
+color = 4
+
+[node name="Button2" parent="Grid" unique_id=170494443 instance=ExtResource("4_ppjb6")]
+position = Vector2(544, 160)
+color = 2
+
+[node name="Button3" parent="Grid" unique_id=1985117162 instance=ExtResource("4_ppjb6")]
+position = Vector2(544, 352)
+color = 1
+
+[node name="Button4" parent="Grid" unique_id=1565739340 instance=ExtResource("4_ppjb6")]
+position = Vector2(224, 416)
+color = 3
+
+[node name="Box" parent="Grid" unique_id=874453324 instance=ExtResource("5_21ura")]
+position = Vector2(416, 224)
+color = 1
+
+[node name="Box2" parent="Grid" unique_id=1275433052 instance=ExtResource("5_21ura")]
+position = Vector2(352, 288)
+color = 2
+
+[node name="Box3" parent="Grid" unique_id=1928872812 instance=ExtResource("5_21ura")]
+position = Vector2(480, 288)
+color = 3
+
+[node name="Box4" parent="Grid" unique_id=1744093092 instance=ExtResource("5_21ura")]
+position = Vector2(416, 352)
+color = 4
+
+[node name="Player" parent="Grid" unique_id=187205818 instance=ExtResource("6_8fubg")]
+position = Vector2(416, 288)
+
+[node name="HUD" parent="." unique_id=446530125 instance=ExtResource("7_pu8r7")]
+
+[node name="MoveManager" parent="." unique_id=957101793 instance=ExtResource("8_igg3j")]
+
+[node name="SceneMaterialManager" parent="." unique_id=964364232 instance=ExtResource("9_bmtxb")]
+colour_1 = ExtResource("10_jfobf")
+colour_2 = ExtResource("11_oi8x0")
+colour_3 = ExtResource("12_vyfqx")
+colour_4 = ExtResource("13_o3t4h")
+
+[node name="DeadlockNotifyer" parent="." unique_id=1011323386 instance=ExtResource("14_gf56i")]
+
+[editable path="Grid"]

@@ -71,16 +71,20 @@ func display_text(text : String):
 		dialogue.text = page.strip_edges()
 		dialogue.visible_characters = 0
 		typing_time = 0
-		typewriter.play()
+		#typewriter.play()
 		_set_talking(true)
 
 		
 		while dialogue.visible_characters < dialogue.get_total_character_count():
+
+			if(dialogue.visible_characters % 2 == 0):
+				typewriter.play()
+
 			if skip_requested:
-				print("SKIPPING! ", skip_requested)
 				dialogue.visible_characters = -1
 				skip_requested = false
 				break
+
 			if dialogue.text[dialogue.visible_characters] == "/":
 				dialogue.text = dialogue.text.erase(dialogue.visible_characters, 1)
 				typewriter.stop()
