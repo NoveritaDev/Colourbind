@@ -3,6 +3,9 @@ extends Node
 const LEVEL_FOLDERS := {
 	"Tutorials": "res://scenes/levels/tutorials/",
 	"Hues": "res://scenes/levels/hue/",
+	"Icons": "res://scenes/levels/icons/",
+	"Patterns": "res://scenes/levels/pattern/",
+	"Glints": "res://scenes/levels/glinting/",
 	"Nova levels": "res://scenes/levels/nova_levels/",
 	"Other levels": "res://scenes/levels/",
 }
