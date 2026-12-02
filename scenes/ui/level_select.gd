@@ -4,7 +4,7 @@ extends Control
 @onready var prev_button: Button = $MarginContainer/HBoxContainer/Prev
 @onready var next_button: Button = $MarginContainer/HBoxContainer/Next
 
-const SECTIONS_PER_PAGE = 4 # should be 4 when each section has 6 levels
+const SECTIONS_PER_PAGE = 4 # should be 4 when each section has < col size
 
 var page := 0
 
@@ -27,14 +27,15 @@ func show_page(new_page: int) -> void:
 
 		var label := Label.new()
 		label.text = section["name"]
-		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		label.add_theme_font_size_override("font_size", 26)
 		folder_box.add_child(label)
 
 		var grid := GridContainer.new()
-		grid.columns = 7 # should be 6
-		grid.add_theme_constant_override("h_separation", 64)
-		grid.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		grid.columns = 9 
+		grid.add_theme_constant_override("h_separation", 32)
+		grid.add_theme_constant_override("v_separation", 32)
+		grid.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 		folder_box.add_child(grid)
 
 		for n in section["indices"].size():
