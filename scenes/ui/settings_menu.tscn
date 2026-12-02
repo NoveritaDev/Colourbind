@@ -110,6 +110,7 @@ theme_override_constants/separation = 16
 alignment = 1
 
 [node name="RestartButton" type="Button" parent="NinePatchRect/MarginContainer/VBoxContainer/ButtonsRow" unique_id=2103988119]
+visible = false
 texture_filter = 1
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
@@ -120,6 +121,7 @@ icon_alignment = 1
 expand_icon = true
 
 [node name="Spacer" type="Control" parent="NinePatchRect/MarginContainer/VBoxContainer/ButtonsRow" unique_id=2127875571]
+visible = false
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
 mouse_filter = 2
