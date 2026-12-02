@@ -21,3 +21,4 @@ script = ExtResource("1_sr5c7")
 [node name="boxMoveSound" type="AudioStreamPlayer" parent="." unique_id=189523775]
 stream = SubResource("AudioStreamRandomizer_4wfvb")
 max_polyphony = 10
+bus = &"SFX"

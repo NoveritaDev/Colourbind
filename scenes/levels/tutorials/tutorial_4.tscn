@@ -62,6 +62,7 @@ position = Vector2(288, 160)
 [node name="boxMoveSound" type="AudioStreamPlayer" parent="Grid" unique_id=874542934]
 stream = SubResource("AudioStreamRandomizer_0yoi5")
 max_polyphony = 10
+bus = &"SFX"
 
 [node name="HUD" parent="." unique_id=446530125 instance=ExtResource("10_x64sw")]
 
