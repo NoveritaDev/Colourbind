@@ -81,6 +81,7 @@ func display_text(text : String):
 				typewriter.play()
 
 			if skip_requested:
+				print("SKIPPING! ", skip_requested)
 				dialogue.visible_characters = -1
 				skip_requested = false
 				break
