@@ -7,7 +7,7 @@ func _ready() -> void:
 	print(scene_path)
 	# Hue 5: wait 15 seconds > start dialogue > dialogue complete > next level 
 	if scene_path == "res://scenes/levels/hue/hue_5.tscn":
-		await get_tree().create_timer(15.0, false).timeout
+		await get_tree().create_timer(10.0, false).timeout
 		dialogue_box.start()
 		await dialogue_box.dialogue_finished
 		get_tree().change_scene_to_file("res://scenes/cutscenes/PreHue.tscn")

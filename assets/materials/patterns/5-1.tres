@@ -1,7 +1,7 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://du6w4mxmhwkde"]
 
 [ext_resource type="Shader" uid="uid://cwrp8vxtkh3jv" path="res://assets/simulated_cvd_shaders/tint_shader.gdshader" id="1_6hdbl"]
-[ext_resource type="Texture2D" uid="uid://bm43jsekd0bhr" path="res://assets/textures/patterns/hatching.png" id="2_lx4hb"]
+[ext_resource type="Texture2D" uid="uid://d0m252bh1idn" path="res://assets/textures/patterns/stripes_15_deg.png" id="2_lx4hb"]
 
 [resource]
 shader = ExtResource("1_6hdbl")
