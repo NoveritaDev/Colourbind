@@ -1,6 +1,7 @@
 extends Node
 
 var stop_cvd_cycle: bool = false
+var current_cvd_mode: int = 1
 var menu_open := false
 var dialogue_blocking := false  # dialogue has more pages to show
 

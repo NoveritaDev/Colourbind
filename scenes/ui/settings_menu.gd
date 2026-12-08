@@ -5,11 +5,12 @@ signal home_pressed
 
 @onready var sound_slider: HSlider = $NinePatchRect/MarginContainer/VBoxContainer/Volume/Sound/SoundSlider
 @onready var music_slider: HSlider = $NinePatchRect/MarginContainer/VBoxContainer/Volume/Music/MusicSlider
-
+@onready var cvd_option: OptionButton = $NinePatchRect/MarginContainer/VBoxContainer/ButtonsRow/OptionButton
 
 func _ready() -> void:
 	setup_slider(sound_slider, "SFX")
 	setup_slider(music_slider, "Music")
+	cvd_option.selected = Globals.current_cvd_mode - 1
 
 
 func setup_slider(slider: HSlider, bus_name: String) -> void:
@@ -26,3 +27,9 @@ func _on_restart_button_pressed() -> void:
 
 func _on_home_button_pressed() -> void:
 	home_pressed.emit()
+
+
+func _on_option_button_item_selected(index: int) -> void:
+	var offSet := index + 1
+	Globals.current_cvd_mode = offSet
+	get_tree().call_group("cvd_layer", "update_shader", offSet)
