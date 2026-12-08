@@ -35,7 +35,7 @@ func _on_start_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/cutscenes/Introduction.tscn")
 
 func _on_settings_pressed() -> void:
-	settings_button.disabled = true
+	#settings_button.disabled = true
 	# turn off cvd
 	Globals.stop_cvd_cycle = true
 	

@@ -10,13 +10,6 @@
 [ext_resource type="Texture2D" uid="uid://dncui6g48edq5" path="res://assets/textures/ui/title.png" id="8_aqu7r"]
 [ext_resource type="Script" uid="uid://cilw06nvmymky" path="res://scenes/ui/titleScreenPush.gd" id="9_jsbfx"]
 
-[sub_resource type="FontVariation" id="FontVariation_m2qby"]
-spacing_glyph = -18
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_cfe2f"]
-shader = ExtResource("4_r23qo")
-shader_parameter/cvd_type = 0
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_jsbfx"]
 atlas = ExtResource("8_aqu7r")
 region = Rect2(0, 0, 946, 490)
@@ -109,6 +102,13 @@ animations = [{
 "speed": 12.0
 }]
 
+[sub_resource type="FontVariation" id="FontVariation_m2qby"]
+spacing_glyph = -18
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cfe2f"]
+shader = ExtResource("4_r23qo")
+shader_parameter/cvd_type = 0
+
 [node name="TitleScreen" type="Control" unique_id=832944731]
 layout_mode = 3
 anchors_preset = 15
@@ -132,6 +132,15 @@ offset_bottom = 356.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.7176471, 0.7529412, 0.93333334, 1)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Background" unique_id=2073089779]
+position = Vector2(609, 172)
+scale = Vector2(0.15306124, 0.15306123)
+sprite_frames = SubResource("SpriteFrames_33owa")
+animation = &"Push"
+offset = Vector2(215, 0)
+script = ExtResource("9_jsbfx")
+walk_distance = 300.0
 
 [node name="Level Select" type="Button" parent="." unique_id=647589195]
 layout_mode = 1
@@ -231,15 +240,6 @@ bus = &"SFX"
 [node name="SettingsMenu" parent="." unique_id=1737992732 instance=ExtResource("7_aqu7r")]
 visible = false
 layout_mode = 1
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2073089779]
-position = Vector2(557, 140)
-scale = Vector2(0.15306124, 0.15306123)
-sprite_frames = SubResource("SpriteFrames_33owa")
-animation = &"Push"
-offset = Vector2(215, 0)
-script = ExtResource("9_jsbfx")
-walk_distance = 300.0
 
 [connection signal="pressed" from="Level Select" to="." method="_on_level_select_pressed"]
 [connection signal="pressed" from="Start" to="." method="_on_button_pressed"]
