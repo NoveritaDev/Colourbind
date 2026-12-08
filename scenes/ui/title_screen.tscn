@@ -128,15 +128,17 @@ mouse_filter = 2
 
 [node name="HoverSound" type="AudioStreamPlayer" parent="." unique_id=1619196042]
 stream = ExtResource("7_6ik4u")
+bus = &"SFX"
 
 [node name="SelectSound" type="AudioStreamPlayer" parent="." unique_id=554039219]
 stream = ExtResource("6_6ik4u")
+bus = &"SFX"
 
 [node name="SettingsMenu" parent="." unique_id=1737992732 instance=ExtResource("7_aqu7r")]
 visible = false
 layout_mode = 1
 
 [connection signal="pressed" from="Level Select" to="." method="_on_level_select_pressed"]
-[connection signal="pressed" from="Start" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="Start" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="Settings" to="." method="_on_settings_pressed"]
