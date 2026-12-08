@@ -14,6 +14,7 @@
 [ext_resource type="Material" uid="uid://bqsdrlcsl08jx" path="res://assets/materials/colour_3.tres" id="12_e6fsd"]
 [ext_resource type="PackedScene" uid="uid://dkb3lg7bk5u0i" path="res://scenes/ui/deadlock_notifyer.tscn" id="13_0elej"]
 [ext_resource type="PackedScene" uid="uid://deoliglyr7slk" path="res://scenes/move_manager.tscn" id="13_mdok7"]
+[ext_resource type="PackedScene" uid="uid://cdqhyen1mc1eq" path="res://scenes/ui/ControlsUI.tscn" id="13_rlp1m"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_7grav"]
 playback_mode = 1
@@ -77,6 +78,8 @@ bus = &"SFX"
 colour_1 = ExtResource("10_db3vl")
 colour_2 = ExtResource("11_30hkf")
 colour_3 = ExtResource("12_e6fsd")
+
+[node name="Controls" parent="SceneMaterialManager" unique_id=880019310 instance=ExtResource("13_rlp1m")]
 
 [node name="MoveManager" parent="." unique_id=957101793 instance=ExtResource("13_mdok7")]
 

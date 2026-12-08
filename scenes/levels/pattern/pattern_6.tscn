@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://d28b4nu3hm2ji" path="res://scenes/game_objects/button.tscn" id="6_wyvtk"]
 [ext_resource type="PackedScene" uid="uid://c8tvnqlumv3n7" path="res://scenes/ui/hud.tscn" id="7_1mcjk"]
 [ext_resource type="PackedScene" uid="uid://csfgkbaoyiysn" path="res://scenes/game_objects/SceneMaterialManager.tscn" id="8_jdllv"]
+[ext_resource type="PackedScene" uid="uid://cdqhyen1mc1eq" path="res://scenes/ui/ControlsUI.tscn" id="8_ucl2d"]
 [ext_resource type="Material" uid="uid://du6w4mxmhwkde" path="res://assets/materials/patterns/5-1.tres" id="9_e7os0"]
 [ext_resource type="Material" uid="uid://buxm6l2cxlbpd" path="res://assets/materials/patterns/5-2.tres" id="10_2ukgb"]
 [ext_resource type="Material" uid="uid://crrfehoc6jaq2" path="res://assets/materials/patterns/5-3.tres" id="11_jo8wu"]
@@ -57,6 +58,8 @@ color = 1
 position = Vector2(416, 288)
 
 [node name="HUD" parent="." unique_id=446530125 instance=ExtResource("7_1mcjk")]
+
+[node name="Controls" parent="." unique_id=880019310 instance=ExtResource("8_ucl2d")]
 
 [node name="SceneMaterialManager" parent="." unique_id=964364232 instance=ExtResource("8_jdllv")]
 colour_1 = ExtResource("9_e7os0")
