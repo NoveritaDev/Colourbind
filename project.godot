@@ -29,7 +29,6 @@ GlobalMusicPlayer="*uid://do7ctfnw4y4rq"
 [display]
 
 window/stretch/mode="canvas_items"
-window/stretch/aspect="expand"
 
 [gui]
 
