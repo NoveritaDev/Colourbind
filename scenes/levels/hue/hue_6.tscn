@@ -17,6 +17,8 @@
 [ext_resource type="Material" uid="uid://dy2n4mjj58l26" path="res://assets/materials/hues/hue4-4.tres" id="14_s2qv0"]
 [ext_resource type="PackedScene" uid="uid://dkb3lg7bk5u0i" path="res://scenes/ui/deadlock_notifyer.tscn" id="15_eb8dq"]
 [ext_resource type="PackedScene" uid="uid://codkklieiwwqu" path="res://scenes/ui/dialogue_box.tscn" id="16_l8c12"]
+[ext_resource type="Texture2D" uid="uid://bronl52nqrpwu" path="res://assets/textures/ui/head_boss_happy.png" id="18_02uel"]
+[ext_resource type="Texture2D" uid="uid://qk2br05mmpv2" path="res://assets/textures/ui/head_boss_happy_talk.png" id="19_hjbbf"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_fqlq4"]
 playback_mode = 1
@@ -94,3 +96,5 @@ offset_left = -200.0
 offset_right = -200.0
 text = "The foreman slapped matching patterns on each box and its pickup zone. Hopefully this is helpful."
 clear_on_end = true
+idle_texture = ExtResource("18_02uel")
+talking_texture = ExtResource("19_hjbbf")

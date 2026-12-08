@@ -15,6 +15,8 @@
 [ext_resource type="Material" uid="uid://sh4irilhl720" path="res://assets/materials/hues/hue1-2.tres" id="14_ro01v"]
 [ext_resource type="Material" uid="uid://do57rb5pwt1ap" path="res://assets/materials/hues/hue2-3.tres" id="15_c6oxi"]
 [ext_resource type="PackedScene" uid="uid://bwnco00y4ru0f" path="res://scenes/game_objects/background.tscn" id="16_qjzx9"]
+[ext_resource type="Texture2D" uid="uid://bronl52nqrpwu" path="res://assets/textures/ui/head_boss_happy.png" id="17_ccsb8"]
+[ext_resource type="Texture2D" uid="uid://qk2br05mmpv2" path="res://assets/textures/ui/head_boss_happy_talk.png" id="18_c6oxi"]
 [ext_resource type="PackedScene" uid="uid://codkklieiwwqu" path="res://scenes/ui/dialogue_box.tscn" id="18_ccsb8"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_8pad2"]
@@ -71,3 +73,5 @@ offset_right = -202.0
 offset_bottom = -179.0
 text = "Good job./ Now I want you to cross
 the pickup zone to grab the box"
+idle_texture = ExtResource("17_ccsb8")
+talking_texture = ExtResource("18_c6oxi")

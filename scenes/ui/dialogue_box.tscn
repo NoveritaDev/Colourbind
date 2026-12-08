@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://xjjcx7f4i7w0" path="res://assets/textures/ui/dabossdemo_icon.png" id="3_h44io"]
 [ext_resource type="FontFile" uid="uid://b5bn34o3h4i00" path="res://assets/fonts/OpenDyslexic-Regular.otf" id="4_pyby6"]
 [ext_resource type="Texture2D" uid="uid://cttt1cmeok645" path="res://assets/textures/ui/dabossdemoopen_icon.png" id="4_w1v8g"]
+[ext_resource type="Texture2D" uid="uid://bronl52nqrpwu" path="res://assets/textures/ui/head_boss_happy.png" id="5_bma8p"]
+[ext_resource type="Texture2D" uid="uid://qk2br05mmpv2" path="res://assets/textures/ui/head_boss_happy_talk.png" id="6_j3gtb"]
 [ext_resource type="AudioStream" uid="uid://bjyjgwvpbtmkt" path="res://assets/audio/BossTalk1.mp3" id="6_ob1aq"]
 [ext_resource type="AudioStream" uid="uid://cmm6qt1bk7pow" path="res://assets/audio/BossTalk2.mp3" id="7_31x7b"]
 [ext_resource type="AudioStream" uid="uid://r6pbfq7i3rj1" path="res://assets/audio/BossTalk3.mp3" id="8_3bb3i"]
@@ -90,7 +92,7 @@ theme_override_constants/separation = 32
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
-texture = ExtResource("3_h44io")
+texture = ExtResource("5_bma8p")
 expand_mode = 2
 
 [node name="Talking" type="TextureRect" parent="TextureRect/MarginContainer/HBoxContainer" unique_id=1374238044]
@@ -98,7 +100,7 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 2
 mouse_filter = 2
-texture = ExtResource("4_w1v8g")
+texture = ExtResource("6_j3gtb")
 expand_mode = 2
 
 [node name="Dialogue" type="Control" parent="TextureRect/MarginContainer/HBoxContainer" unique_id=1105130798]

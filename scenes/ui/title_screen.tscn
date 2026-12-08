@@ -137,6 +137,6 @@ visible = false
 layout_mode = 1
 
 [connection signal="pressed" from="Level Select" to="." method="_on_level_select_pressed"]
-[connection signal="pressed" from="Start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="Start" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Start" to="." method="_on_start_pressed"]
 [connection signal="pressed" from="Settings" to="." method="_on_settings_pressed"]

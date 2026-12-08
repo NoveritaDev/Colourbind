@@ -16,6 +16,8 @@
 [ext_resource type="PackedScene" uid="uid://codkklieiwwqu" path="res://scenes/ui/dialogue_box.tscn" id="15_8mi0s"]
 [ext_resource type="Material" uid="uid://do57rb5pwt1ap" path="res://assets/materials/hues/hue2-3.tres" id="15_oluj7"]
 [ext_resource type="PackedScene" uid="uid://bwnco00y4ru0f" path="res://scenes/game_objects/background.tscn" id="16_yepqd"]
+[ext_resource type="Texture2D" uid="uid://bronl52nqrpwu" path="res://assets/textures/ui/head_boss_happy.png" id="18_r6bnf"]
+[ext_resource type="Texture2D" uid="uid://qk2br05mmpv2" path="res://assets/textures/ui/head_boss_happy_talk.png" id="19_jh68v"]
 [ext_resource type="PackedScene" uid="uid://dkb3lg7bk5u0i" path="res://scenes/ui/deadlock_notifyer.tscn" id="20_jh68v"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_eb54h"]
@@ -83,3 +85,5 @@ offset_bottom = -179.0
 text = "Call the foreman to reset the warehouse
 by pressing 'R'./
 Press 'Z' to have him undo moves"
+idle_texture = ExtResource("18_r6bnf")
+talking_texture = ExtResource("19_jh68v")

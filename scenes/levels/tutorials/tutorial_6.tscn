@@ -16,6 +16,8 @@
 [ext_resource type="Material" uid="uid://do57rb5pwt1ap" path="res://assets/materials/hues/hue2-3.tres" id="15_k0gh4"]
 [ext_resource type="PackedScene" uid="uid://bwnco00y4ru0f" path="res://scenes/game_objects/background.tscn" id="16_1dc9v"]
 [ext_resource type="PackedScene" uid="uid://codkklieiwwqu" path="res://scenes/ui/dialogue_box.tscn" id="16_3qk7k"]
+[ext_resource type="Texture2D" uid="uid://bronl52nqrpwu" path="res://assets/textures/ui/head_boss_happy.png" id="18_l50ov"]
+[ext_resource type="Texture2D" uid="uid://qk2br05mmpv2" path="res://assets/textures/ui/head_boss_happy_talk.png" id="19_f3xee"]
 [ext_resource type="PackedScene" uid="uid://dkb3lg7bk5u0i" path="res://scenes/ui/deadlock_notifyer.tscn" id="20_f3xee"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_yuq58"]
@@ -82,3 +84,5 @@ offset_right = -202.0
 offset_bottom = -179.0
 text = "You'll hurt yourself trying to move
 more than one box at a time"
+idle_texture = ExtResource("18_l50ov")
+talking_texture = ExtResource("19_f3xee")

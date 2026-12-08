@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://ighysyaq6d8j"]
 
 [ext_resource type="PackedScene" uid="uid://xwffane0fxg0" path="res://scenes/cutscenes/cutscene.tscn" id="1_0m8fq"]
+[ext_resource type="Texture2D" uid="uid://dy1xumtd64tbw" path="res://assets/textures/ui/boss_happy.png" id="2_nx48t"]
+[ext_resource type="Texture2D" uid="uid://btn35w3qmgym1" path="res://assets/textures/ui/boss_happy_talk.png" id="3_5ng8p"]
 
 [node name="Control" type="Control" unique_id=1573288743]
 layout_mode = 3
@@ -15,6 +17,9 @@ grow_vertical = 2
 [node name="Boss" parent="cutscene/Characters" parent_id_path=PackedInt32Array(398432003, 1739204581) index="0" unique_id=902615377]
 position = Vector2(850.00006, 271)
 scale = Vector2(1.484375, 1.484375)
+texture = ExtResource("2_nx48t")
+idle_texture = ExtResource("2_nx48t")
+talking_texture = ExtResource("3_5ng8p")
 
 [node name="Player" parent="cutscene/Characters" parent_id_path=PackedInt32Array(398432003, 1739204581) index="1" unique_id=266859737]
 position = Vector2(240.5, 289.5)

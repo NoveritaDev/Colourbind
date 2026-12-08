@@ -16,6 +16,8 @@
 [ext_resource type="PackedScene" uid="uid://codkklieiwwqu" path="res://scenes/ui/dialogue_box.tscn" id="15_6ets1"]
 [ext_resource type="Material" uid="uid://do57rb5pwt1ap" path="res://assets/materials/hues/hue2-3.tres" id="15_rfyle"]
 [ext_resource type="PackedScene" uid="uid://bwnco00y4ru0f" path="res://scenes/game_objects/background.tscn" id="16_nqrk6"]
+[ext_resource type="Texture2D" uid="uid://bronl52nqrpwu" path="res://assets/textures/ui/head_boss_happy.png" id="18_kfsxk"]
+[ext_resource type="Texture2D" uid="uid://qk2br05mmpv2" path="res://assets/textures/ui/head_boss_happy_talk.png" id="19_bh0gh"]
 [ext_resource type="PackedScene" uid="uid://dkb3lg7bk5u0i" path="res://scenes/ui/deadlock_notifyer.tscn" id="20_bh0gh"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_0yoi5"]
@@ -82,3 +84,5 @@ offset_right = -202.0
 offset_bottom = -179.0
 text = "You'll sometimes need to navigate
 a disorganized warehouse"
+idle_texture = ExtResource("18_kfsxk")
+talking_texture = ExtResource("19_bh0gh")

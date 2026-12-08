@@ -14,6 +14,8 @@
 [ext_resource type="PackedScene" uid="uid://codkklieiwwqu" path="res://scenes/ui/dialogue_box.tscn" id="13_cn1je"]
 [ext_resource type="PackedScene" uid="uid://deoliglyr7slk" path="res://scenes/move_manager.tscn" id="13_j1tan"]
 [ext_resource type="PackedScene" uid="uid://dkb3lg7bk5u0i" path="res://scenes/ui/deadlock_notifyer.tscn" id="14_e4wvo"]
+[ext_resource type="Texture2D" uid="uid://bronl52nqrpwu" path="res://assets/textures/ui/head_boss_happy.png" id="15_n0p8v"]
+[ext_resource type="Texture2D" uid="uid://qk2br05mmpv2" path="res://assets/textures/ui/head_boss_happy_talk.png" id="16_t6kfj"]
 
 [node name="Level10" type="Node2D" unique_id=615450944]
 script = ExtResource("1_67v2h")
@@ -72,5 +74,7 @@ offset_left = -200.0
 offset_right = -200.0
 text = "Hey Buddy,/ you're behind schedule again. Talk to me."
 play_on_start = false
+idle_texture = ExtResource("15_n0p8v")
+talking_texture = ExtResource("16_t6kfj")
 
 [editable path="Grid2"]

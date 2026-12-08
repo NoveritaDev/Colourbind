@@ -17,6 +17,8 @@
 [ext_resource type="Material" uid="uid://dsjnng4prshhp" path="res://assets/materials/hues/hue5-4.tres" id="14_ttgkg"]
 [ext_resource type="PackedScene" uid="uid://bwnco00y4ru0f" path="res://scenes/game_objects/background.tscn" id="15_a3db4"]
 [ext_resource type="PackedScene" uid="uid://codkklieiwwqu" path="res://scenes/ui/dialogue_box.tscn" id="16_dlgbx"]
+[ext_resource type="Texture2D" uid="uid://bronl52nqrpwu" path="res://assets/textures/ui/head_boss_happy.png" id="19_xr1o0"]
+[ext_resource type="Texture2D" uid="uid://qk2br05mmpv2" path="res://assets/textures/ui/head_boss_happy_talk.png" id="20_mjine"]
 [ext_resource type="PackedScene" uid="uid://dkb3lg7bk5u0i" path="res://scenes/ui/deadlock_notifyer.tscn" id="21_mjine"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_xr1o0"]
@@ -101,3 +103,5 @@ What?/ You're seriously telling me you can't tell these boxes apart?
 |
 Stay there. I'm coming to check things out for myself."
 play_on_start = false
+idle_texture = ExtResource("19_xr1o0")
+talking_texture = ExtResource("20_mjine")
