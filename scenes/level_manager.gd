@@ -36,7 +36,8 @@ func load_level(index: int) -> void:
 
 
 func restart() -> void:
-	get_tree().current_scene.find_child("Player", true, false).restart()
+	current = levels.find(get_tree().current_scene.scene_file_path)
+	get_tree().reload_current_scene()
 
 
 func next_level() -> void:
