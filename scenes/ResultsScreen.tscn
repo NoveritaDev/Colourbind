@@ -50,3 +50,11 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0.23392546, 0.23392546, 0.23392543, 1)
+
+[node name="Button" type="Button" parent="." unique_id=509860467]
+visible = false
+layout_mode = 0
+offset_left = 1045.0
+offset_top = 569.0
+offset_right = 1128.9375
+offset_bottom = 603.0

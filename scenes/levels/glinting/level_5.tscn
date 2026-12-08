@@ -373,17 +373,6 @@ grid_height = 8
 tile_map_data = PackedByteArray("AAAAAAAAAAALAAIAAAAAAAMAAAADAAAAAAAAAAcAAAACAAMAAAABAAAAAAACAAMAAAABAAcAAAACAAMAAAACAAAAAAACAAMAAAACAAcAAAACAAMAAAADAAAAAAACAAMAAAADAAcAAAACAAMAAAAEAAAAAAACAAMAAAAEAAcAAAACAAMAAAAFAAAAAAACAAMAAAAFAAcAAAACAAMAAAAGAAAAAAACAAMAAAAGAAMAAAABAAAAAAAGAAQAAAABAAIAAAAGAAcAAAAKAAMAAAAHAAEAAAAAAAIAAAAHAAMAAAAHAAMAAAAHAAYAAAAHAAMAAAAHAAQAAAALAAMAAAD//wMAAAAKAAIAAAD//wYAAAAAAAIAAAD//wEAAAAGAAIAAAD//wQAAAAGAAIAAAAAAAQAAAADAAIAAAD//wIAAAAAAAIAAAD//wUAAAAAAAIAAAAHAAUAAAAAAAIAAAAHAAIAAAAAAAIAAAACAAMAAAAAAAEAAAACAAQAAAAAAAMAAAAEAAMAAAAAAAEAAAAEAAQAAAAAAAMAAAD//wAAAAABAAAAAAAHAAAAAAAHAAAAAAAHAAcAAAADAAIAAAD//wcAAAAGAAEAAAAGAAYAAAABAAAAAAAAAAEAAAADAAIAAAA=")
 tile_set = SubResource("TileSet_np2pn")
 
-[node name="Player" parent="Grid2" unique_id=187205818 instance=ExtResource("4_hvqp8")]
-position = Vector2(224, 224)
-
-[node name="Box" parent="Grid2" unique_id=874453324 instance=ExtResource("5_8w8tq")]
-position = Vector2(352, 352)
-color = 2
-
-[node name="Box2" parent="Grid2" unique_id=48051342 instance=ExtResource("5_8w8tq")]
-position = Vector2(96, 160)
-color = 1
-
 [node name="Button" parent="Grid2" unique_id=1203081120 instance=ExtResource("3_jgt0v")]
 position = Vector2(416, 352)
 color = 1
@@ -391,6 +380,14 @@ color = 1
 [node name="Button2" parent="Grid2" unique_id=1424476581 instance=ExtResource("3_jgt0v")]
 position = Vector2(32, 160)
 color = 2
+
+[node name="Button3" parent="Grid2" unique_id=423830984 instance=ExtResource("3_jgt0v")]
+position = Vector2(32, 352)
+color = 4
+
+[node name="Button4" parent="Grid2" unique_id=476671799 instance=ExtResource("3_jgt0v")]
+position = Vector2(416, 160)
+color = 3
 
 [node name="Box3" parent="Grid2" unique_id=752113531 instance=ExtResource("5_8w8tq")]
 position = Vector2(96, 352)
@@ -400,13 +397,16 @@ color = 3
 position = Vector2(352, 160)
 color = 4
 
-[node name="Button3" parent="Grid2" unique_id=423830984 instance=ExtResource("3_jgt0v")]
-position = Vector2(32, 352)
-color = 4
+[node name="Box" parent="Grid2" unique_id=874453324 instance=ExtResource("5_8w8tq")]
+position = Vector2(352, 352)
+color = 2
 
-[node name="Button4" parent="Grid2" unique_id=476671799 instance=ExtResource("3_jgt0v")]
-position = Vector2(416, 160)
-color = 3
+[node name="Box2" parent="Grid2" unique_id=48051342 instance=ExtResource("5_8w8tq")]
+position = Vector2(96, 160)
+color = 1
+
+[node name="Player" parent="Grid2" unique_id=187205818 instance=ExtResource("4_hvqp8")]
+position = Vector2(224, 224)
 
 [node name="HUD" parent="." unique_id=446530125 instance=ExtResource("6_foqc1")]
 

@@ -77,9 +77,6 @@ color = 4
 position = Vector2(224, 160)
 color = 3
 
-[node name="Player" parent="Grid" unique_id=187205818 instance=ExtResource("5_7uqf8")]
-position = Vector2(224, 224)
-
 [node name="Box" parent="Grid" unique_id=874453324 instance=ExtResource("6_01k0x")]
 position = Vector2(352, 288)
 color = 1
@@ -103,6 +100,9 @@ color = 3
 [node name="Box6" parent="Grid" unique_id=566235971 instance=ExtResource("6_01k0x")]
 position = Vector2(416, 480)
 color = 4
+
+[node name="Player" parent="Grid" unique_id=187205818 instance=ExtResource("5_7uqf8")]
+position = Vector2(224, 224)
 
 [node name="HUD" parent="." unique_id=446530125 instance=ExtResource("7_e0p7l")]
 
