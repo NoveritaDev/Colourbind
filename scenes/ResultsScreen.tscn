@@ -58,3 +58,23 @@ offset_left = 1045.0
 offset_top = 569.0
 offset_right = 1128.9375
 offset_bottom = 603.0
+
+[node name="Level Select" type="Button" parent="." unique_id=1592967194]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 410.0
+offset_top = -555.0
+offset_right = 571.0
+offset_bottom = -511.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("1_hcrmq")
+theme_override_font_sizes/font_size = 15
+text = "Level Select
+"
+
+[connection signal="pressed" from="Level Select" to="." method="_on_level_select_pressed"]

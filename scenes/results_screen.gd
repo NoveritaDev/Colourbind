@@ -36,3 +36,7 @@ func _on_copy_pressed() -> void:
 	await get_tree().create_timer(1.5).timeout
 	if is_instance_valid(copy_button):
 		copy_button.text = "Copy to Clipboard"
+
+
+func _on_level_select_pressed() -> void:
+	get_tree().change_scene_to_file("res://scenes/ui/level_select.tscn")
