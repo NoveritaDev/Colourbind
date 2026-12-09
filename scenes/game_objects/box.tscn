@@ -2,6 +2,10 @@
 
 [ext_resource type="Script" uid="uid://6u7smwwwwxul" path="res://scenes/game_objects/box.gd" id="1_761wl"]
 [ext_resource type="Texture2D" uid="uid://dem5m8oe6lu13" path="res://assets/textures/box.png" id="2_761wl"]
+[ext_resource type="Shader" uid="uid://bb1lvexy3jomd" path="res://scenes/game_objects/icon_multiply.gdshader" id="icon_mul_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mul"]
+shader = ExtResource("icon_mul_shader")
 
 [node name="Box" type="Node2D" unique_id=874453324]
 texture_filter = 1
@@ -12,3 +16,8 @@ metadata/_custom_type_script = "uid://bf5gmevl5olyt"
 [node name="s" type="Sprite2D" parent="." unique_id=657374925]
 use_parent_material = true
 texture = ExtResource("2_761wl")
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=1847261930]
+material = SubResource("ShaderMaterial_mul")
+position = Vector2(0, -1.425)
+scale = Vector2(0.034, 0.034)

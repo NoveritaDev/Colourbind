@@ -1,4 +1,4 @@
-[gd_scene format=4 uid="uid://bk6k7jxmqbck0"]
+[gd_scene format=4 uid="uid://b78lrw5gk6uwk"]
 
 [ext_resource type="PackedScene" uid="uid://2gww3woy0ukh" path="res://scenes/game_objects/cvd_camera.tscn" id="1_cw75u"]
 [ext_resource type="PackedScene" uid="uid://57xo3k2lm642" path="res://scenes/game_objects/grid.tscn" id="2_qi5uv"]
@@ -7,13 +7,39 @@
 [ext_resource type="PackedScene" uid="uid://cuqomjcc84dsx" path="res://scenes/game_objects/box.tscn" id="5_yy4na"]
 [ext_resource type="PackedScene" uid="uid://c8tvnqlumv3n7" path="res://scenes/ui/hud.tscn" id="6_07dqf"]
 [ext_resource type="PackedScene" uid="uid://csfgkbaoyiysn" path="res://scenes/game_objects/SceneMaterialManager.tscn" id="8_n6eey"]
-[ext_resource type="Material" uid="uid://dw7qsca1f8d0m" path="res://assets/materials/colour_1.tres" id="9_qi5uv"]
-[ext_resource type="Material" uid="uid://bo5y7lsmqogf" path="res://assets/materials/colour_2.tres" id="10_f6egh"]
-[ext_resource type="Material" uid="uid://bqsdrlcsl08jx" path="res://assets/materials/colour_3.tres" id="11_t4txi"]
+[ext_resource type="Shader" uid="uid://cwrp8vxtkh3jv" path="res://assets/simulated_cvd_shaders/tint_shader.gdshader" id="8_pp2xh"]
+[ext_resource type="Script" uid="uid://c0o4eusrlje8e" path="res://scenes/game_objects/icon_manager.gd" id="10_0qjmf"]
+[ext_resource type="Texture2D" uid="uid://cysjujh03711e" path="res://assets/textures/icons/crosses/40.png" id="11_pp2xh"]
+[ext_resource type="Texture2D" uid="uid://c8sy1fpq3utxe" path="res://assets/textures/icons/crosses/45.png" id="12_23hoj"]
 [ext_resource type="PackedScene" uid="uid://deoliglyr7slk" path="res://scenes/move_manager.tscn" id="12_qi5uv"]
+[ext_resource type="Texture2D" uid="uid://c4ts1goiikmd5" path="res://assets/textures/icons/crosses/50.png" id="13_hoenr"]
 [ext_resource type="PackedScene" uid="uid://dkb3lg7bk5u0i" path="res://scenes/ui/deadlock_notifyer.tscn" id="14_t4txi"]
 
-[node name="Level01" type="Node2D" unique_id=615450944]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_23hoj"]
+shader = ExtResource("8_pp2xh")
+shader_parameter/tint = Vector3(0.592754, 0.592716, 0.592335)
+shader_parameter/overlay_tint = Vector3(0.8, 0.8, 0.8)
+shader_parameter/glint_intensity = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hoenr"]
+shader = ExtResource("8_pp2xh")
+shader_parameter/tint = Vector3(0.585773, 0.609362, 0.587293)
+shader_parameter/overlay_tint = Vector3(0.8, 0.8, 0.8)
+shader_parameter/glint_intensity = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5gj1s"]
+shader = ExtResource("8_pp2xh")
+shader_parameter/tint = Vector3(0.606385, 0.5689, 0.550348)
+shader_parameter/overlay_tint = Vector3(0.8, 0.8, 0.8)
+shader_parameter/glint_intensity = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sg7hm"]
+shader = ExtResource("8_pp2xh")
+shader_parameter/tint = Vector3(0.526415, 0.605623, 0.588096)
+shader_parameter/overlay_tint = Vector3(0.8, 0.8, 0.8)
+shader_parameter/glint_intensity = 0.0
+
+[node name="5" type="Node2D" unique_id=615450944]
 
 [node name="CvdCamera" parent="." unique_id=1028353294 instance=ExtResource("1_cw75u")]
 
@@ -78,14 +104,21 @@ position = Vector2(341, 299)
 [node name="HUD" parent="." unique_id=446530125 instance=ExtResource("6_07dqf")]
 
 [node name="SceneMaterialManager" parent="." unique_id=964364232 instance=ExtResource("8_n6eey")]
-colour_1 = ExtResource("9_qi5uv")
-colour_2 = ExtResource("10_f6egh")
-colour_3 = ExtResource("11_t4txi")
+colour_1 = SubResource("ShaderMaterial_23hoj")
+colour_2 = SubResource("ShaderMaterial_hoenr")
+colour_3 = SubResource("ShaderMaterial_5gj1s")
+colour_4 = SubResource("ShaderMaterial_sg7hm")
 
 [node name="MoveManager" parent="." unique_id=957101793 instance=ExtResource("12_qi5uv")]
 
 [node name="DeadlockNotifyer" parent="." unique_id=1011323386 instance=ExtResource("14_t4txi")]
 position = Vector2(347, 356)
 scale = Vector2(4, 4)
+
+[node name="IconManager" type="Node" parent="." unique_id=400424829]
+script = ExtResource("10_0qjmf")
+icon_1 = ExtResource("11_pp2xh")
+icon_2 = ExtResource("12_23hoj")
+icon_3 = ExtResource("13_hoenr")
 
 [editable path="Grid"]

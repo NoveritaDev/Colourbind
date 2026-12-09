@@ -1,19 +1,25 @@
-[gd_scene format=4 uid="uid://dhxkooaw8eva0"]
+[gd_scene format=4 uid="uid://b5kqwk85e0qm"]
 
 [ext_resource type="PackedScene" uid="uid://2gww3woy0ukh" path="res://scenes/game_objects/cvd_camera.tscn" id="1_r3n8r"]
 [ext_resource type="PackedScene" uid="uid://57xo3k2lm642" path="res://scenes/game_objects/grid.tscn" id="2_cg027"]
 [ext_resource type="PackedScene" uid="uid://bb7yi4mxkv7q3" path="res://scenes/player.tscn" id="5_c7e1w"]
 [ext_resource type="PackedScene" uid="uid://cuqomjcc84dsx" path="res://scenes/game_objects/box.tscn" id="6_ilo0b"]
 [ext_resource type="PackedScene" uid="uid://d28b4nu3hm2ji" path="res://scenes/game_objects/button.tscn" id="7_hl75t"]
+[ext_resource type="Material" uid="uid://crig00m5k0smv" path="res://assets/materials/hues/hue5-1.tres" id="8_ewdog"]
 [ext_resource type="PackedScene" uid="uid://dkb3lg7bk5u0i" path="res://scenes/ui/deadlock_notifyer.tscn" id="8_omffp"]
+[ext_resource type="Material" uid="uid://b80s6a7wxqw1t" path="res://assets/materials/hues/hue5-2.tres" id="9_6sxkk"]
 [ext_resource type="PackedScene" uid="uid://c8tvnqlumv3n7" path="res://scenes/ui/hud.tscn" id="9_7pxtr"]
+[ext_resource type="Material" uid="uid://sd51ecief0el" path="res://assets/materials/hues/hue5-3.tres" id="10_3h5eu"]
+[ext_resource type="Script" uid="uid://c0o4eusrlje8e" path="res://scenes/game_objects/icon_manager.gd" id="10_6pdm5"]
 [ext_resource type="PackedScene" uid="uid://csfgkbaoyiysn" path="res://scenes/game_objects/SceneMaterialManager.tscn" id="10_ctyhw"]
-[ext_resource type="Material" uid="uid://dw7qsca1f8d0m" path="res://assets/materials/colour_1.tres" id="11_cqrih"]
-[ext_resource type="Material" uid="uid://bo5y7lsmqogf" path="res://assets/materials/colour_2.tres" id="12_odo46"]
-[ext_resource type="Material" uid="uid://bqsdrlcsl08jx" path="res://assets/materials/colour_3.tres" id="13_nk72f"]
+[ext_resource type="Material" uid="uid://dsjnng4prshhp" path="res://assets/materials/hues/hue5-4.tres" id="11_fwr21"]
+[ext_resource type="Texture2D" uid="uid://cayxvajmw5xc6" path="res://assets/textures/icons/clocks/3_00.png" id="11_hs31g"]
+[ext_resource type="Texture2D" uid="uid://bga5j8aw8da7m" path="res://assets/textures/icons/clocks/9_00.png" id="12_pd536"]
+[ext_resource type="Texture2D" uid="uid://cblmoood25d8l" path="res://assets/textures/icons/clocks/12_15.png" id="13_b4n4b"]
+[ext_resource type="Texture2D" uid="uid://b1ebtrfusc5ld" path="res://assets/textures/icons/clocks/12_45.png" id="14_ewdog"]
 [ext_resource type="PackedScene" uid="uid://deoliglyr7slk" path="res://scenes/move_manager.tscn" id="14_vxf3i"]
 
-[node name="Level10" type="Node2D" unique_id=615450944]
+[node name="4" type="Node2D" unique_id=615450944]
 
 [node name="CvdCamera" parent="." unique_id=1028353294 instance=ExtResource("1_r3n8r")]
 
@@ -29,11 +35,11 @@ position = Vector2(416, 288)
 
 [node name="Button" parent="Grid" unique_id=1203081120 instance=ExtResource("7_hl75t")]
 position = Vector2(96, 160)
-color = 2
+color = 1
 
 [node name="Button2" parent="Grid" unique_id=1616971268 instance=ExtResource("7_hl75t")]
 position = Vector2(96, 416)
-color = 1
+color = 2
 
 [node name="Button3" parent="Grid" unique_id=1609511699 instance=ExtResource("7_hl75t")]
 position = Vector2(480, 416)
@@ -41,15 +47,15 @@ color = 3
 
 [node name="Button4" parent="Grid" unique_id=1337969032 instance=ExtResource("7_hl75t")]
 position = Vector2(480, 160)
-color = 3
+color = 4
 
 [node name="Box" parent="Grid" unique_id=874453324 instance=ExtResource("6_ilo0b")]
 position = Vector2(224, 352)
-color = 2
+color = 1
 
 [node name="Box2" parent="Grid" unique_id=1216058521 instance=ExtResource("6_ilo0b")]
 position = Vector2(224, 224)
-color = 1
+color = 2
 
 [node name="Box3" parent="Grid" unique_id=819230881 instance=ExtResource("6_ilo0b")]
 position = Vector2(288, 288)
@@ -57,19 +63,27 @@ color = 3
 
 [node name="Box4" parent="Grid" unique_id=1781888354 instance=ExtResource("6_ilo0b")]
 position = Vector2(160, 288)
-color = 3
+color = 4
 
 [node name="HUD" parent="." unique_id=446530125 instance=ExtResource("9_7pxtr")]
 
-[node name="SceneMaterialManager" parent="." unique_id=964364232 instance=ExtResource("10_ctyhw")]
-colour_1 = ExtResource("11_cqrih")
-colour_2 = ExtResource("12_odo46")
-colour_3 = ExtResource("13_nk72f")
+[node name="SceneMaterialManager2" parent="." unique_id=964364232 instance=ExtResource("10_ctyhw")]
+colour_1 = ExtResource("8_ewdog")
+colour_2 = ExtResource("9_6sxkk")
+colour_3 = ExtResource("10_3h5eu")
+colour_4 = ExtResource("11_fwr21")
 
 [node name="MoveManager" parent="." unique_id=957101793 instance=ExtResource("14_vxf3i")]
 
 [node name="DeadlockNotifyer" parent="." unique_id=1011323386 instance=ExtResource("8_omffp")]
 position = Vector2(4592, 7696)
 scale = Vector2(64, 64)
+
+[node name="IconManager" type="Node" parent="." unique_id=1623642839]
+script = ExtResource("10_6pdm5")
+icon_1 = ExtResource("11_hs31g")
+icon_2 = ExtResource("12_pd536")
+icon_3 = ExtResource("13_b4n4b")
+icon_4 = ExtResource("14_ewdog")
 
 [editable path="Grid"]
