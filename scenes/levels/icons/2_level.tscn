@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://b4upvqgru5s8c" path="res://assets/textures/icons/weather/bolt.png" id="13_8g8o2"]
 [ext_resource type="Material" uid="uid://dy2n4mjj58l26" path="res://assets/materials/hues/hue4-4.tres" id="13_55tac"]
 [ext_resource type="PackedScene" uid="uid://deoliglyr7slk" path="res://scenes/move_manager.tscn" id="13_mdok7"]
+[ext_resource type="PackedScene" uid="uid://cdqhyen1mc1eq" path="res://scenes/ui/ControlsUI.tscn" id="13_rlp1m"]
 [ext_resource type="Texture2D" uid="uid://by5nrthksbn37" path="res://assets/textures/icons/weather/moon.png" id="14_nrrao"]
 [ext_resource type="Texture2D" uid="uid://c2ockpxp2jrrm" path="res://assets/textures/icons/weather/sun.png" id="15_0hvxn"]
 
@@ -83,6 +84,8 @@ colour_1 = ExtResource("10_s1j30")
 colour_2 = ExtResource("11_s1j30")
 colour_3 = ExtResource("12_2kt8o")
 colour_4 = ExtResource("13_55tac")
+
+[node name="Controls" parent="SceneMaterialManager" unique_id=880019310 instance=ExtResource("13_rlp1m")]
 
 [node name="MoveManager" parent="." unique_id=957101793 instance=ExtResource("13_mdok7")]
 

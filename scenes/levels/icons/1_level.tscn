@@ -15,6 +15,7 @@
 [ext_resource type="Material" uid="uid://bqps7sweikiyw" path="res://assets/materials/hues/hue4-3.tres" id="12_ght4c"]
 [ext_resource type="Texture2D" uid="uid://djh3thjpy8vcg" path="res://assets/textures/icons/uppercase/B.png" id="12_rvvx5"]
 [ext_resource type="PackedScene" uid="uid://dkb3lg7bk5u0i" path="res://scenes/ui/deadlock_notifyer.tscn" id="13_bsc7s"]
+[ext_resource type="PackedScene" uid="uid://cdqhyen1mc1eq" path="res://scenes/ui/ControlsUI.tscn" id="13_oac2v"]
 [ext_resource type="PackedScene" uid="uid://deoliglyr7slk" path="res://scenes/move_manager.tscn" id="13_qymsv"]
 [ext_resource type="Texture2D" uid="uid://c6jpx5xl3ygm5" path="res://assets/textures/icons/uppercase/C.png" id="13_tm7y4"]
 [ext_resource type="Material" uid="uid://dy2n4mjj58l26" path="res://assets/materials/hues/hue4-4.tres" id="13_ymtdl"]
@@ -83,6 +84,8 @@ colour_1 = ExtResource("10_mp4p5")
 colour_2 = ExtResource("11_51kx8")
 colour_3 = ExtResource("12_ght4c")
 colour_4 = ExtResource("13_ymtdl")
+
+[node name="Controls" parent="." unique_id=880019310 instance=ExtResource("13_oac2v")]
 
 [node name="MoveManager" parent="." unique_id=957101793 instance=ExtResource("13_qymsv")]
 

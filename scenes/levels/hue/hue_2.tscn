@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://deoliglyr7slk" path="res://scenes/move_manager.tscn" id="9_ayawd"]
 [ext_resource type="AudioStream" uid="uid://cshtcvvxoguno" path="res://assets/audio/boxMove.mp3" id="9_qsqsr"]
 [ext_resource type="PackedScene" uid="uid://csfgkbaoyiysn" path="res://scenes/game_objects/SceneMaterialManager.tscn" id="10_etb6i"]
+[ext_resource type="PackedScene" uid="uid://cdqhyen1mc1eq" path="res://scenes/ui/ControlsUI.tscn" id="11_gaqb7"]
 [ext_resource type="Material" uid="uid://biq1pds7ygj70" path="res://assets/materials/hues/hue1-1.tres" id="12_jj0i5"]
 [ext_resource type="Material" uid="uid://sh4irilhl720" path="res://assets/materials/hues/hue1-2.tres" id="13_u0o2e"]
 [ext_resource type="PackedScene" uid="uid://bwnco00y4ru0f" path="res://scenes/game_objects/background.tscn" id="14_13qy9"]
@@ -71,6 +72,8 @@ max_polyphony = 10
 bus = &"SFX"
 
 [node name="HUD" parent="." unique_id=446530125 instance=ExtResource("8_gaqb7")]
+
+[node name="Controls" parent="." unique_id=880019310 instance=ExtResource("11_gaqb7")]
 
 [node name="MoveManager" parent="." unique_id=957101793 instance=ExtResource("9_ayawd")]
 

@@ -1,5 +1,6 @@
 extends Control
 
+signal closed
 signal restart_pressed
 signal home_pressed
 
@@ -33,3 +34,8 @@ func _on_option_button_item_selected(index: int) -> void:
 	var offSet := index + 1
 	Globals.current_cvd_mode = offSet
 	get_tree().call_group("cvd_layer", "update_shader", offSet)
+
+
+func _on_close_button_pressed() -> void:
+	hide()
+	closed.emit()

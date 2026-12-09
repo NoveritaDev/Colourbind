@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://cdqhyen1mc1eq"]
+
+[ext_resource type="FontFile" uid="uid://b5bn34o3h4i00" path="res://assets/fonts/OpenDyslexic-Regular.otf" id="1_s5oen"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fnwih"]
+
+[node name="Controls" type="Node2D" unique_id=880019310]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=307594128]
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer" unique_id=1881826245]
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -237.0
+offset_top = -43.0
+offset_bottom = 43.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_fnwih")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CanvasLayer/PanelContainer" unique_id=898173633]
+layout_mode = 2
+theme_override_constants/outline_size = 10
+theme_override_fonts/normal_font = ExtResource("1_s5oen")
+bbcode_enabled = true
+text = "WASD/↑←→↓ = Move
+R = Restart
+Z = Undo
+
+"
+scroll_active = false
+horizontal_alignment = 2

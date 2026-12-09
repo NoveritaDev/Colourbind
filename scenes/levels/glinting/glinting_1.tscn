@@ -14,6 +14,7 @@
 [ext_resource type="Material" uid="uid://bqsdrlcsl08jx" path="res://assets/materials/colour_3.tres" id="12_jin8l"]
 [ext_resource type="PackedScene" uid="uid://deoliglyr7slk" path="res://scenes/move_manager.tscn" id="13_1llyc"]
 [ext_resource type="PackedScene" uid="uid://dkb3lg7bk5u0i" path="res://scenes/ui/deadlock_notifyer.tscn" id="13_i4mxb"]
+[ext_resource type="PackedScene" uid="uid://cdqhyen1mc1eq" path="res://scenes/ui/ControlsUI.tscn" id="15_v6pw2"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_lv7mr"]
 playback_mode = 1
@@ -73,6 +74,8 @@ bus = &"SFX"
 
 [node name="HUD" parent="." unique_id=446530125 instance=ExtResource("8_yrt5q")]
 
+[node name="Controls2" parent="." unique_id=880019310 instance=ExtResource("15_v6pw2")]
+
 [node name="SceneMaterialManager" parent="." unique_id=964364232 instance=ExtResource("9_6nmbo")]
 colour_1 = ExtResource("10_6rdqn")
 colour_2 = ExtResource("11_xw62r")
@@ -81,3 +84,5 @@ colour_3 = ExtResource("12_jin8l")
 [node name="MoveManager" parent="." unique_id=957101793 instance=ExtResource("13_1llyc")]
 
 [node name="DeadlockNotifyer" parent="." unique_id=1011323386 instance=ExtResource("13_i4mxb")]
+
+[node name="Controls" parent="." unique_id=285883293 instance=ExtResource("15_v6pw2")]
