@@ -45,65 +45,65 @@ mouse_filter = 2
 metadata/_edit_use_anchors_ = true
 
 [node name="Grid" parent="." unique_id=2044820807 instance=ExtResource("3_8pp5m")]
-grid_width = 11
-grid_height = 11
+grid_width = 9
+grid_height = 9
 
 [node name="Background" parent="Grid" index="0" unique_id=978619325]
 metadata/_edit_use_anchors_ = true
 
 [node name="Walls" parent="Grid" index="1" unique_id=848851813]
-tile_map_data = PackedByteArray("AAABAAEAAAAGAAAAAAACAAEAAAACAAMAAAABAAIAAAAAAAIAAAADAAEAAAACAAMAAAAEAAEAAAACAAMAAAAFAAEAAAACAAMAAAAFAAMAAAAAAAAAAAABAAMAAAAAAAIAAAABAAQAAAAAAAIAAAABAAUAAAAAAAIAAAADAAUAAAAAAAAAAAAHAAUAAAAAAAAAAAAFAAcAAAAAAAAAAAAGAAEAAAACAAMAAAAHAAEAAAACAAMAAAAIAAEAAAACAAMAAAAJAAEAAAAHAAAAAAAJAAIAAAAAAAIAAAAJAAMAAAAAAAIAAAABAAYAAAAAAAIAAAABAAcAAAAAAAIAAAABAAgAAAAAAAIAAAABAAkAAAAGAAEAAAACAAkAAAACAAMAAAADAAkAAAACAAMAAAAEAAkAAAACAAMAAAAFAAkAAAACAAMAAAAGAAkAAAACAAMAAAAHAAkAAAACAAMAAAAIAAkAAAACAAMAAAAJAAkAAAAHAAEAAAAJAAgAAAAAAAIAAAAJAAcAAAAAAAIAAAAJAAYAAAAAAAIAAAAJAAUAAAAAAAIAAAAJAAQAAAAAAAIAAAAFAAUAAAAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAABAAgAAAACAAMAAAAIAAEAAAAAAAIAAAAAAAAAAAAGAAAAAAAAAAEAAAAAAAIAAAAAAAIAAAAAAAIAAAAAAAMAAAAAAAIAAAAAAAQAAAAAAAIAAAAAAAUAAAAAAAIAAAAAAAYAAAAAAAIAAAAAAAcAAAAAAAIAAAAAAAgAAAAGAAEAAAABAAAAAAACAAMAAAACAAAAAAACAAMAAAACAAQAAAAAAAAAAAACAAgAAAACAAMAAAADAAAAAAACAAMAAAADAAgAAAACAAMAAAAEAAAAAAACAAMAAAAEAAIAAAAAAAAAAAAEAAQAAAAAAAAAAAAEAAYAAAAAAAAAAAAEAAgAAAACAAMAAAAFAAAAAAACAAMAAAAFAAgAAAACAAMAAAAGAAAAAAACAAMAAAAGAAQAAAAAAAAAAAAGAAgAAAACAAMAAAAHAAAAAAACAAMAAAAHAAgAAAACAAMAAAAIAAAAAAAHAAAAAAAIAAIAAAAAAAIAAAAIAAMAAAAAAAIAAAAIAAQAAAAAAAIAAAAIAAUAAAAAAAIAAAAIAAYAAAAAAAIAAAAIAAcAAAAAAAIAAAAIAAgAAAAHAAEAAAA=")
 
 [node name="Button" parent="Grid" unique_id=1203081120 instance=ExtResource("4_lej28")]
-position = Vector2(352, 544)
+position = Vector2(291, 484)
 color = 1
 
 [node name="Button2" parent="Grid" unique_id=1246634576 instance=ExtResource("4_lej28")]
-position = Vector2(544, 352)
+position = Vector2(483, 292)
 color = 2
 
 [node name="Button3" parent="Grid" unique_id=950144574 instance=ExtResource("4_lej28")]
-position = Vector2(416, 224)
+position = Vector2(355, 164)
 color = 3
 
 [node name="Button4" parent="Grid" unique_id=646555438 instance=ExtResource("4_lej28")]
-position = Vector2(224, 288)
+position = Vector2(163, 228)
 color = 4
 
 [node name="Button5" parent="Grid" unique_id=1628836876 instance=ExtResource("4_lej28")]
-position = Vector2(288, 480)
+position = Vector2(227, 420)
 color = 4
 
 [node name="Button6" parent="Grid" unique_id=854517588 instance=ExtResource("4_lej28")]
-position = Vector2(224, 160)
+position = Vector2(163, 100)
 color = 3
 
 [node name="Box" parent="Grid" unique_id=874453324 instance=ExtResource("6_01k0x")]
-position = Vector2(352, 288)
+position = Vector2(291, 228)
 color = 1
 
 [node name="Box2" parent="Grid" unique_id=1901151702 instance=ExtResource("6_01k0x")]
-position = Vector2(288, 352)
+position = Vector2(227, 292)
 color = 2
 
 [node name="Box3" parent="Grid" unique_id=1901999297 instance=ExtResource("6_01k0x")]
-position = Vector2(416, 352)
+position = Vector2(355, 292)
 color = 4
 
 [node name="Box4" parent="Grid" unique_id=597752901 instance=ExtResource("6_01k0x")]
-position = Vector2(352, 416)
+position = Vector2(291, 356)
 color = 3
 
 [node name="Box5" parent="Grid" unique_id=544541336 instance=ExtResource("6_01k0x")]
-position = Vector2(224, 416)
+position = Vector2(163, 356)
 color = 3
 
 [node name="Box6" parent="Grid" unique_id=566235971 instance=ExtResource("6_01k0x")]
-position = Vector2(416, 480)
+position = Vector2(355, 420)
 color = 4
 
 [node name="Player" parent="Grid" unique_id=187205818 instance=ExtResource("5_7uqf8")]
-position = Vector2(224, 224)
+position = Vector2(163, 164)
 
 [node name="HUD" parent="." unique_id=446530125 instance=ExtResource("7_e0p7l")]
 

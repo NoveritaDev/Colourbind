@@ -34,12 +34,12 @@ stream_0/stream = ExtResource("7_liihq")
 [node name="Grid" type="Node2D" parent="." unique_id=1095923107]
 script = ExtResource("2_epqc2")
 grid_width = 9
-grid_height = 9
+grid_height = 7
 
 [node name="Background" type="ColorRect" parent="Grid" unique_id=1246583129]
 offset_right = 40.0
 offset_bottom = 40.0
-color = Color(0.23031491, 0.23031494, 0.23031494, 1)
+color = Color(0.09803922, 0.09803922, 0.09803922, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="Walls" parent="Grid" unique_id=848851813 instance=ExtResource("4_52ni6")]

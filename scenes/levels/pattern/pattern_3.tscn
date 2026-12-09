@@ -29,7 +29,7 @@ stream_0/stream = ExtResource("7_34svj")
 [node name="Grid" type="Node2D" parent="." unique_id=1095923107]
 script = ExtResource("2_ufifp")
 grid_width = 9
-grid_height = 9
+grid_height = 8
 
 [node name="Background" type="ColorRect" parent="Grid" unique_id=1246583129]
 offset_right = 40.0
