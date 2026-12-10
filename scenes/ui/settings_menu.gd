@@ -38,4 +38,5 @@ func _on_option_button_item_selected(index: int) -> void:
 
 func _on_close_button_pressed() -> void:
 	hide()
+	Globals.menu_open = false
 	closed.emit()
