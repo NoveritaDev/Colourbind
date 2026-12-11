@@ -15,7 +15,7 @@
 [ext_resource type="Material" uid="uid://bm7umq1brlsmq" path="res://assets/materials/hues/hue4-1.tres" id="11_ywq7x"]
 [ext_resource type="Material" uid="uid://qphirbm61txa" path="res://assets/materials/hues/hue4-2.tres" id="12_q18wy"]
 [ext_resource type="Material" uid="uid://bqps7sweikiyw" path="res://assets/materials/hues/hue4-3.tres" id="13_75jua"]
-[ext_resource type="Material" uid="uid://dy2n4mjj58l26" path="res://assets/materials/hues/hue4-4.tres" id="14_h8flc"]
+[ext_resource type="Material" uid="uid://dy2n4mjj58l26" path="res://assets/materials/Glinting/sun.tres" id="14_h8flc"]
 [ext_resource type="PackedScene" uid="uid://bwnco00y4ru0f" path="res://scenes/game_objects/background.tscn" id="15_n1b4o"]
 [ext_resource type="PackedScene" uid="uid://dkb3lg7bk5u0i" path="res://scenes/ui/deadlock_notifyer.tscn" id="16_75jua"]
 

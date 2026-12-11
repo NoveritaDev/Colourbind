@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://bgdfyyxjm56yg"]
+
+[ext_resource type="PackedScene" uid="uid://2gww3woy0ukh" path="res://scenes/game_objects/cvd_camera.tscn" id="1_y08c8"]
+[ext_resource type="PackedScene" uid="uid://xwffane0fxg0" path="res://scenes/cutscenes/cutscene.tscn" id="2_mamvw"]
+[ext_resource type="Texture2D" uid="uid://5p4cwujlca6f" path="res://assets/textures/backgrounds/warehouse_inside.png" id="3_ou7vi"]
+[ext_resource type="Texture2D" uid="uid://dy1xumtd64tbw" path="res://assets/textures/ui/boss_happy.png" id="4_j72l6"]
+[ext_resource type="Texture2D" uid="uid://btn35w3qmgym1" path="res://assets/textures/ui/boss_happy_talk.png" id="5_b7vlk"]
+
+[node name="Control" type="Control" unique_id=1573288743]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CvdCamera" parent="." unique_id=1028353294 instance=ExtResource("1_y08c8")]
+
+[node name="cutscene" parent="." unique_id=398432003 instance=ExtResource("2_mamvw")]
+
+[node name="Background" parent="cutscene" index="0" unique_id=1461516918]
+texture = ExtResource("3_ou7vi")
+
+[node name="Boss" parent="cutscene/Characters" parent_id_path=PackedInt32Array(398432003, 1739204581) index="0" unique_id=902615377]
+position = Vector2(589.25, 307.25)
+scale = Vector2(2.2714841, 2.4746096)
+texture = ExtResource("4_j72l6")
+idle_texture = ExtResource("4_j72l6")
+talking_texture = ExtResource("5_b7vlk")
+
+[node name="Player" parent="cutscene/Characters" parent_id_path=PackedInt32Array(398432003, 1739204581) index="1" unique_id=266859737]
+visible = false
+position = Vector2(240.5, 289.5)
+scale = Vector2(4.296875, 4.296875)
+
+[editable path="cutscene"]

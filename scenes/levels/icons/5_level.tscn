@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://b78lrw5gk6uwk"]
 
 [ext_resource type="PackedScene" uid="uid://2gww3woy0ukh" path="res://scenes/game_objects/cvd_camera.tscn" id="1_cw75u"]
+[ext_resource type="Script" uid="uid://davnqp7h8jtdw" path="res://scripts/transition_cutscene.gd" id="1_hoenr"]
 [ext_resource type="PackedScene" uid="uid://57xo3k2lm642" path="res://scenes/game_objects/grid.tscn" id="2_qi5uv"]
 [ext_resource type="PackedScene" uid="uid://d28b4nu3hm2ji" path="res://scenes/game_objects/button.tscn" id="3_gkpor"]
 [ext_resource type="PackedScene" uid="uid://bb7yi4mxkv7q3" path="res://scenes/player.tscn" id="4_a0uur"]
@@ -15,6 +16,9 @@
 [ext_resource type="PackedScene" uid="uid://deoliglyr7slk" path="res://scenes/move_manager.tscn" id="12_qi5uv"]
 [ext_resource type="Texture2D" uid="uid://c4ts1goiikmd5" path="res://assets/textures/icons/crosses/50.png" id="13_hoenr"]
 [ext_resource type="PackedScene" uid="uid://dkb3lg7bk5u0i" path="res://scenes/ui/deadlock_notifyer.tscn" id="14_t4txi"]
+[ext_resource type="PackedScene" uid="uid://codkklieiwwqu" path="res://scenes/ui/dialogue_box.tscn" id="17_87vii"]
+[ext_resource type="Texture2D" uid="uid://bronl52nqrpwu" path="res://assets/textures/ui/head_boss_happy.png" id="18_8mjxw"]
+[ext_resource type="Texture2D" uid="uid://qk2br05mmpv2" path="res://assets/textures/ui/head_boss_happy_talk.png" id="19_slnnh"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_23hoj"]
 shader = ExtResource("8_pp2xh")
@@ -41,6 +45,7 @@ shader_parameter/overlay_tint = Vector3(0.8, 0.8, 0.8)
 shader_parameter/glint_intensity = 0.0
 
 [node name="5" type="Node2D" unique_id=615450944]
+script = ExtResource("1_hoenr")
 
 [node name="CvdCamera" parent="." unique_id=1028353294 instance=ExtResource("1_cw75u")]
 
@@ -123,5 +128,13 @@ script = ExtResource("10_0qjmf")
 icon_1 = ExtResource("11_pp2xh")
 icon_2 = ExtResource("12_23hoj")
 icon_3 = ExtResource("13_hoenr")
+
+[node name="Dialogue box" parent="." unique_id=1246570147 instance=ExtResource("17_87vii")]
+offset_left = -200.0
+offset_right = -200.0
+text = "Hey Buddy,/ just checking in on you. Going any better?"
+play_on_start = false
+idle_texture = ExtResource("18_8mjxw")
+talking_texture = ExtResource("19_slnnh")
 
 [editable path="Grid"]

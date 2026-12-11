@@ -9,12 +9,49 @@
 [ext_resource type="PackedScene" uid="uid://bb7yi4mxkv7q3" path="res://scenes/player.tscn" id="7_mw4l1"]
 [ext_resource type="PackedScene" uid="uid://c8tvnqlumv3n7" path="res://scenes/ui/hud.tscn" id="8_moomg"]
 [ext_resource type="PackedScene" uid="uid://cdqhyen1mc1eq" path="res://scenes/ui/ControlsUI.tscn" id="9_0df5l"]
-[ext_resource type="PackedScene" uid="uid://csfgkbaoyiysn" path="res://scenes/game_objects/SceneMaterialManager.tscn" id="9_0go6s"]
-[ext_resource type="Material" uid="uid://dw7qsca1f8d0m" path="res://assets/materials/colour_1.tres" id="10_q7om0"]
-[ext_resource type="Material" uid="uid://bo5y7lsmqogf" path="res://assets/materials/colour_2.tres" id="11_pk7m0"]
-[ext_resource type="Material" uid="uid://bqsdrlcsl08jx" path="res://assets/materials/colour_3.tres" id="12_s0e05"]
+[ext_resource type="PackedScene" uid="uid://co35lxrk2gp87" path="res://scenes/ui/AccessibilityToggles.tscn" id="9_ws58m"]
 [ext_resource type="PackedScene" uid="uid://dkb3lg7bk5u0i" path="res://scenes/ui/deadlock_notifyer.tscn" id="13_bnu6m"]
 [ext_resource type="PackedScene" uid="uid://deoliglyr7slk" path="res://scenes/move_manager.tscn" id="13_ijrp4"]
+[ext_resource type="PackedScene" uid="uid://codkklieiwwqu" path="res://scenes/ui/dialogue_box.tscn" id="16_vahy2"]
+[ext_resource type="Texture2D" uid="uid://bronl52nqrpwu" path="res://assets/textures/ui/head_boss_happy.png" id="17_ws58m"]
+[ext_resource type="Texture2D" uid="uid://qk2br05mmpv2" path="res://assets/textures/ui/head_boss_happy_talk.png" id="18_i3ftd"]
+[ext_resource type="PackedScene" uid="uid://bpq146tjjauj0" path="res://scenes/game_objects/ComplexSceneMaterialManager.tscn" id="20_w7xdk"]
+[ext_resource type="Script" uid="uid://bghh7rhq1gxl" path="res://scripts/AccessibilityItem.gd" id="21_4c4td"]
+[ext_resource type="Texture2D" uid="uid://cvm25aee80e7x" path="res://assets/textures/patterns/drop.png" id="22_pq46a"]
+[ext_resource type="Texture2D" uid="uid://cucx8m43qgt3x" path="res://assets/textures/patterns/dots.png" id="23_c02aj"]
+[ext_resource type="Texture2D" uid="uid://dsesst84nwk42" path="res://assets/textures/patterns/heart.png" id="24_ebnx0"]
+[ext_resource type="Texture2D" uid="uid://bm43jsekd0bhr" path="res://assets/textures/patterns/hatching.png" id="25_2kn7k"]
+[ext_resource type="Texture2D" uid="uid://b55gk6nahstef" path="res://assets/textures/patterns/leaf.png" id="26_1bsye"]
+[ext_resource type="Texture2D" uid="uid://d3fbvjm07ohua" path="res://assets/textures/patterns/stripes.png" id="27_lxgee"]
+
+[sub_resource type="Resource" id="Resource_6bvy0"]
+script = ExtResource("21_4c4td")
+base_colour = Vector3(0.5, 0.5, 0.5)
+access_colour = Vector3(0.299, 0.351, 0.321)
+pattern = ExtResource("23_c02aj")
+pattern_tint = Vector3(0.6, 0.3, 1)
+icon = ExtResource("22_pq46a")
+icon_tint = Vector3(0.6, 0.3, 1)
+metadata/_custom_type_script = "uid://bghh7rhq1gxl"
+
+[sub_resource type="Resource" id="Resource_3b1o7"]
+script = ExtResource("21_4c4td")
+base_colour = Vector3(0.5, 0.5, 0.5)
+access_colour = Vector3(0.453, 0.473, 0.816)
+pattern = ExtResource("25_2kn7k")
+pattern_tint = Vector3(0, 0, 0)
+icon = ExtResource("24_ebnx0")
+metadata/_custom_type_script = "uid://bghh7rhq1gxl"
+
+[sub_resource type="Resource" id="Resource_xrynl"]
+script = ExtResource("21_4c4td")
+base_colour = Vector3(0.5, 0.5, 0.5)
+access_colour = Vector3(0.197, 0.199, 0.621)
+pattern = ExtResource("27_lxgee")
+pattern_tint = Vector3(0.5, 0, 0.1)
+icon = ExtResource("26_1bsye")
+icon_tint = Vector3(0.5, 0, 0.1)
+metadata/_custom_type_script = "uid://bghh7rhq1gxl"
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_vrnn4"]
 playback_mode = 1
@@ -23,6 +60,9 @@ streams_count = 1
 stream_0/stream = ExtResource("7_iu0rj")
 
 [node name="L2" type="Node2D" unique_id=1551878882]
+
+[node name="ComplexSceneMaterialManager" parent="." unique_id=2063061120 instance=ExtResource("20_w7xdk")]
+items = Array[ExtResource("21_4c4td")]([SubResource("Resource_6bvy0"), SubResource("Resource_3b1o7"), SubResource("Resource_xrynl")])
 
 [node name="CvdCamera" parent="." unique_id=1028353294 instance=ExtResource("1_hqak2")]
 
@@ -74,13 +114,23 @@ bus = &"SFX"
 
 [node name="HUD" parent="." unique_id=446530125 instance=ExtResource("8_moomg")]
 
-[node name="Controls" parent="." unique_id=880019310 instance=ExtResource("9_0df5l")]
+[node name="AccessibilityToggles" parent="HUD" unique_id=1305039309 instance=ExtResource("9_ws58m")]
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+grow_horizontal = 1
+grow_vertical = 1
 
-[node name="SceneMaterialManager" parent="." unique_id=964364232 instance=ExtResource("9_0go6s")]
-colour_1 = ExtResource("10_q7om0")
-colour_2 = ExtResource("11_pk7m0")
-colour_3 = ExtResource("12_s0e05")
+[node name="Controls" parent="." unique_id=880019310 instance=ExtResource("9_0df5l")]
 
 [node name="MoveManager" parent="." unique_id=957101793 instance=ExtResource("13_ijrp4")]
 
 [node name="DeadlockNotifyer" parent="." unique_id=1011323386 instance=ExtResource("13_bnu6m")]
+
+[node name="Dialogue box" parent="." unique_id=1246570147 instance=ExtResource("16_vahy2")]
+offset_left = -200.0
+offset_right = -200.0
+text = "Ok, you let me know accommodations you want and we'll try them in real time."
+clear_on_end = true
+idle_texture = ExtResource("17_ws58m")
+talking_texture = ExtResource("18_i3ftd")

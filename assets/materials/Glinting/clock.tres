@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://b17aqoqbxkwaj"]
+
+[ext_resource type="Shader" uid="uid://cwrp8vxtkh3jv" path="res://assets/simulated_cvd_shaders/tint_shader.gdshader" id="1_lholx"]
+[ext_resource type="Texture2D" uid="uid://c8sy1fpq3utxe" path="res://assets/textures/icons/crosses/45.png" id="2_nx6s4"]
+
+[resource]
+shader = ExtResource("1_lholx")
+shader_parameter/tint = Vector3(0.415, 0.466, 0.628)
+shader_parameter/overlay = ExtResource("2_nx6s4")
+shader_parameter/overlay_tint = Vector3(0.8, 0.8, 0.8)
+shader_parameter/glint_intensity = 0.0

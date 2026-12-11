@@ -9,10 +9,10 @@
 [ext_resource type="PackedScene" uid="uid://bb7yi4mxkv7q3" path="res://scenes/player.tscn" id="7_n8awy"]
 [ext_resource type="PackedScene" uid="uid://c8tvnqlumv3n7" path="res://scenes/ui/hud.tscn" id="8_yrt5q"]
 [ext_resource type="PackedScene" uid="uid://csfgkbaoyiysn" path="res://scenes/game_objects/SceneMaterialManager.tscn" id="9_6nmbo"]
-[ext_resource type="Material" uid="uid://dw7qsca1f8d0m" path="res://assets/materials/colour_1.tres" id="10_6rdqn"]
-[ext_resource type="Material" uid="uid://bo5y7lsmqogf" path="res://assets/materials/colour_2.tres" id="11_xw62r"]
-[ext_resource type="Material" uid="uid://bqsdrlcsl08jx" path="res://assets/materials/colour_3.tres" id="12_jin8l"]
+[ext_resource type="Material" uid="uid://6n1umwqhscyq" path="res://assets/materials/Glinting/mat1.tres" id="11_v6pw2"]
+[ext_resource type="Material" uid="uid://c8bp8o3y7pwuw" path="res://assets/materials/Glinting/mat2.tres" id="12_xhtyc"]
 [ext_resource type="PackedScene" uid="uid://deoliglyr7slk" path="res://scenes/move_manager.tscn" id="13_1llyc"]
+[ext_resource type="Material" uid="uid://wjw1mqhhej54" path="res://assets/materials/Glinting/mat3.tres" id="13_15f0o"]
 [ext_resource type="PackedScene" uid="uid://dkb3lg7bk5u0i" path="res://scenes/ui/deadlock_notifyer.tscn" id="13_i4mxb"]
 [ext_resource type="PackedScene" uid="uid://cdqhyen1mc1eq" path="res://scenes/ui/ControlsUI.tscn" id="15_v6pw2"]
 
@@ -77,9 +77,9 @@ bus = &"SFX"
 [node name="Controls2" parent="." unique_id=880019310 instance=ExtResource("15_v6pw2")]
 
 [node name="SceneMaterialManager" parent="." unique_id=964364232 instance=ExtResource("9_6nmbo")]
-colour_1 = ExtResource("10_6rdqn")
-colour_2 = ExtResource("11_xw62r")
-colour_3 = ExtResource("12_jin8l")
+colour_1 = ExtResource("11_v6pw2")
+colour_2 = ExtResource("12_xhtyc")
+colour_3 = ExtResource("13_15f0o")
 
 [node name="MoveManager" parent="." unique_id=957101793 instance=ExtResource("13_1llyc")]
 

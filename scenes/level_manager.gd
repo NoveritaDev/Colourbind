@@ -8,6 +8,7 @@ const LEVEL_FOLDERS := {
 	"Patterns": "res://scenes/levels/pattern/",
 	"Glints": "res://scenes/levels/glinting/",
 	"Icons": "res://scenes/levels/icons/",
+	"Adaptive": "res://scenes/levels/Adaptive/",
 	"Other levels": "res://scenes/levels/",
 }
 const LEVEL_SELECT := "res://scenes/ui/level_select.tscn"
@@ -72,6 +73,21 @@ func next_level() -> void:
 			if (section.get("name") == "Patterns"):
 				# We've reached the end of the pattern levels
 				get_tree().change_scene_to_file("res://scenes/cutscenes/PostPattern.tscn")
+				return
+				
+			if (section.get("name") == "Glints"):
+				# We've reached the end of the pattern levels
+				get_tree().change_scene_to_file("res://scenes/cutscenes/PostGlinting.tscn")
+				return
+			
+			if (section.get("name") == "Icons"):
+				# We've reached the end of the pattern levels
+				get_tree().change_scene_to_file("res://scenes/cutscenes/PostIcons.tscn")
+				return
+				
+			if (section.get("name") == "Adaptive"):
+				# We've reached the end of the pattern levels
+				get_tree().change_scene_to_file("res://scenes/cutscenes/PostAdaptive.tscn")
 				return
 			
 			# Is there another section

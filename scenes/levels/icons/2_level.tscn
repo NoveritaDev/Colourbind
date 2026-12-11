@@ -15,7 +15,7 @@
 [ext_resource type="Script" uid="uid://c0o4eusrlje8e" path="res://scenes/game_objects/icon_manager.gd" id="12_wrg46"]
 [ext_resource type="PackedScene" uid="uid://dkb3lg7bk5u0i" path="res://scenes/ui/deadlock_notifyer.tscn" id="13_0elej"]
 [ext_resource type="Texture2D" uid="uid://b4upvqgru5s8c" path="res://assets/textures/icons/weather/bolt.png" id="13_8g8o2"]
-[ext_resource type="Material" uid="uid://dy2n4mjj58l26" path="res://assets/materials/hues/hue4-4.tres" id="13_55tac"]
+[ext_resource type="Material" uid="uid://dy2n4mjj58l26" path="res://assets/materials/Glinting/sun.tres" id="13_55tac"]
 [ext_resource type="PackedScene" uid="uid://deoliglyr7slk" path="res://scenes/move_manager.tscn" id="13_mdok7"]
 [ext_resource type="PackedScene" uid="uid://cdqhyen1mc1eq" path="res://scenes/ui/ControlsUI.tscn" id="13_rlp1m"]
 [ext_resource type="Texture2D" uid="uid://by5nrthksbn37" path="res://assets/textures/icons/weather/moon.png" id="14_nrrao"]
