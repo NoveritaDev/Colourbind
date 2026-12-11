@@ -9,7 +9,7 @@ const LEVEL_FOLDERS := {
 	"Glints": "res://scenes/levels/glinting/",
 	"Icons": "res://scenes/levels/icons/",
 	"Adaptive": "res://scenes/levels/Adaptive/",
-	"Other levels": "res://scenes/levels/",
+	"Challenge Levels": "res://scenes/levels/",
 }
 const LEVEL_SELECT := "res://scenes/ui/level_select.tscn"
 

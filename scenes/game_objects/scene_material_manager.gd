@@ -33,15 +33,37 @@ func get_material(index: int) -> Material:
 
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("cycle_glint_target"):
-		var m: Material = get_material(glint_index)
-		if m != null:
-			m.set_shader_parameter("glint_intensity", 0.0)
 		
-		glint_index = (glint_index + 1) % (max_index + 1)
+		#for now temp fix for not using glinting outside specific levels
+		var target_scenes: Array[String] = [
+		"l2",
+		"l3",
+		"level_5",
+		"glinting_1",
+		"level_6",
+		"level_9",
+		"level_9_2",
+		"alex_l_1",
+		"alex_l_2",
+		"alex_l_3",
+		"alex_l_4",
+		"level_4",
+		"level_7",
+		"level_8",
+		"level_999_hardest",
+		"strength",
+		"pattern_6"]
 		
-		m = get_material(glint_index)
-		if m != null:
-			m.set_shader_parameter("glint_intensity", 0.3)
+		if get_tree().current_scene.scene_file_path.get_file().get_basename() in target_scenes:
+			var m: Material = get_material(glint_index)
+			if m != null:
+				m.set_shader_parameter("glint_intensity", 0.0)
+			
+			glint_index = (glint_index + 1) % (max_index + 1)
+			
+			m = get_material(glint_index)
+			if m != null:
+				m.set_shader_parameter("glint_intensity", 0.3)
 
 func _ready() -> void:
 	var all_game_objects = find_all_game_objects()
